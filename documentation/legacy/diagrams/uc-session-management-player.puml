@@ -1,0 +1,36 @@
+@startuml uc-session-management-player
+title Grupo D (Player) — Gestión de Sesiones de Juego
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Jugador\n(Player)" as Player
+
+rectangle "Gestión de Sesiones" {
+  usecase "UC-D0\nGestionar Sesiones\nde Campaña" as UCD0 <<core>>
+  usecase "UC-D2\nUnirse / Abandonar\nSesión" as UCD2
+  usecase "UC-D5\nConsultar Sesiones\ny Detalle" as UCD5
+  usecase "Recibir Evento\nen Tiempo Real\n(WebSocket)" as UCD6a
+  usecase "UC-D7\nGestionar Bitácora\nde Sesión" as UCD7
+  usecase "Consultar Bitácora" as UCD7c
+}
+
+Player --> UCD0
+Player --> UCD5
+Player --> UCD6a
+Player --> UCD7c
+
+UCD0 ..> UCD5 : <<include>>
+UCD2 ..> UCD0 : <<extend>>
+UCD7 ..> UCD7c : <<include>>
+
+note bottom of UCD6a
+  El Jugador recibe la actualización
+  de su personaje en tiempo real
+  cuando el DM registra un evento
+  (UC-D6, ver diagrama DM). No
+  registra eventos por sí mismo.
+end note
+
+@enduml

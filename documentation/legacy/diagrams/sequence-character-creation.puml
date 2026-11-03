@@ -1,0 +1,32 @@
+@startuml sequence-character-creation
+title Secuencia — Creación de Personaje (con integración DnD5e API)
+
+actor Jugador
+participant "Frontend" as FE
+participant "API DnD5e" as DnD5e <<external>>
+participant "authMiddleware" as AuthMW
+participant "requireCampaignRole('Player')" as RoleMW
+participant "validationMiddleware" as ValMW
+participant "CharacterController" as ChC
+participant "CharacterService" as ChS
+database "SQL Server" as DB
+
+Jugador -> FE : Inicia creación de personaje — UC-C1
+FE -> DnD5e : GET /races, /classes, /skills, /equipment...
+DnD5e --> FE : Catálogo (razas, clases, stats base, traits, items)
+FE --> Jugador : Muestra formulario con opciones
+
+Jugador -> FE : Completa datos\n(nombre, raza, clase, stats, equipo)
+FE -> ChC : POST /campaigns/:campaignId/characters
+ChC -> AuthMW : valida sesión del usuario
+AuthMW -> RoleMW : valida rol Player en campaña
+RoleMW -> ValMW : valida esquema CharacterCreateSchema
+ValMW -> ChC : payload válido
+ChC -> ChS : createCharacter({...data, campaign, owner})
+ChS -> DB : INSERT INTO Character
+DB --> ChS : Character creado
+ChS --> ChC : character
+ChC --> FE : 201 Created (character)
+FE --> Jugador : Personaje creado
+
+@enduml

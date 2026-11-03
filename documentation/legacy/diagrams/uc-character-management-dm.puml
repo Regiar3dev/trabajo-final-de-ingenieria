@@ -1,0 +1,25 @@
+@startuml uc-character-management-dm
+title Grupo C (DM) — Gestión de Personajes
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Dungeon Master\n(DM)" as DM
+
+rectangle "Gestión de Personajes" {
+  usecase "UC-C4\nConsultar Personajes" as UCC4
+}
+
+DM --> UCC4
+
+note bottom of UCC4
+  El DM consulta los personajes
+  de los jugadores de su campaña
+  (solo lectura). La creación y
+  edición de personajes es
+  responsabilidad del Jugador
+  (ver uc-character-management-player.puml).
+end note
+
+@enduml

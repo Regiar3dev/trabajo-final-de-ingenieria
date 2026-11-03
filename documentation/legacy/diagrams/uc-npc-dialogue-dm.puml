@@ -1,0 +1,36 @@
+@startuml uc-npc-dialogue
+title Grupo G (DM) — Generación de Diálogo de NPC (IA)
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Dungeon Master\n(DM)" as DM
+actor "Servicio de Generación\nde Diálogo (IA)" as AiService <<external>>
+
+rectangle "Generación de Diálogo de NPC" {
+  usecase "UC-G0\nGenerar Diálogo\nde NPC" as UCG0 <<core>>
+  usecase "UC-G1\nConstruir Prompt\n(Blackboard)" as UCG1
+  usecase "UC-G2\nSolicitar Generación\nal Servicio de IA" as UCG2
+  usecase "UC-G3\nGuardar Diálogo en\nBitácora General" as UCG3
+  usecase "UC-D0\nGestionar Sesiones\nde Campaña" as UCD0 <<external-uc>>
+}
+
+DM --> UCG0
+UCG0 ..> UCD0 : <<extend>>\n(requiere sesión activa)
+
+UCG0 ..> UCG1 : <<include>>
+UCG0 ..> UCG2 : <<include>>
+UCG3 ..> UCG0 : <<extend>>\n(guardado manual,\nno automático)
+
+UCG1 --> AiService
+UCG2 --> AiService
+
+note bottom of UCG0
+  Se comunica con un servicio externo
+  Pipes & Filters + Blackboard.
+  Ver component-npc-dialogue-service.puml
+  y design-patterns.md.
+end note
+
+@enduml

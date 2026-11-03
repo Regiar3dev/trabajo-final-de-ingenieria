@@ -1,0 +1,25 @@
+@startuml uc-campaign-management-player
+title Grupo B (Player) — Gestión de Campañas
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Jugador\n(Player)" as Player
+
+rectangle "Administración de Campañas" {
+  usecase "UC-B0\nAdministrar\nCampañas" as UCB0 <<core>>
+  usecase "UC-B2\nUnirse a Campaña" as UCB2
+  usecase "UC-B3\nAbandonar Campaña" as UCB3
+  usecase "UC-B5\nConsultar Campañas\ny Detalle" as UCB5
+  usecase "UC-A2\nIniciar Sesión" as UCA2 <<external-uc>>
+}
+
+Player --> UCB0
+
+UCB0 ..> UCB5 : <<include>>
+UCB2 ..> UCB0 : <<extend>>
+UCB3 ..> UCB0 : <<extend>>
+UCB0 ..> UCA2 : <<include>>\n(requiere estar\nautenticado)
+
+@enduml

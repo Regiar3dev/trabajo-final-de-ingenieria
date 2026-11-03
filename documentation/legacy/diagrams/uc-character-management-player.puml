@@ -1,0 +1,29 @@
+@startuml uc-character-management-player
+title Grupo C (Player) — Gestión de Personajes
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Jugador\n(Player)" as Player
+actor "API DnD5e" as DnD5e <<external>>
+
+rectangle "Gestión de Personajes" {
+  usecase "UC-C0\nGestionar Personajes\nde Usuario" as UCC0 <<core>>
+  usecase "UC-C1\nCrear Personaje" as UCC1
+  usecase "UC-C2\nEditar Personaje" as UCC2
+  usecase "UC-C3\nEliminar Personaje" as UCC3
+  usecase "UC-C4\nConsultar Personajes" as UCC4
+  usecase "UC-C5\nConsultar Catálogo\nD&D5e" as UCC5
+}
+
+Player --> UCC0
+
+UCC0 ..> UCC1 : <<include>>
+UCC0 ..> UCC4 : <<include>>
+UCC2 ..> UCC0 : <<extend>>
+UCC3 ..> UCC0 : <<extend>>
+UCC1 ..> UCC5 : <<include>>
+UCC5 --> DnD5e
+
+@enduml

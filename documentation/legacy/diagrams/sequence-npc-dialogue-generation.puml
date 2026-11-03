@@ -1,0 +1,46 @@
+@startuml sequence-npc-dialogue-generation
+title Secuencia — Generar Diálogo de NPC (UC-G0) y Guardado Manual en Bitácora
+
+actor DM
+participant "Frontend" as FE
+participant "requireCampaignRole('DM')" as RoleMW
+participant "NpcDialogueController" as NDC
+participant "NpcDialogueService\n(backend)" as NDS
+participant "NPC Dialogue Service\n(externo, Pipes & Filters)" as ExtSvc
+participant "SessionLogService" as SLS
+database "SQL Server" as DB
+
+DM -> FE : Solicita diálogo para NPC\nno planificado (sesión activa)
+FE -> NDC : POST /sessions/:sessionId/npc-dialogue\n{npcName, npcType, tone}
+NDC -> RoleMW : valida rol DM en la campaña
+RoleMW -> NDC : autorizado
+NDC -> NDS : generateDialogue(sessionId, npcName, npcType, tone)
+NDS -> DB : obtiene contexto de campaña\n(RuleSet activo, tono, sesión)
+DB --> NDS : contexto
+NDS -> ExtSvc : POST /generate\n(contexto de campaña/sesión/NPC)
+
+note over ExtSvc
+  Internamente: Pipes & Filters
+  con Blackboard para construir
+  el prompt (ver component-npc-dialogue-service.puml)
+end note
+
+ExtSvc --> NDS : 200 OK (texto de diálogo generado)
+NDS --> NDC : dialogueText
+NDC --> FE : 200 OK (dialogueText)
+FE --> DM : Muestra el diálogo generado
+
+alt DM decide guardar el diálogo (opcional)
+  DM -> FE : Click "Guardar en bitácora"
+  FE -> NDC : POST /sessions/:sessionId/logs\n{type: "general", message: dialogueText}
+  NDC -> SLS : addSessionLog(sessionId, "general", dialogueText)
+  SLS -> DB : INSERT INTO SessionLog (...)
+  DB --> SLS : SessionLog creado
+  SLS --> NDC : sessionLog
+  NDC --> FE : 201 Created
+  FE --> DM : Diálogo guardado en la bitácora general
+else DM descarta el diálogo
+  DM -> FE : Ignora / genera otro
+end
+
+@enduml

@@ -1,0 +1,63 @@
+@startuml class-ai-provider-facade
+title Patrón de Diseño — Selección de Proveedor de IA (Facade)
+
+skinparam classAttributeIconSize 0
+hide circle
+skinparam shadowing false
+
+class AiProviderFacade {
+  + generateCompletion(prompt: string, options: GenerationOptions): string
+}
+note bottom of AiProviderFacade
+  Facade: expone una única operación simple
+  ("generar texto a partir de un prompt") al
+  Filter "Invocar Modelo de IA", ocultando las
+  diferencias de autenticación, formato de
+  request/response, reintentos y límites de
+  tokens de cada proveedor concreto.
+end note
+
+interface ILlmClient {
+  + complete(prompt: string, options: GenerationOptions): string
+}
+
+class OpenAiClient {
+  + complete(prompt: string, options: GenerationOptions): string
+  --
+  - apiKey : string
+  - model : string
+}
+note right of OpenAiClient
+  Subsistema complejo A: formatea el
+  request al esquema de OpenAI, maneja
+  su autenticación y límites propios.
+end note
+
+class LocalLlmClient {
+  + complete(prompt: string, options: GenerationOptions): string
+  --
+  - endpoint : string
+}
+note right of LocalLlmClient
+  Subsistema complejo B: modelo
+  auto-hospedado, protocolo distinto
+  (sin autenticación externa, otro
+  formato de streaming de tokens).
+end note
+
+class AiProviderConfig {
+  + activeProvider: string
+}
+note bottom of AiProviderConfig
+  Configuración externa (env var /
+  panel de administración) que
+  determina qué subsistema concreto
+  usa el Facade en tiempo de ejecución.
+end note
+
+AiProviderFacade -down-> ILlmClient : delega en el\nproveedor activo
+AiProviderFacade ..> AiProviderConfig : consulta
+ILlmClient <|.. OpenAiClient
+ILlmClient <|.. LocalLlmClient
+
+@enduml

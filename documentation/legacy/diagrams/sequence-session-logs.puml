@@ -1,0 +1,43 @@
+@startuml sequence-session-logs
+title Secuencia — Registrar y Consultar Bitácora de Sesión (UC-D7)
+
+actor DM
+actor Jugador
+participant "Frontend" as FE
+participant "SessionLogController" as SLC
+participant "requireCampaignRole('DM')" as RoleMW
+participant "SessionLogService" as SLS
+database "SQL Server" as DB
+
+note over DM, DB
+  Este diagrama cubre entradas "combat" y "general"
+  redactadas manualmente por el DM. Las entradas
+  "action" (generadas automáticamente al registrar un
+  SessionEvent) se muestran en sequence-session-event.puml (UC-D6).
+end note
+
+== Registrar entrada de combate ==
+DM -> FE : Registra evento narrativo\nde combate (p. ej. "El dragón embiste a Thoren")
+FE -> SLC : POST /sessions/:sessionId/logs\n{type: "combat", message, characterIds[]}
+SLC -> RoleMW : valida rol DM en la campaña
+RoleMW -> SLC : autorizado
+SLC -> SLS : addSessionLog(sessionId, "combat", message, characterIds)
+SLS -> DB : INSERT INTO SessionLog (type = "combat", message)
+DB --> SLS : SessionLog creado (id)
+SLS -> DB : INSERT INTO SessionLogCharacter (session_log_id, character_id) [...]
+DB --> SLS : Referencias creadas
+SLS --> SLC : sessionLog
+SLC --> FE : 201 Created
+FE --> DM : Entrada registrada en la bitácora
+
+== Consultar bitácora (DM o Jugador) ==
+Jugador -> FE : Consulta historial de la sesión
+FE -> SLC : GET /sessions/:sessionId/logs
+SLC -> SLS : getSessionLogs(sessionId)
+SLS -> DB : SELECT * FROM SessionLog WHERE session_id = ?\nORDER BY created_at
+DB --> SLS : entradas de bitácora
+SLS --> SLC : logs[]
+SLC --> FE : 200 OK (logs[])
+FE --> Jugador : Muestra bitácora de combate y general
+
+@enduml

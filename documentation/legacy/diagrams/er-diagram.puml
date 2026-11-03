@@ -1,0 +1,206 @@
+@startuml er-diagram
+title DnDManager — Diagrama Entidad-Relación (SQL Server)
+
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+
+entity "User" as User {
+  * id : INT <<PK>>
+  --
+  * email : VARCHAR <<unique>>
+  * password_hash : VARCHAR
+  * display_name : VARCHAR
+  * role : VARCHAR
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+
+entity "Campaign" as Campaign {
+  * id : INT <<PK>>
+  --
+  * dm_user_id : INT <<FK User.id>>
+  * name : VARCHAR
+  description : VARCHAR
+  * invite_code : VARCHAR <<unique>>
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+
+entity "CampaignPlayer" as CampaignPlayer {
+  * campaign_id : INT <<PK, FK Campaign.id>>
+  * user_id : INT <<PK, FK User.id>>
+  --
+  joined_at : DATETIME
+}
+
+entity "Character" as Character {
+  * id : INT <<PK>>
+  --
+  * campaign_id : INT <<FK Campaign.id>>
+  * owner_user_id : INT <<FK User.id>>
+  * name : VARCHAR
+  * class : VARCHAR
+  * race : VARCHAR
+  * level : INT
+  * xp : INT
+  * hp : INT
+  * max_hp : INT
+  * armor_class : INT
+  * strength : INT
+  * dexterity : INT
+  * constitution : INT
+  * intelligence : INT
+  * wisdom : INT
+  * charisma : INT
+  equipment : VARCHAR
+  background : VARCHAR
+  notes : VARCHAR
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+
+entity "CharacterSkill" as CharacterSkill {
+  * character_id : INT <<PK, FK Character.id>>
+  * skill_name : VARCHAR <<PK>>
+  --
+  * value : INT
+}
+
+entity "Session" as Session {
+  * id : INT <<PK>>
+  --
+  * campaign_id : INT <<FK Campaign.id>>
+  * session_number : INT
+  * title : VARCHAR
+  description : VARCHAR
+  * status : VARCHAR
+  cover_photo : VARCHAR
+  * start_date : DATETIME
+  end_date : DATETIME
+  notes_dm : VARCHAR
+  notes_players : VARCHAR
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+
+entity "SessionParticipant" as SessionParticipant {
+  * session_id : INT <<PK, FK Session.id>>
+  * user_id : INT <<PK, FK User.id>>
+  --
+  joined_at : DATETIME
+}
+
+entity "SessionEvent" as SessionEvent {
+  * id : INT <<PK>>
+  --
+  * session_id : INT <<FK Session.id>>
+  * type : VARCHAR
+  value : INT
+  payload : VARCHAR
+  created_at : DATETIME
+}
+
+entity "SessionEventCharacter" as SessionEventCharacter {
+  * event_id : INT <<PK, FK SessionEvent.id>>
+  * character_id : INT <<PK, FK Character.id>>
+}
+
+entity "RuleSystem" as RuleSystem {
+  * id : INT <<PK>>
+  --
+  * name : VARCHAR
+  description : VARCHAR
+  * source_type : VARCHAR
+  created_at : DATETIME
+}
+
+entity "CampaignRuleSet" as CampaignRuleSet {
+  * id : INT <<PK>>
+  --
+  * campaign_id : INT <<FK Campaign.id, unique>>
+  * rule_system_id : INT <<FK RuleSystem.id>>
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+
+entity "RuleOverride" as RuleOverride {
+  * id : INT <<PK>>
+  --
+  * campaign_rule_set_id : INT <<FK CampaignRuleSet.id>>
+  * target_type : VARCHAR
+  * target_key : VARCHAR
+  * override_type : VARCHAR
+  payload : VARCHAR
+  created_at : DATETIME
+}
+
+entity "SessionLog" as SessionLog {
+  * id : INT <<PK>>
+  --
+  * session_id : INT <<FK Session.id>>
+  * type : VARCHAR
+  * message : VARCHAR
+  source_event_id : INT <<FK SessionEvent.id, nullable>>
+  created_at : DATETIME
+}
+
+note right of SessionLog
+  type: "combat" | "general" | "action"
+  "action" se genera automáticamente
+  al registrar un SessionEvent (UC-D6);
+  source_event_id enlaza a ese evento.
+end note
+
+entity "SessionLogCharacter" as SessionLogCharacter {
+  * session_log_id : INT <<PK, FK SessionLog.id>>
+  * character_id : INT <<PK, FK Character.id>>
+}
+
+entity "Enemy" as Enemy {
+  * id : INT <<PK>>
+  --
+  * campaign_id : INT <<FK Campaign.id>>
+  * name : VARCHAR
+  * type : VARCHAR
+  * challenge_rating : DECIMAL
+  * hit_points : INT
+  * armor_class : INT
+  * strength : INT
+  * dexterity : INT
+  * constitution : INT
+  * intelligence : INT
+  * wisdom : INT
+  * charisma : INT
+  abilities : VARCHAR
+  resistances : VARCHAR
+  immunities : VARCHAR
+  actions : VARCHAR
+  loot : VARCHAR
+  notes : VARCHAR
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+
+User ||--o{ Campaign : "es DM de"
+Campaign ||--o{ CampaignPlayer : ""
+User ||--o{ CampaignPlayer : ""
+Campaign ||--o{ Character : ""
+User ||--o{ Character : "posee (owner)"
+Character ||--o{ CharacterSkill : ""
+Campaign ||--o{ Session : ""
+Session ||--o{ SessionParticipant : ""
+User ||--o{ SessionParticipant : ""
+Session ||--o{ SessionEvent : ""
+SessionEvent ||--o{ SessionEventCharacter : ""
+Character ||--o{ SessionEventCharacter : "afectado por"
+Campaign ||--o{ Enemy : ""
+Campaign ||--o| CampaignRuleSet : ""
+RuleSystem ||--o{ CampaignRuleSet : ""
+CampaignRuleSet ||--o{ RuleOverride : ""
+Session ||--o{ SessionLog : ""
+SessionLog ||--o{ SessionLogCharacter : ""
+Character ||--o{ SessionLogCharacter : "referenciado en"
+SessionEvent |o--o{ SessionLog : "origina (type=action)"
+
+@enduml

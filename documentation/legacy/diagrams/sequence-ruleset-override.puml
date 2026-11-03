@@ -1,0 +1,44 @@
+@startuml sequence-ruleset-override
+title Secuencia — Consulta de Item con RuleSet Personalizado (Strategy + Decorator)
+
+actor Jugador
+participant "CharacterService" as ChS
+participant "RuleSetProviderFactory" as Factory
+participant "CampaignRuleSetDecorator" as Decorator
+participant "DnD5eRuleSetProvider" as BaseProvider
+database "SQL Server" as DB
+participant "API DnD5e" as DnD5e <<external>>
+
+Jugador -> ChS : Solicita stats de "Longsword"\npara un personaje (UC-C1 / UC-C2)
+ChS -> DB : SELECT rule_system_id FROM CampaignRuleSet\nWHERE campaign_id = ?
+DB --> ChS : rule_system_id
+ChS -> Factory : createFor(ruleSystem)
+Factory --> ChS : baseProvider = DnD5eRuleSetProvider
+ChS -> DB : SELECT * FROM RuleOverride\nWHERE campaign_rule_set_id = ?
+DB --> ChS : overrides[]
+ChS -> Decorator : new CampaignRuleSetDecorator(baseProvider, overrides)
+ChS -> Decorator : getItem("longsword")
+
+alt Existe RuleOverride para "longsword"
+  Decorator -> Decorator : busca override por target_key
+  alt override_type = "ban"
+    Decorator --> ChS : Error("Item baneado en esta campaña")
+  else override_type = "modify_stat"
+    Decorator -> BaseProvider : getItem("longsword")
+    BaseProvider -> DnD5e : GET /equipment/longsword
+    DnD5e --> BaseProvider : stats base
+    BaseProvider --> Decorator : stats base
+    Decorator -> Decorator : aplica payload del override\nsobre stats base
+    Decorator --> ChS : stats modificados
+  end
+else No existe override
+  Decorator -> BaseProvider : getItem("longsword")
+  BaseProvider -> DnD5e : GET /equipment/longsword
+  DnD5e --> BaseProvider : stats base
+  BaseProvider --> Decorator : stats base
+  Decorator --> ChS : stats base (sin cambios)
+end
+
+ChS --> Jugador : Devuelve stats resultantes del item
+
+@enduml

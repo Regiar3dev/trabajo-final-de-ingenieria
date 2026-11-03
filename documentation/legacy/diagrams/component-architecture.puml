@@ -1,0 +1,118 @@
+@startuml component-architecture
+title DnDManager — Arquitectura General (3 Capas Cliente-Servidor)
+
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+
+package "Cliente (Frontend) — MVC" as client #LightYellow {
+  component "View\nPages / Components\n(React)" as view
+  component "Controller\nHooks / Event Handlers\n(procesan input del usuario)" as controller
+  component "Model\nRedux Store + API Client\n(estado y acceso a datos)" as model
+
+  view -down-> controller : eventos de usuario
+  controller -down-> model : dispatch / llamadas API
+  model -up-> view : estado actualizado
+}
+
+package "Servidor (Backend) — Stratified, Modularizado" as server #LightBlue {
+
+  package "Módulo: auth" as modAuth {
+    component "Routes" as authRoutes
+    component "Controller" as authController
+    component "Service" as authService
+    component "Repository" as authRepo
+    authRoutes -down-> authController
+    authController -down-> authService
+    authService -down-> authRepo
+  }
+
+  package "Módulo: campaign" as modCampaign {
+    component "Routes" as campaignRoutes
+    component "Controller" as campaignController
+    component "Service" as campaignService
+    component "Repository" as campaignRepo
+    campaignRoutes -down-> campaignController
+    campaignController -down-> campaignService
+    campaignService -down-> campaignRepo
+  }
+
+  package "Módulo: character" as modCharacter {
+    component "Routes" as charRoutes
+    component "Controller" as charController
+    component "Service" as charService
+    component "Repository" as charRepo
+    charRoutes -down-> charController
+    charController -down-> charService
+    charService -down-> charRepo
+  }
+
+  package "Módulo: session" as modSession {
+    component "Routes" as sessionRoutes
+    component "Controller" as sessionController
+    component "Service" as sessionService
+    component "Repository" as sessionRepo
+    component "WebSocket Gateway\n(canal: session:{id})" as sessionWs
+    sessionRoutes -down-> sessionController
+    sessionController -down-> sessionService
+    sessionService -down-> sessionRepo
+    sessionService -down-> sessionWs : emite evento\ntras persistir
+  }
+
+  package "Módulo: enemy" as modEnemy {
+    component "Routes" as enemyRoutes
+    component "Controller" as enemyController
+    component "Service" as enemyService
+    component "Repository" as enemyRepo
+    enemyRoutes -down-> enemyController
+    enemyController -down-> enemyService
+    enemyService -down-> enemyRepo
+  }
+
+  package "Módulo: ruleset" as modRuleset {
+    component "Routes" as rulesetRoutes
+    component "Controller" as rulesetController
+    component "Service\n(Strategy + Decorator)" as rulesetService
+    component "Repository" as rulesetRepo
+    rulesetRoutes -down-> rulesetController
+    rulesetController -down-> rulesetService
+    rulesetService -down-> rulesetRepo
+  }
+
+  package "Módulo: npc-dialogue" as modNpc {
+    component "Routes" as npcRoutes
+    component "Controller" as npcController
+    component "Service\n(cliente HTTP)" as npcService
+    npcRoutes -down-> npcController
+    npcController -down-> npcService
+  }
+
+  component "Middleware\n(auth, userContext,\ncampaignRole, validation)" as middleware
+
+  middleware -up-> authRoutes
+  middleware -up-> campaignRoutes
+  middleware -up-> charRoutes
+  middleware -up-> sessionRoutes
+  middleware -up-> enemyRoutes
+  middleware -up-> rulesetRoutes
+  middleware -up-> npcRoutes
+}
+
+database "SQL Server" as db #LightCoral
+cloud "API DnD5e\n(catálogo de reglas)" as dnd5e #LightGreen
+cloud "NPC Dialogue Service\n(externo, Pipes & Filters\n+ Blackboard)" as npcSvc #LightGreen
+
+model -right-> middleware : HTTP / REST (JSON)
+sessionWs -left-> model : push en tiempo real\n(WebSocket, fuera del ciclo\nrequest/response HTTP)
+
+authRepo -down-> db
+campaignRepo -down-> db
+charRepo -down-> db
+sessionRepo -down-> db
+enemyRepo -down-> db
+rulesetRepo -down-> db
+
+rulesetService -right-> dnd5e : consulta catálogo base\n(Strategy concreta)
+npcService -right-> npcSvc : solicita diálogo generado
+
+@enduml

@@ -1,0 +1,83 @@
+@startuml class-ruleset-patterns
+title Patrones de Diseño — RuleSet (Strategy + Decorator)
+
+skinparam classAttributeIconSize 0
+hide circle
+skinparam shadowing false
+
+interface IRuleSetProvider {
+  + getItem(key: string): ItemStats
+  + getSpell(key: string): SpellStats
+  + getWeapon(key: string): WeaponStats
+  + getMonster(key: string): MonsterStats
+  + isBanned(targetType: string, key: string): boolean
+}
+
+class DnD5eRuleSetProvider {
+  + getItem(key: string): ItemStats
+  + getSpell(key: string): SpellStats
+  + getWeapon(key: string): WeaponStats
+  + getMonster(key: string): MonsterStats
+  + isBanned(targetType: string, key: string): boolean
+  --
+  - dnd5eApiClient : HttpClient
+}
+note right of DnD5eRuleSetProvider
+  Concrete Strategy.
+  Delega en la API externa DnD5e.
+end note
+
+class "PathfinderRuleSetProvider\n(futuro)" as PathfinderRuleSetProvider {
+  + getItem(key: string): ItemStats
+  + getSpell(key: string): SpellStats
+  + getWeapon(key: string): WeaponStats
+  + getMonster(key: string): MonsterStats
+  + isBanned(targetType: string, key: string): boolean
+}
+note right of PathfinderRuleSetProvider
+  Nueva Strategy concreta a agregar
+  sin modificar código existente
+  (Open/Closed Principle).
+end note
+
+class CampaignRuleSetDecorator {
+  - wrapped : IRuleSetProvider
+  - overrides : RuleOverride[]
+  --
+  + getItem(key: string): ItemStats
+  + getSpell(key: string): SpellStats
+  + getWeapon(key: string): WeaponStats
+  + getMonster(key: string): MonsterStats
+  + isBanned(targetType: string, key: string): boolean
+}
+note bottom of CampaignRuleSetDecorator
+  Decorator: por cada consulta, revisa
+  primero los RuleOverride cargados
+  para la campaña (ban / modify_stat).
+  Si no hay override aplicable,
+  delega en el "wrapped" provider base.
+end note
+
+class RuleSetProviderFactory {
+  + {static} createFor(ruleSystem: RuleSystem): IRuleSetProvider
+}
+note bottom of RuleSetProviderFactory
+  Selecciona la Strategy concreta
+  según RuleSystem.source_type / name.
+end note
+
+class RuleOverride {
+  + targetType: string
+  + targetKey: string
+  + overrideType: "modify_stat" | "ban"
+  + payload: object
+}
+
+IRuleSetProvider <|.. DnD5eRuleSetProvider
+IRuleSetProvider <|.. PathfinderRuleSetProvider
+IRuleSetProvider <|.. CampaignRuleSetDecorator
+CampaignRuleSetDecorator o-- IRuleSetProvider : wraps >
+CampaignRuleSetDecorator "1" *-- "0..*" RuleOverride
+RuleSetProviderFactory ..> IRuleSetProvider : creates >
+
+@enduml

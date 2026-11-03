@@ -1,0 +1,25 @@
+@startuml uc-account
+title Grupo A — Cuenta de Usuario
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Usuario No\nAutenticado" as Guest
+
+rectangle "Gestión de Cuenta" {
+  usecase "UC-A0\nGestionar Cuenta\nde Usuario" as UCA0 <<core>>
+  usecase "UC-A1\nRegistrar Usuario" as UCA1
+  usecase "UC-A2\nIniciar Sesión" as UCA2
+  usecase "UC-A3 (TBD)\nCerrar Sesión" as UCA3
+  usecase "UC-A4 (TBD)\nRecuperar Contraseña" as UCA4
+}
+
+Guest --> UCA0
+
+UCA0 ..> UCA1 : <<include>>
+UCA0 ..> UCA2 : <<include>>
+UCA3 ..> UCA0 : <<extend>>
+UCA4 ..> UCA0 : <<extend>>
+
+@enduml

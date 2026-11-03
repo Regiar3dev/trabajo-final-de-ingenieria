@@ -1,0 +1,59 @@
+@startuml component-npc-dialogue-service
+title Servicio de Generación de Diálogo de NPC — Pipes & Filters + Blackboard
+
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+
+component "Backend\n(módulo npc-dialogue)" as backend #LightBlue
+
+package "NPC Dialogue Service (externo)" as service #LightGreen {
+
+  component "⚙ Filter: Recibir Solicitud\ny Contexto" as f1
+  component "⚙ Filter: Construir Prompt" as f2
+  component "⚙ Filter: Invocar Modelo\nde IA" as f3
+  component "⚙ Filter: Formatear y\nValidar Respuesta" as f4
+
+  package "AiProviderFacade (dentro de Filter: Invocar Modelo de IA)" as facadePkg #LightYellow {
+    component "AiProviderFacade" as facade
+    component "OpenAiClient" as openai
+    component "LocalLlmClient\n(futuro)" as locallm
+
+    facade -down-> openai : delega\n(proveedor activo)
+    facade .down.> locallm : alternable por\nconfiguración
+  }
+
+  package "Blackboard (dentro de Filter: Construir Prompt)" as bb #LightYellow {
+    component "Blackboard\n(contexto compartido)" as blackboard
+    component "Knowledge Source:\nPerfil / Tono de Campaña" as ks1
+    component "Knowledge Source:\nDatos del NPC" as ks2
+    component "Knowledge Source:\nEscena / Sesión Activa" as ks3
+    component "Knowledge Source:\nRuleSet Activo\n(restricciones narrativas)" as ks4
+    component "Controller\n(decide cuándo el prompt\nestá listo)" as bbControl
+
+    ks1 -down-> blackboard : aporta
+    ks2 -down-> blackboard : aporta
+    ks3 -down-> blackboard : aporta
+    ks4 -down-> blackboard : aporta
+    blackboard -right-> bbControl : consulta estado
+    bbControl -up-> blackboard : solicita más datos /\nmarca prompt completo
+  }
+
+  f1 -[bold,#555555,thickness=4]right-> f2 : "| pipe |\ncontexto crudo"
+  f2 -[bold,#555555,thickness=4]right-> f3 : "| pipe |\nprompt ensamblado"
+  f3 -[bold,#555555,thickness=4]right-> f4 : "| pipe |\nrespuesta cruda del modelo"
+
+  f2 .down.> blackboard : usa
+  f3 .down.> facade : usa
+}
+
+cloud "Proveedor de IA A\n(OpenAI, p. ej.)" as llm #LightCoral
+cloud "Proveedor de IA B\n(modelo local, futuro)" as llmLocal #LightCoral
+
+backend -right-> f1 : POST /npc-dialogue\n(contexto de campaña/sesión/NPC)
+openai -right-> llm : solicitud de generación
+llm -left-> openai : texto generado
+locallm -right-> llmLocal : solicitud de generación
+f4 -left-> backend : diálogo generado (texto)
+
+@enduml

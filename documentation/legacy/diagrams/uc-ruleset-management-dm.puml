@@ -1,0 +1,34 @@
+@startuml uc-ruleset-management
+title Grupo F (DM) — Gestión de RuleSets de Campaña
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Dungeon Master\n(DM)" as DM
+actor "API DnD5e /\nSistema de Reglas Externo" as RuleApi <<external>>
+
+rectangle "Personalización de RuleSet" {
+  usecase "UC-F0\nPersonalizar RuleSet\nde Campaña" as UCF0 <<core>>
+  usecase "UC-F1\nAsignar Sistema de\nReglas Base" as UCF1
+  usecase "UC-F2\nModificar Estadística\nde Item / Hechizo" as UCF2
+  usecase "UC-F3\nBanear Arma / Hechizo" as UCF3
+  usecase "UC-B1\nCrear Campaña" as UCB1 <<external-uc>>
+}
+
+DM --> UCF0
+UCB1 ..> UCF1 : <<include>>\n(al crear campaña)
+
+UCF0 ..> UCF1 : <<include>>
+UCF2 ..> UCF0 : <<extend>>
+UCF3 ..> UCF0 : <<extend>>
+UCF1 --> RuleApi
+
+note bottom of UCF0
+  Implementado mediante Strategy
+  (proveedor por sistema de reglas)
+  + Decorator (capa de overrides
+  por campaña). Ver design-patterns.md.
+end note
+
+@enduml

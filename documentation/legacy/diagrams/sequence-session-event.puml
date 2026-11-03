@@ -1,0 +1,50 @@
+@startuml sequence-session-event
+title Secuencia — Registrar Evento de Sesión, Difusión en Tiempo Real y Bitácora (UC-D6)
+
+actor DM
+actor "Jugador\n(afectado)" as Player
+participant "Frontend (DM)" as FE_DM
+participant "Frontend (Jugador)" as FE_P
+participant "SessionEventController" as SEC
+participant "requireCampaignRole('DM')" as RoleMW
+participant "SessionEventService" as SES
+participant "SessionLogService" as SLS
+participant "WebSocket Gateway\n(canal: session:{id})" as WS
+database "SQL Server" as DB
+
+DM -> FE_DM : Registra evento\n(p. ej. "Thoren recibe 12 de daño")
+FE_DM -> SEC : POST /sessions/:sessionId/events\n{type: "damage", value: 12, characterIds[]}
+SEC -> RoleMW : valida rol DM en la campaña
+RoleMW -> SEC : autorizado
+SEC -> SES : registerEvent(sessionId, type, value, characterIds)
+
+SES -> DB : INSERT INTO SessionEvent (type, value, payload)
+DB --> SES : SessionEvent creado (id)
+SES -> DB : INSERT INTO SessionEventCharacter (event_id, character_id) [...]
+DB --> SES : Referencias creadas
+
+SES -> SLS : logAction(sessionId, sourceEventId, message, characterIds)
+SLS -> DB : INSERT INTO SessionLog\n(type = "action", source_event_id, message)
+DB --> SLS : SessionLog creado
+SLS --> SES : sessionLog (registrado)
+
+SES -> WS : emit("session:event", {event, affectedCharacters})
+WS --> FE_P : push en tiempo real (canal de la sesión)
+FE_P --> Player : Actualiza ficha del personaje\nal instante (sin recargar)
+
+SES --> SEC : { event, sessionLog }
+SEC --> FE_DM : 201 Created
+FE_DM --> DM : Evento registrado, difundido y logueado
+
+note over WS
+  WebSocket es solo el canal de
+  ENTREGA en tiempo real. La fuente
+  de verdad es SQL Server (SessionEvent
+  + SessionLog). Si un jugador se
+  reconecta, reconstruye el estado
+  consultando la bitácora (UC-D7) y
+  la ficha del personaje, no depende
+  de haber recibido el mensaje de socket.
+end note
+
+@enduml

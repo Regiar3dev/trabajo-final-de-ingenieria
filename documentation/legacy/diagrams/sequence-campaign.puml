@@ -1,0 +1,47 @@
+@startuml sequence-campaign
+title Secuencia - Crear Campana y Unirse mediante Codigo de Invitacion
+
+actor DM
+actor Jugador
+participant "Frontend" as FE
+participant "authMiddleware" as AuthMW
+participant "userContextMiddleware" as CtxMW
+participant "CampaignController" as CC
+participant "CampaignService" as CS
+database "SQL Server" as DB
+
+== Crear Campana (UC-B1) ==
+DM -> FE : Completa nombre y descripcion
+FE -> CC : POST /campaigns (sesion activa)
+CC -> AuthMW : valida sesion del usuario
+AuthMW -> CtxMW : req.user resuelto
+CtxMW -> CC : continua
+CC -> CS : createCampaign(name, description, dmUserId)
+CS -> CS : genera inviteCode unico
+CS -> DB : INSERT INTO Campaign
+DB --> CS : Campaign creada
+CS --> CC : campaign
+CC --> FE : 201 Created (campaign)
+FE --> DM : Campana creada + codigo de invitacion
+
+== Unirse a Campana (UC-B2) ==
+Jugador -> FE : Ingresa inviteCode
+FE -> CC : POST /campaigns/join {inviteCode}
+CC -> AuthMW : valida sesion del usuario
+AuthMW -> CtxMW : req.user resuelto
+CC -> CS : userJoinCampaign(userId, inviteCode)
+CS -> DB : SELECT * FROM Campaign WHERE invite_code = ?
+alt Codigo invalido
+  DB --> CS : sin resultados
+  CS --> CC : Error("Invalid invite code")
+  CC --> FE : 4xx Error
+else Codigo valido
+  DB --> CS : Campaign
+  CS -> DB : INSERT INTO CampaignPlayer (campaign_id, user_id)
+  DB --> CS : Registro creado
+  CS --> CC : campaign
+  CC --> FE : 200 OK (campaign)
+  FE --> Jugador : Unido a la campana
+end
+
+@enduml

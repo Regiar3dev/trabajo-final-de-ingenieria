@@ -1,0 +1,52 @@
+@startuml sequence-auth
+title Secuencia — Registro e Inicio de Sesión de Usuario
+
+note over Usuario, DB
+  El mecanismo concreto de autenticación (proveedor, esquema de tokens,
+  manejo de sesión) es una decisión de arquitectura pendiente de definir.
+  Este diagrama modela únicamente el comportamiento funcional esperado.
+end note
+
+actor Usuario
+participant "Frontend" as FE
+participant "AuthController" as AC
+participant "AuthService" as AS
+database "SQL Server" as DB
+
+== Registro (UC-A1) ==
+Usuario -> FE : Completa formulario\n(email, password, displayName)
+FE -> AC : POST /auth/register
+AC -> AS : registerUser(email, password, displayName)
+AS -> DB : SELECT 1 FROM User WHERE email = ?
+alt Email ya registrado
+  DB --> AS : registro existente
+  AS --> AC : Error("Email already in use")
+  AC --> FE : 4xx Error
+else Email disponible
+  DB --> AS : sin resultados
+  AS -> AS : hash de contraseña
+  AS -> DB : INSERT INTO User (email, password_hash, display_name)
+  DB --> AS : usuario creado (id)
+  AS --> AC : usuario
+  AC --> FE : 201 Created (usuario)
+  FE --> Usuario : Registro exitoso
+end
+
+== Inicio de Sesión (UC-A2) ==
+Usuario -> FE : Ingresa credenciales
+FE -> AC : POST /auth/login
+AC -> AS : login(email, password)
+AS -> DB : SELECT * FROM User WHERE email = ?
+DB --> AS : usuario
+AS -> AS : valida password contra password_hash
+alt Credenciales inválidas
+  AS --> AC : Error("Invalid credentials")
+  AC --> FE : 401 Unauthorized
+else Credenciales válidas
+  AS --> AC : usuario autenticado
+  AC --> FE : 200 OK (usuario + sesión)
+  FE -> FE : guarda sesión en estado global
+  FE --> Usuario : Sesión iniciada
+end
+
+@enduml
