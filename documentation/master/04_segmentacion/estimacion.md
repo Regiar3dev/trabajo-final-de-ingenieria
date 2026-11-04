@@ -57,7 +57,14 @@ Jugadores: uso más esporádico y acotado a la consulta de su personaje y evento
 
 Creadores de contenido: uso orientado a la publicación y actualización periódica de recursos en el marketplace; motivación mixta entre reconocimiento dentro de la comunidad y monetización del contenido creado.
 
+## Ajustes acordados en la redacción (Fase 1)
+- Sin citas de fuentes secundarias, sin variables adicionales (nivel socioeconómico, educación, sexo, ingreso) y sin tabla resumen, por decisión del autor. **Riesgo:** la guía pide basar el capítulo en fuentes secundarias citadas; revisar antes de la entrega final si el tutor lo exige.
+- 4.1 define las variables (geográfica, demográfica, psicográfica, conductual); 4.2 describe los grupos resultantes sin repetir el rango etario.
+- 4.3 incorpora los tres perfiles (DM, jugador, creador) provenientes del antiguo 3.4.
+- Se elimina la referencia al resumen ejecutivo (se remite a 2.2.4) y al plan de marketing (el Seminario no incluye el cap. 6).
+- "hobby" → "pasatiempo"; "D&D Manager" → DNDManager.
+
 ## Estado
-- [ ] Idea estimada
-- [ ] Texto redactado
+- [x] Idea estimada
+- [x] Texto redactado
 - [ ] Revisado

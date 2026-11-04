@@ -11,11 +11,11 @@
   {\LARGE\bfseries \nombreproyecto\par}
   \vspace{0.5cm}
   {\large \titulodoc\par}
-  {\large Seminario de Trabajo Final\par}
+  {\large \tipodoc\par}
   \vspace{2.5cm}
   {\large \autor\par}
   {Legajo: \legajo\par}
-  {Sede: \sede\par}
+  \ifx\sede\empty\else{Sede: \sede\par}\fi
   \vspace{1cm}
   {Profesores: \profesores\par}
   \vfill
@@ -55,11 +55,6 @@ Fecha de creación & \\ \hline
 \clearpage
 
 % ---------- A. Resumen ejecutivo ----------
-\section*{Resumen Ejecutivo}
-\addcontentsline{toc}{section}{Resumen Ejecutivo}
-% Máximo tres páginas. Debe incluir: concepto de negocio, visión, enfoque estratégico,
-% mercado, ventajas competitivas, recursos claves, fundamentos operacionales, modelo de
-% ingresos, punto de equilibrio, rentabilidad, propuesta asociativa y requerimientos
-% para el proyecto. Se desarrolla en la asignatura Trabajo Final.
-\ifborrador\pend\fi
+% Máximo tres páginas (ver 00_resumen_ejecutivo/requisito.md).
+\input{../master/00_resumen_ejecutivo/texto}
 \clearpage

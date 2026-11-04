@@ -1,101 +1,20 @@
-% Formato según la Guía del Seminario de Trabajo Final (UAI):
-% cuerpo justificado, Arial 11 (Helvetica como equivalente), carátula, encabezado y pie de página.
+% Formato según la Guía del Seminario de Trabajo Final (UAI).
+% Entregable: Seminario de Trabajo Final (Cap. 1-5, 2 CU).
 \documentclass[11pt,a4paper]{article}
-
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[spanish,es-noshorthands]{babel}
-\usepackage[scaled=0.92]{helvet}
-\renewcommand{\familydefault}{\sfdefault}
-\usepackage{csquotes}
-\usepackage{graphicx}
-\usepackage{tabularx}
-\usepackage{array}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{titlesec}
-\usepackage[margin=2.5cm,headheight=30pt]{geometry}
-\usepackage[hidelinks]{hyperref}
-\usepackage[style=apa,backend=biber]{biblatex}
-\DeclareLanguageMapping{spanish}{spanish-apa}
-\addbibresource{referencias.bib}
 
 % ---------- Datos del proyecto (completar) ----------
 \newcommand{\titulodoc}{Plan de Desarrollo Tecnológico}
-\newcommand{\nombreproyecto}{Nombre del Proyecto}
-\newcommand{\autor}{Apellido, Nombre}
+\newcommand{\nombreproyecto}{DNDManager}
+\newcommand{\autor}{Bassi, Tomás}
 \newcommand{\legajo}{Legajo}
-\newcommand{\sede}{Sede / Localización}
-\newcommand{\profesores}{Profesor/es}
+\newcommand{\sede}{120 UAI - REGIONAL ROSARIO}
+\newcommand{\profesores}{Sartorio, Alejandro Roberto; Banega, Matias Pablo}
 \newcommand{\fechadoc}{\today}
-\graphicspath{{../assets/}}
-\newcommand{\logo}{\includegraphics[height=1cm]{uai-logo-redondo.jpg}}
-\newcommand{\logoportada}{\includegraphics[height=3.5cm]{uai-logo-completo.jpg}}
-\newcommand{\logofacultad}{\includegraphics[height=2.5cm]{uai-tecnologia-informatica-logo.png}}
 
-% ---------- Niveles de numeración profundos (hasta 10.5.3.10.1) ----------
-\setcounter{secnumdepth}{5}
-\setcounter{tocdepth}{3}
-\titleformat{\paragraph}[hang]{\normalfont\normalsize\bfseries}{\theparagraph}{1em}{}
-\titleformat{\subparagraph}[hang]{\normalfont\normalsize\bfseries}{\thesubparagraph}{1em}{}
-\titlespacing*{\paragraph}{0pt}{1.2ex plus 1ex minus .2ex}{0.8ex}
-\titlespacing*{\subparagraph}{0pt}{1.2ex plus 1ex minus .2ex}{0.8ex}
-\renewcommand{\theparagraph}{\thesubsubsection.\arabic{paragraph}}
-\renewcommand{\thesubparagraph}{\theparagraph.\arabic{subparagraph}}
-
-% ---------- Encabezado y pie de página ----------
-\pagestyle{fancy}
-\fancyhf{}
-\lhead{\logo}
-\chead{\nombreproyecto}
-\rhead{\autor}
-\cfoot{Página \thepage{} de \pageref{LastPage}}
-\renewcommand{\headrulewidth}{0.4pt}
-\fancypagestyle{plain}{\fancyhf{}\cfoot{Página \thepage{} de \pageref{LastPage}}}
-
-% ---------- Modo borrador ----------
-% Inserta un marcador bajo cada encabezado para que las secciones vacías
-% puedan paginarse. Poner \borradorfalse al terminar la redacción.
-\newif\ifborrador
-\borradortrue
-\ifborrador
-  \newcommand{\pend}{\par\textit{[Pendiente de redacción]}\par}
-  \let\oldsubsection\subsection
-  \let\oldsubsubsection\subsubsection
-  \let\oldparagraph\paragraph
-  \let\oldsubparagraph\subparagraph
-  \renewcommand{\subsection}[1]{\oldsubsection{#1}\pend}
-  \renewcommand{\subsubsection}[1]{\oldsubsubsection{#1}\pend}
-  \renewcommand{\paragraph}[1]{\oldparagraph{#1}\pend}
-  \renewcommand{\subparagraph}[1]{\oldsubparagraph{#1}\pend}
-\fi
+\input{../master/preambulo}
+\addbibresource{referencias.bib}
 
 \begin{document}
-
-\input{preliminares}
-
-\part*{Plan de Negocios}
-\addcontentsline{toc}{part}{Plan de Negocios}
-\input{01_descripcion_general/texto}
-\input{02_analisis_estrategico/texto}
-\input{03_analisis_foda/texto}
-\input{04_segmentacion/texto}
-\input{05_plan_de_accion/texto}
-\input{06_plan_de_marketing/texto}
-\input{07_operaciones/texto}
-\input{08_plan_financiero_economico/texto}
-\input{09_factibilidades/texto}
-
-% La guía indica que la carpeta técnica debe presentarse como cuerpo separado.
-\part*{Carpeta Técnica}
-\addcontentsline{toc}{part}{Carpeta Técnica}
-\input{10_solucion_tecnologica/texto}
-\input{11_contenido/texto}
-
-\section*{Anexos}
-\addcontentsline{toc}{section}{Anexos}
-Información ampliatoria (CV, folletería, informes de investigación, normas, textos de convenios).
-Evitar mezclar este material con el cuerpo principal del documento.
-
-\printbibliography[title={Referencias}]
+\input{../master/preliminares}
+\input{../master/cuerpo}
 \end{document}

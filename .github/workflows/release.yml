@@ -1,0 +1,42 @@
+name: Build and release documents
+
+# Solo se ejecuta cuando un Pull Request se fusiona (merge) en main.
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+
+    steps:
+      - name: Checkout (commit fusionado)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+
+      - name: Compilar documentos (Seminario, TFI y Entrega parcial de cada alumno)
+        run: scripts/build_release.sh dist
+
+      - name: Definir etiqueta del release
+        id: meta
+        run: |
+          echo "tag=entrega-$(date -u +%F)-pr${{ github.event.pull_request.number }}" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar release con los PDF
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          target_commitish: ${{ github.event.pull_request.merge_commit_sha }}
+          name: "Entrega ${{ steps.meta.outputs.tag }} (PR #${{ github.event.pull_request.number }})"
+          body: |
+            Documentos generados automáticamente al fusionar el PR #${{ github.event.pull_request.number }}: **${{ github.event.pull_request.title }}**.
+
+            Incluye, para cada alumno (Regiardo, Manuel y Bassi, Tomás): Seminario de Trabajo Final, Trabajo Final de Ingeniería y Entrega parcial (capítulos 1 a 9).
+          files: dist/*.pdf

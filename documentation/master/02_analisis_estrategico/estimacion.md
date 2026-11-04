@@ -143,7 +143,17 @@ La propuesta desarrollada busca posicionarse en un espacio menos explotado dentr
 
 ### 2.2.4 Fortalezas y debilidades del negocio.
 
+## Ajustes acordados en la redacción (Fase 1)
+- 2.1.1: se concilia "Argentina" con el lanzamiento inicial en Rosario (cap. 1 y 7).
+- 2.1.2: se mantiene cualitativo (sin cifras), por decisión del autor.
+- 2.1.3: se mantiene general (sin citar leyes específicas; el detalle va en 9.4 Legal).
+- 2.2.1: sin tabla comparativa; la descripción de D&D Beyond se mantiene como estaba (decisión del autor: sin párrafo de diferenciación).
+- 2.2.2: se agrega comentario de lectura de la cadena de valor y la figura en página apaisada (`pdflscape`). Texto de la imagen pequeño: evaluar rehacerla en mayor resolución.
+- 2.2.4: fortalezas y debilidades del *sector* (contexto), aportadas por el autor; el texto aclara que las del producto/organización van en el cap. 3. Hay solapamiento temático con 2.1.6 (oportunidades) y 3.2 (crecimiento, nube, escalabilidad internacional); evaluar consolidar al revisar el cap. 3.
+
+- 2.2.2: las compras de la cadena de valor mencionan infraestructura propia con nube como opción de escalado; la figura (a rehacer) todavía dice "cloud".
+
 ## Estado
-- [ ] Idea estimada
-- [ ] Texto redactado
+- [x] Idea estimada
+- [x] Texto redactado
 - [ ] Revisado

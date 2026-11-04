@@ -5,8 +5,6 @@
 
 El presente plan de marketing establece la estrategia comercial, de comunicación y de penetración de mercado para el DNDManager. El modelo de negocio se apoya en una arquitectura de red centrada en el Dungeon Master (DM): cada DM que adopta la herramienta actúa como un parte esencial del grupo atrayendo e integrando de forma directa a un grupo promedio de entre cuatro y seis jugadores por mesa. A partir de este principio de difusión, el plan traza un camino de expansión gradual que inicia con la validación del Producto Mínimo Viable (MVP) en el nodo local de Rosario, escala hacia los principales centros urbanos de Argentina y consolida su posicionamiento en el mercado regional del MERCOSUR en un horizonte proyectado a (x) años 
 
- 
-
 ### 6.1 Objetivos 
 
 En un tiempo determinado darse a conocer en distintos grupos de jugadores de la región, a través de distintos medios y sentar bases para la comunidad creciente que cree contenido 
@@ -61,15 +59,15 @@ El software no busca ser una plataforma pensada para el juego remoto ni busca se
 
 ### 6.4.2 ¿Es un producto/ servicio durable, estacional?  
 
-Este es un producto durable ya q la idea es esta pensado como una herramienta organizadora de anotaciones y registros de juego, con cambios en el tiempo respecto a actualizaciones o inclusiones de nuevos manuales de juego, y el sector de la comunidad de creadores de contenido, la cual según las necesidades y las opciones existentes se puede ir actualizando que ofrece la empresa en dicho entorno 
+Este es un producto durable ya que está pensado como una herramienta organizadora de anotaciones y registros de juego, con cambios en el tiempo respecto a actualizaciones o inclusiones de nuevos manuales de juego, y el sector de la comunidad de creadores de contenido, la cual según las necesidades y las opciones existentes se puede ir actualizando que ofrece la empresa en dicho entorno 
 
 ### 6.4.3 ¿Cuáles son las características de su producto/ servicio que usted considera influyen sobre la decisión de compra?  
 
-Las características más relevantes para la decisión de compra de nuestro producto van a ser la facilidad del uso del software, buscando simplificar el registro de información por la posibilidad de anotaciones durante una sesión, algo muy común en partidas que hacen perder el ritmo o flujo del progreso, pudiendo esto comprometer la inmersión y la experiencia de los jugadores. También sera relevante la parte de comunidad, ya que un buen catálogo de contenidos para utilizar, un ágil proceso de publicación de nuevos contenidos y la correcta remuneración de estos permitirá un crecimiento de la  base de usuarios por el simple hecho de ser “proveedores” de estos, ademas de consumir lo de otros usuarios. 
+Las características más relevantes para la decisión de compra de este producto van a ser la facilidad del uso del software, buscando simplificar el registro de información por la posibilidad de anotaciones durante una sesión, algo muy común en partidas que hacen perder el ritmo o flujo del progreso, pudiendo esto comprometer la inmersión y la experiencia de los jugadores. También sera relevante la parte de comunidad, ya que un buen catálogo de contenidos para utilizar, un ágil proceso de publicación de nuevos contenidos y la correcta remuneración de estos permitirá un crecimiento de la  base de usuarios por el simple hecho de ser “proveedores” de estos, ademas de consumir lo de otros usuarios. 
 
 ### 6.4.4 ¿Existen estudios que respalden sus hipótesis?  
 
-(*)Se esta realizando a un estudio relevante a través de encuestas, las cuales están clasificadas según la experiencia en el juego para clasificar el tipo de usuario para el software (nuevos jugadores, jugadores con experiencia y Dungeon Masters) para corroborar y confirmar nuestras sospechas y experiencias en el rubro de tabletop respecto a las necesidades desatendidas y la posibilidad de utilizar esta herramienta. 
+(*) Se está realizando a un estudio relevante a través de encuestas, las cuales están clasificadas según la experiencia en el juego para clasificar el tipo de usuario para el software (nuevos jugadores, jugadores con experiencia y Dungeon Masters) para corroborar y confirmar hipótesis sobre las experiencias en el rubro de tabletop respecto a las necesidades desatendidas y la posibilidad de utilizar esta herramienta. 
 
 ### 6.5 Precio. Estrategia de Precio 
 
@@ -157,7 +155,11 @@ Nivel: Nivel 0 (Productor a Consumidor final). No existen mayoristas ni minorist
 
 ### 6.7.4 Análisis de localización de puntos de venta propios  
 
-- 
+Al tratarse de un producto de base tecnológica y distribución digital (SaaS), el concepto tradicional de "punto de venta" se adapta a un modelo híbrido, combinando un canal digital centralizado con activaciones físicas estratégicas: 
+
+Punto de venta digital (Principal): La comercialización, distribución y operación del software se centralizará de manera exclusiva a través de una página web propia alojada inicialmente en infraestructura propia, con escalado a la nube según la cantidad de usuarios. Este dominio actuará como la "sucursal virtual" y punto de venta oficial de D&D Manager. En esta plataforma alojada, los usuarios (Dungeon Masters y jugadores) podrán registrarse, acceder a las funcionalidades del plan gratuito, contratar las suscripciones premium y realizar transacciones dentro del marketplace. Su localización es de alcance global y disponibilidad 24/7, y estará apoyada por una fuerte optimización en motores de búsqueda (SEO) para captar el tráfico de usuarios hispanohablantes interesados en herramientas TTRPG. 
+
+Puntos de venta físicos efímeros (Eventos locales): Para traccionar la adopción inicial y superar la barrera de desconfianza tecnológica, la empresa establecerá puntos de venta físicos temporales mediante la instalación de stands y la participación activa en eventos locales, clubes de rol y convenciones de cultura pop (tales como Rosario Juega Rol, Crack Bang Boom, entre otros). Estos stands funcionarán como terminales de demostración y adquisición directa: permitirán a los Dungeon Masters probar la herramienta en vivo durante partidas de exhibición y crear su cuenta en el acto mediante el escaneo de códigos QR. Esta presencia física estratégica garantiza un contacto directo con el nicho, acelerando la validación del producto y la captación de los primeros usuarios de la región. 
 
 ### 6.7.5 Opciones de asociación  
 
@@ -171,9 +173,19 @@ Dado que D&D Manager es un producto de base tecnológica, el concepto de "Just i
 
 Subsistema de Producción (Desarrollo): Implementación de metodologías ágiles y flujos de CI/CD (Integración y Despliegue Continuo) que permiten lanzar actualizaciones, corregir errores y desplegar nuevas funcionalidades de forma rápida según el feedback validado de los usuarios.  
 
-Subsistema de Almacenamiento y Distribución (Cloud): La infraestructura en la nube permite un escalado dinámico. No se "fabrican" licencias por adelantado; el servidor asigna recursos (ancho de banda, almacenamiento de imágenes y bases de datos) bajo demanda y en tiempo real a medida que nuevos grupos inician sus sesiones de juego.
+Subsistema de Almacenamiento y Distribución: La infraestructura inicial es propia (on-premise) y, a medida que crezca la cantidad de usuarios, la nube permite un escalado dinámico. No se "fabrican" licencias por adelantado; el servidor asigna recursos (ancho de banda, almacenamiento de imágenes y bases de datos) bajo demanda y en tiempo real a medida que nuevos grupos inician sus sesiones de juego. 
+
+## Ajustes acordados en la redacción (Fase 1)
+- Intro: horizonte 3 años; MERCOSUR queda como línea posterior al horizonte.
+- 6.2: Año 1/2/3 pasa a etapas (Lanzamiento/Consolidación/Expansión). **Se mantienen** los porcentajes tal cual (decisión del autor); queda sin conciliar con los suscriptores premium del cap. 8 (986/1.889/2.775): las cuotas de DMs digitales no se vinculan con una tasa de conversión.
+- 6.4.4: encuesta descripta "en curso", sin resultados ni cifras; se validará en la etapa de lanzamiento. Pendiente incorporar resultados si se obtienen.
+- 6.4: se agregan 6.4.5 Plan de lanzamiento, 6.4.6 Ciclo de vida (introducción/crecimiento; madurez fuera del horizonte) y 6.4.7 Marca (identidad visual por definir).
+- 6.5: precios sin cifras (decisión del autor); USD cobrado en ARS; comisión del marketplace desde la etapa 3. Política de descuentos **propuesta por el asistente** (pago al contado, canje de suscripciones por difusión, promociones puntuales con tope) – a validar.
+- 6.6.1: se deja como estaba (2 acciones, costos cualitativos). **Riesgo:** la guía pide plan de medios del primer año y costo por acción; no se incluye.
+- 6.6.2: pantallas descriptivas solo en texto (sin capturas).
+- 6.7.4: "exclusiva" → "principal" (web propia + tiendas de apps para la app móvil); 6.7.5: creadores exclusivos en el lanzamiento del marketplace (etapa 3).
 
 ## Estado
-- [ ] Idea estimada
-- [ ] Texto redactado
+- [x] Idea estimada
+- [x] Texto redactado
 - [ ] Revisado
