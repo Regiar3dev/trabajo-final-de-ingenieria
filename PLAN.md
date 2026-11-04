@@ -36,6 +36,7 @@
 - `documentation/<alumno>/`: `main.tex` (Seminario), `main_tfi.tex` (TFI), `referencias.bib` (propias), `anexos.tex`, `10_solucion_tecnologica/cu_01..04.tex` (sus CU).
 - Cap. 10: estructura en `master/10_solucion_tecnologica/texto.tex`; los CU de cada alumno se resuelven desde su carpeta.
 - Entrega parcial (hasta el Cap. 9, sin carpeta técnica ni anexos): `scripts/build.sh <alumno> main_parcial` (flag `\parcialtrue`).
+- Release automático: `.github/workflows/release.yml` (solo al fusionar un PR en `main`) compila los seis PDF con `scripts/build_release.sh` y los publica como assets de un GitHub Release con etiqueta `entrega-AAAA-MM-DD-pr<N>`. Los PDF no se versionan (`.gitignore`).
 - Compilar: `scripts/build.sh <master|regiardo_manuel|bassi_tomas> <main|main_tfi>`.
 - El Seminario conserva la numeración Cap. 10 para la carpeta técnica aunque omita Cap. 6–9.
 
