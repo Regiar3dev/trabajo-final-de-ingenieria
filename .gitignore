@@ -1,0 +1,18 @@
+# PDFs generados (se publican como assets de cada release; ver .github/workflows/release.yml)
+/dist/
+/Entrega_Parcial_*.pdf
+/Seminario_*.pdf
+/TFI_*.pdf
+documentation/*/main.pdf
+documentation/*/main_tfi.pdf
+documentation/*/main_parcial.pdf
+
+# Auxiliares de LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.log
+*.out
+*.run.xml
+*.toc
