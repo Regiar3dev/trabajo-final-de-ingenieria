@@ -60,7 +60,7 @@ H1 MVP web completo (M4) · H2 Lanzamiento web en Rosario (M6) · H3 App móvil 
 - Marketplace en la etapa 3, con preparación en el año 2. Línea Esencial en el año 2.
 - No se muestra el hito de punto de equilibrio ni se incluye cierre para inversores (decisión del autor).
 - Sin referencias a los cap. 6–9 (el Seminario solo incluye 1–5).
-- Pendiente: contrastar las duraciones con el estado real del backend/frontend (`/mnt/almacenamiento/Repositorios/MDW/`) y con los 74 semanas del PERT de `AdminDeProyectos.docx` (Danni, 2025).
+- Pendiente: contrastar las duraciones con el estado real del backend/frontend (`/mnt/almacenamiento/Repositorios/MDW/`) y con los 74 semanas del PERT de `AdminDeProyectos.docx` (trabajo grupal de Administración de Proyectos, 2025).
 
 ## Estado
 - [x] Idea estimada
