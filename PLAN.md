@@ -104,4 +104,4 @@ Fase 0 → 1 → 3 (2 CU) → Resumen → **Seminario listo** → 2 → 3 (2 CU 
 - Cap. 6: encuesta de 6.4.4 (resultados), política de descuentos propuesta (validar), plan de medios del primer año (no incluido), cuotas de mercado sin conciliar con el cap. 8, identidad visual (logo).
 - Redibujar la figura de cadena de valor (2.2.2) con texto más legible y reemplazar `documentation/assets/2.2.2 Analisis de Cadena de Valor.png` (encabezados en inglés aceptables; ver también la nota sobre infraestructura en "Inconsistencias").
 - Tomás: definir y documentar sus CU de Jugador (app móvil).
-- Carátula: Regiardo completa (legajo B00072252-T1). Sede (120 UAI - REGIONAL ROSARIO) y profesores (Sartorio, Alejandro Roberto; Banega, Matias Pablo) cargados para ambos alumnos. **Falta solo el legajo de Bassi.**
+- Carátula: Regiardo completa (legajo B00072252-T1) y Bassi Completa(B00078482-T1). Sede (120 UAI - REGIONAL ROSARIO) y profesores (Sartorio, Alejandro Roberto; Banega, Matias Pablo) cargados para ambos alumnos.
