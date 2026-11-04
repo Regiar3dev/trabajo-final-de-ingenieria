@@ -101,10 +101,23 @@ La plataforma deberá alcanzar niveles de monetización suficientes mediante sus
 
 [En este capítulo deberá explicarse en la forma más exhaustiva posible la estrategia general del negocio en sus distintos planos. Más allá de la estructura propuesta para la presentación, deberán agregarse todos los items adicionales que correspondan de acuerdo con las características específicas y condiciones del negocio. Así, por ejemplo, si el negocio general va a desagregarse en un conjunto de unidades de negocios, se deberá incluir un apartado explicativo sobre la estrategia de portafolio y la evolución prevista para la misma en sus distintas etapas; si se trata de una empresa en marcha o de una nueva unidad de negocios en un portafolio ya existente, deberán desarrollarse las estrategias de crecimiento previstas a lo largo del ciclo del proyecto, con especial énfasis en las interrelaciones estratégicas a generar, etc. Es importante, en los casos que este previsto, ser lo más descriptivo posible en la política de alianzas y opciones de partnership que pretenden emplearse, demostrando como las mismas fortalecen el posicionamiento y/o consolidan el desarrollo previsto. No está mal citar conceptos teóricos o fuentes bibliográficas para apoyar la descripción de las estrategias propuestas, como tampoco incluir herramientas de análisis tales como matrices, cuadros, etc.; pero en todos los casos las mismas deben ser “adaptadas” y no “adoptadas” para su presentación y tampoco abuse de este recurso. Evite copiar y pegar.]
 
+## Ajustes acordados en la redacción (Fase 1)
+- 1.1: se explicita el tipo de E-Business (SaaS + marketplace) y la modalidad de E-Commerce (B2C freemium + C2C).
+- 1.3: se listan las ventajas competitivas (segmento propio, núcleo gratuito, contenido comunitario).
+- 1.4: se estructuran los factores de éxito (originalidad, precio, calidad, experiencia, comunidad) y se agregan carencias y cómo abordarlas. Se aclara: núcleo de gestión gratuito; premium = contenido personalizable y servicios adicionales.
+- 1.9: cada valor nuclear lleva una breve explicación (redacción propuesta, a validar).
+- 1.10: estrategia declarada = enfoque con diferenciación (Porter); la gratuidad del núcleo la refuerza.
+- 1.12: Porter = enfoque; Kotler = nichero; alianzas (creadores, comunidades, eventos/tiendas); secuencia Rosario → regional → nacional. Sin referencias a capítulos 6–9 (el Seminario solo incluye 1–5).
+- Referencias nuevas en `referencias.bib`: porter1985, kotler2016 (verificar edición).
+
 ## Fuentes a consultar
 - `../../legacy/README.md`
 
+- 1.4: la infraestructura inicial es propia (on-premise) con escalado a la nube cuando crezca la base de usuarios (alineado con cap. 5, 8 y 9).
+
+- 1.1 y 1.12: el marketplace (C2C) se habilita en la 3.ª etapa; secuencia por etapas Lanzamiento/Consolidación/Expansión alineada con cap. 5–8.
+
 ## Estado
-- [ ] Idea estimada
-- [ ] Texto redactado
+- [x] Idea estimada
+- [x] Texto redactado
 - [ ] Revisado

@@ -73,7 +73,14 @@ Jugadores: usuarios secundarios que participan de las campañas creadas por un D
 
 Creadores de contenido: usuarios que participan del marketplace ofreciendo campañas, mapas y recursos narrativos, constituyendo tanto oferta de contenido como una fuente adicional de ingresos para la plataforma.
 
+## Ajustes acordados en la redacción (Fase 1)
+- 3.1: el cuadro FODA se redibuja en LaTeX (TikZ, vectorial) por baja resolución del PNG (600×436); `assets/3.1 Cuadro FODA.png` queda sin uso.
+- 3.2: cada variable referencia el análisis del cap. 2 (según la pauta de la guía). Se unifica "hobby" → "pasatiempo".
+- 3.4 ¿Quiénes son los potenciales usuarios? **se elimina del cap. 3** (duplica 4.3). Verificar al llegar al cap. 4 que 4.3 cubra DMs, jugadores y creadores de contenido.
+
+- 3.2: la fortaleza de costos se redacta con servidor propio inicial y escalado a la nube (alineado con cap. 5, 8 y 9).
+
 ## Estado
-- [ ] Idea estimada
-- [ ] Texto redactado
+- [x] Idea estimada
+- [x] Texto redactado
 - [ ] Revisado
