@@ -1,0 +1,457 @@
+@startuml class-full
+title Diagrama de Clases — Vista General del Sistema (backend)
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 20
+skinparam ranksep 30
+hide circle
+skinparam class {
+  BackgroundColor<<Controller>> #AEDFF7
+  BackgroundColor<<Service>> #FFE0A3
+  BackgroundColor<<Repository>> #E6D5F5
+  BackgroundColor<<Entity>> #C8F0C8
+  BackgroundColor<<Middleware>> #EEEEEE
+  BackgroundColor<<Gateway>> #FFD6D6
+}
+
+package "Transversal (shared)" as pSh #FAFAFA {
+  class AuthMiddleware <<Middleware>> {
+    + handle(req, res, next): void
+  }
+  class UserContextMiddleware <<Middleware>> {
+    + handle(req, res, next): void
+  }
+  class RequireCampaignRole <<Middleware>> {
+    + handle(role: "DM" | "Player"): RequestHandler
+  }
+  class ValidationMiddleware <<Middleware>> {
+    + handle(schema: Schema): RequestHandler
+  }
+}
+
+package "auth" as pAuth #F5FAFF {
+  class AuthController <<Controller>> {
+    + register(req, res): void
+    + login(req, res): void
+  }
+  class AuthService <<Service>> {
+    + register(email: string, password: string, displayName: string): AuthResult
+    + login(email: string, password: string): AuthResult
+    + verifyToken(token: string): TokenPayload
+    - hashPassword(password: string): string
+    - signToken(userId: number): string
+  }
+  class UserRepository <<Repository>> {
+    + create(data): User
+    + findByEmail(email: string): User
+    + findById(id: number): User
+  }
+  class User <<Entity>> {
+    - id: number
+    - email: string
+    - passwordHash: string
+    - displayName: string
+    - role: "user" | "admin"
+  }
+}
+
+package "campaign" as pCamp #F5FAFF {
+  class CampaignController <<Controller>> {
+    + createCampaign(req, res): void
+    + getCampaigns(req, res): void
+    + getCampaignDetails(req, res): void
+    + updateCampaign(req, res): void
+    + deleteCampaign(req, res): void
+    + regenerateInviteCode(req, res): void
+    + removePlayer(req, res): void
+    + joinCampaign(req, res): void
+    + leaveCampaign(req, res): void
+  }
+  class CampaignService <<Service>> {
+    + createCampaign(data, dmUserId: number): Campaign
+    + getCampaignsByUserId(userId: number): Campaign[]
+    + getCampaignDetails(campaignId: number, userId: number): CampaignView
+    + updateCampaign(campaignId: number, data): Campaign
+    + deleteCampaign(campaignId: number): void
+    + regenerateInviteCode(campaignId: number): string
+    + removePlayer(campaignId: number, userId: number): void
+    + userJoinCampaign(userId: number, inviteCode: string): Campaign
+    + leaveCampaign(userId: number, campaignId: number): void
+    - generateUniqueInviteCode(): string
+    - toViewForRole(campaign: Campaign, role: string): CampaignView
+  }
+  class CampaignRepository <<Repository>> {
+    + create(data, inviteCode: string, dmUserId: number): Campaign
+    + findById(id: number): Campaign
+    + findByInviteCode(code: string): Campaign
+    + findByUser(userId: number): Campaign[]
+    + update(id: number, data): Campaign
+    + updateInviteCode(id: number, code: string): void
+    + addPlayer(campaignId: number, userId: number): void
+    + removePlayer(campaignId: number, userId: number): void
+    + delete(id: number): void
+  }
+  class Campaign <<Entity>> {
+    - id: number
+    - name: string
+    - description: string
+    - inviteCode: string
+    - dmUserId: number
+  }
+  class CampaignPlayer <<Entity>> {
+    - campaignId: number
+    - userId: number
+    - joinedAt: Date
+  }
+}
+
+package "session" as pSes #F5FAFF {
+  class SessionController <<Controller>> {
+    + createSession(req, res): void
+    + getSessions(req, res): void
+    + getSessionById(req, res): void
+    + joinSession(req, res): void
+    + leaveSession(req, res): void
+    + startSession(req, res): void
+    + pauseSession(req, res): void
+    + endSession(req, res): void
+    + addDateProposals(req, res): void
+    + removeDateProposal(req, res): void
+    + voteDateProposal(req, res): void
+    + getDateProposals(req, res): void
+    + confirmDate(req, res): void
+    + rescheduleSession(req, res): void
+    + updateNotes(req, res): void
+    + transferNotes(req, res): void
+  }
+  class SessionService <<Service>> {
+    + createSession(campaignId: number, data): SessionCreated
+    + getSessionsByCampaign(campaignId: number): Session[]
+    + getSessionById(sessionId: number, role: string): SessionView
+    + joinSession(sessionId: number, userId: number): Session
+    + leaveSession(sessionId: number, userId: number): Session
+    + startSession(sessionId: number): Session
+    + pauseSession(sessionId: number): Session
+    + endSession(sessionId: number): Session
+    + addDateProposals(sessionId: number, dates: Date[]): DateProposal[]
+    + removeDateProposal(sessionId: number, proposalId: number): void
+    + voteDateProposal(proposalId: number, userId: number, answer: VoteAnswer): DateVote
+    + getDateProposals(sessionId: number): ProposalsResult
+    + confirmDate(sessionId: number, proposalId: number): Session
+    + rescheduleSession(sessionId: number, startDate: Date): Session
+    + updateNotes(sessionId: number, notesDM?: string, notesPlayers?: string): Session
+    + transferNotes(targetId: number, fromId: number, fields: string[]): Session
+    - isSameDay(a: Date, b: Date): boolean
+  }
+  class DateSuggestionPolicy <<Service>> {
+    + suggest(proposals: ProposalWithVotes[]): number | null
+  }
+  class SessionRepository <<Repository>> {
+    + create(data, status: SessionStatus): Session
+    + findById(id: number): Session
+    + findByCampaign(campaignId: number): Session[]
+    + findPrevious(campaignId: number, sessionNumber: number): Session
+    + updateStatus(id: number, status: SessionStatus, startDate?: Date): Session
+    + setStartDate(id: number, date: Date): Session
+    + updateNotes(id: number, notesDM?: string, notesPlayers?: string): Session
+    + addParticipant(sessionId: number, userId: number): void
+    + removeParticipant(sessionId: number, userId: number): void
+    + createProposals(sessionId: number, dates: Date[]): DateProposal[]
+    + deleteProposal(proposalId: number): void
+    + findProposalsWithVotes(sessionId: number): ProposalWithVotes[]
+    + upsertVote(proposalId: number, userId: number, answer: VoteAnswer): DateVote
+  }
+  class Session <<Entity>> {
+    - id: number
+    - campaignId: number
+    - sessionNumber: number
+    - title: string
+    - description: string
+    - status: SessionStatus
+    - startDate: Date [0..1]
+    - endDate: Date [0..1]
+    - notesDM: string
+    - notesPlayers: string
+  }
+  class SessionParticipant <<Entity>> {
+    - sessionId: number
+    - userId: number
+  }
+  class DateProposal <<Entity>> {
+    - id: number
+    - sessionId: number
+    - proposedAt: Date
+  }
+  class DateVote <<Entity>> {
+    - proposalId: number
+    - userId: number
+    - answer: "yes" | "no" | "maybe"
+    - votedAt: Date
+  }
+}
+
+package "character" as pChar #F5FAFF {
+  class CharacterController <<Controller>> {
+    + createCharacter(req, res): void
+    + getCharacterDetails(req, res): void
+    + getPlayerCharacters(req, res): void
+    + updateCharacter(req, res): void
+    + deleteCharacter(req, res): void
+  }
+  class CharacterService <<Service>> {
+    + createCharacter(data): Character
+    + getCharacterDetails(characterId: number): Character
+    + getPlayerCharacters(userId: number): Character[]
+    + updateCharacter(characterId: number, data): Character
+    + deleteCharacter(characterId: number): void
+    - validateAgainstRuleSet(campaignId: number, data): void
+  }
+  class CharacterRepository <<Repository>> {
+    + create(data): Character
+    + findById(id: number): Character
+    + findByOwner(userId: number): Character[]
+    + findByCampaign(campaignId: number): Character[]
+    + update(id: number, data): Character
+    + delete(id: number): void
+  }
+  class Character <<Entity>> {
+    - id: number
+    - campaignId: number
+    - ownerUserId: number
+    - name: string
+    - race: string
+    - class: string
+    - level: number
+    - xp: number
+    - hp: number
+    - maxHp: number
+    - armorClass: number
+    - strength, dexterity, constitution: number
+    - intelligence, wisdom, charisma: number
+    - equipment: string
+    - background: string
+  }
+  class CharacterSkill <<Entity>> {
+    - characterId: number
+    - skillName: string
+    - value: number
+  }
+}
+
+package "event y session-log" as pEv #F5FAFF {
+  class EventController <<Controller>> {
+    + registerEvent(req, res): void
+    + getEvents(req, res): void
+    + addLog(req, res): void
+    + getLogs(req, res): void
+  }
+  class SessionEventService <<Service>> {
+    + registerEvent(sessionId: number, type: string, value: number, characterIds: number[], payload): SessionEvent
+    + getEventsBySession(sessionId: number): SessionEvent[]
+    - applyEffect(event: SessionEvent, characters: Character[]): Character[]
+    - clampHp(hp: number, maxHp: number): number
+  }
+  class SessionLogService <<Service>> {
+    + addSessionLog(sessionId: number, type: string, message: string, characterIds?: number[]): SessionLog
+    + getSessionLogs(sessionId: number, type?: string): SessionLog[]
+    + logAction(sessionId: number, eventId: number, message: string): SessionLog
+  }
+  class SessionEventRepository <<Repository>> {
+    + create(data, characterIds: number[]): SessionEvent
+    + findBySession(sessionId: number): SessionEvent[]
+  }
+  class SessionLogRepository <<Repository>> {
+    + create(sessionId: number, type: string, message: string, sourceEventId?: number): SessionLog
+    + findBySession(sessionId: number, type?: string): SessionLog[]
+  }
+  class SessionGateway <<Gateway>> {
+    + emit(sessionId: number, event: SessionEvent): void
+    - authenticateHandshake(token: string): TokenPayload
+    - joinRoom(socket, sessionId: number): void
+  }
+  class SessionEvent <<Entity>> {
+    - id: number
+    - sessionId: number
+    - type: "damage" | "healing" | "xp" | "loot" | "custom"
+    - value: number
+    - payload: object
+    - createdAt: Date
+  }
+  class SessionLog <<Entity>> {
+    - id: number
+    - sessionId: number
+    - type: "combat" | "general" | "action"
+    - message: string
+    - sourceEventId: number [0..1]
+    - createdAt: Date
+  }
+}
+
+package "ruleset" as pRs #F5FAFF {
+  class RuleSetController <<Controller>> {
+    + getEffectiveRuleSet(req, res): void
+    + createOverride(req, res): void
+    + removeOverride(req, res): void
+  }
+  class RuleSetService <<Service>> {
+    + assignBaseRuleSystem(campaignId: number, ruleSystemId: number): CampaignRuleSet
+    + getEffectiveRuleSet(campaignId: number): CatalogEntry[]
+    + createOverride(campaignId: number, data): RuleOverride
+    + removeOverride(campaignId: number, overrideId: number): void
+    + getProviderFor(campaignId: number): IRuleSetProvider
+    + isBanned(campaignId: number, targetKey: string): boolean
+  }
+  class RuleSetRepository <<Repository>> {
+    + createRuleSet(campaignId: number, ruleSystemId: number): CampaignRuleSet
+    + findRuleSetWithOverrides(campaignId: number): CampaignRuleSet
+    + upsertOverride(campaignId: number, data): RuleOverride
+    + deleteOverride(overrideId: number): void
+  }
+  interface IRuleSetProvider {
+    + getItem(key: string): ItemStats
+    + getSpell(key: string): SpellStats
+    + getWeapon(key: string): WeaponStats
+    + getMonster(key: string): MonsterStats
+    + list(targetType: string): CatalogEntry[]
+    + isBanned(targetType: string, key: string): boolean
+  }
+  class DnD5eRuleSetProvider {
+    - apiClient: DnD5eApiClient
+  }
+  class "PathfinderRuleSetProvider (futuro)" as PathfinderRuleSetProvider {
+  }
+  class CampaignRuleSetDecorator {
+    - wrapped: IRuleSetProvider
+    - overrides: RuleOverride[]
+  }
+  class RuleSetProviderFactory {
+    + {static} createFor(ruleSystem: RuleSystem): IRuleSetProvider
+  }
+  class DnD5eApiClient {
+    - baseUrl: string
+    + get(endpoint: string): any
+  }
+  class RuleSystem <<Entity>> {
+    - id: number
+    - name: string
+    - sourceType: string
+  }
+  class CampaignRuleSet <<Entity>> {
+    - id: number
+    - campaignId: number
+    - ruleSystemId: number
+  }
+  class RuleOverride <<Entity>> {
+    - id: number
+    - targetType: "item" | "spell" | "weapon" | "category"
+    - targetKey: string
+    - overrideType: "ban" | "modify_stat"
+    - payload: object
+  }
+}
+
+package "npc-dialogue" as pNpc #F5FAFF {
+  class NpcDialogueController <<Controller>> {
+    + generateDialogue(req, res): void
+  }
+  class NpcDialogueService <<Service>> {
+    + generateDialogue(sessionId: number, params: NpcParams): string
+    - buildContext(session: Session): DialogueContext
+  }
+  class AiDialogueClient {
+    - baseUrl: string
+    - timeoutMs: number
+    + generate(context: DialogueContext, params: NpcParams): string
+  }
+  class AiServiceUnavailable <<Exception>> {
+    + message: string
+  }
+  class NpcParams {
+    - race: string
+    - class: string
+    - statusPrompts: string[]
+    - idea: string
+  }
+  class DialogueContext {
+    - campaignName: string
+    - ruleSystem: string
+    - sessionSummary: string
+  }
+}
+
+' ---- Capas dentro de cada módulo ----
+AuthController --> AuthService
+AuthService --> UserRepository
+CampaignController --> CampaignService
+CampaignService --> CampaignRepository
+SessionController --> SessionService
+SessionService --> SessionRepository
+SessionService --> DateSuggestionPolicy
+CharacterController --> CharacterService
+CharacterService --> CharacterRepository
+EventController --> SessionEventService
+EventController --> SessionLogService
+SessionEventService --> SessionEventRepository
+SessionEventService --> SessionLogService
+SessionEventService --> SessionGateway
+SessionEventService --> SessionRepository
+SessionEventService --> CharacterRepository
+SessionEventService --> RuleSetService
+SessionLogService --> SessionLogRepository
+RuleSetController --> RuleSetService
+RuleSetService --> RuleSetRepository
+RuleSetService --> RuleSetProviderFactory
+RuleSetService --> CampaignRuleSetDecorator
+NpcDialogueController --> NpcDialogueService
+NpcDialogueController --> SessionLogService
+NpcDialogueService --> AiDialogueClient
+NpcDialogueService --> NpcParams
+NpcDialogueService --> DialogueContext
+AiDialogueClient --> AiServiceUnavailable
+
+' ---- Colaboración entre módulos ----
+CampaignService --> RuleSetService
+CharacterService --> RuleSetService
+NpcDialogueService --> SessionRepository
+AuthMiddleware --> AuthService : verifyToken
+
+' ---- Patrones ----
+IRuleSetProvider <|.. DnD5eRuleSetProvider
+IRuleSetProvider <|.. PathfinderRuleSetProvider
+IRuleSetProvider <|.. CampaignRuleSetDecorator
+CampaignRuleSetDecorator o-- IRuleSetProvider
+RuleSetProviderFactory --> IRuleSetProvider
+DnD5eRuleSetProvider --> DnD5eApiClient
+
+' ---- Dominio ----
+User "1" -- "0..*" Campaign : DM
+Campaign "1" *-- "0..*" CampaignPlayer
+Campaign "1" *-- "0..*" Session
+Campaign "1" *-- "0..*" Character
+Campaign "1" -- "1" CampaignRuleSet
+RuleSystem "1" -- "0..*" CampaignRuleSet
+CampaignRuleSet "1" *-- "0..*" RuleOverride
+Session "1" *-- "0..*" SessionParticipant
+Session "1" *-- "0..*" DateProposal
+DateProposal "1" *-- "0..*" DateVote
+Session "1" *-- "0..*" SessionEvent
+Session "1" *-- "0..*" SessionLog
+Character "1" *-- "0..*" CharacterSkill
+SessionEvent "0..*" -- "1..*" Character : afecta a
+SessionEvent "1" -- "0..1" SessionLog : origina
+
+' ---- Disposición en cuadrícula (enlaces invisibles) ----
+AuthMiddleware -[hidden]down- AuthController
+UserRepository -[hidden]down- CampaignController
+CampaignRepository -[hidden]down- NpcDialogueController
+SessionRepository -[hidden]down- CharacterController
+RuleSetRepository -[hidden]down- EventController
+UserContextMiddleware -[hidden]right- SessionController
+Campaign -[hidden]right- SessionController
+SessionController -[hidden]right- RuleSetController
+CharacterController -[hidden]right- EventController
+
+@enduml

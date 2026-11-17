@@ -1,5 +1,5 @@
 @startuml sequence-session-event
-title Secuencia — Registrar Evento de Sesión, Difusión en Tiempo Real y Bitácora (UC-D6)
+title Secuencia — Registrar Evento de Sesión, Difusión en Tiempo Real y Bitácora (CU-005-001)
 
 actor DM
 actor "Jugador\n(afectado)" as Player
@@ -42,7 +42,7 @@ note over WS
   de verdad es SQL Server (SessionEvent
   + SessionLog). Si un jugador se
   reconecta, reconstruye el estado
-  consultando la bitácora (UC-D7) y
+  consultando la bitácora (CU-005-011) y
   la ficha del personaje, no depende
   de haber recibido el mensaje de socket.
 end note

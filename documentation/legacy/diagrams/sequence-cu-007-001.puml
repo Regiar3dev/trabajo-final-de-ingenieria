@@ -1,0 +1,77 @@
+@startuml sequence-cu-007-001
+title Secuencia — CU-007-001 Generar Diálogo de NPC (DM)
+
+actor DM
+participant "Frontend" as FE
+participant "NpcDialogueController" as NDC
+participant "requireCampaignRole" as RoleMW
+participant "NpcDialogueService" as NDS
+participant "AiDialogueClient" as Client
+participant "Servicio de Diálogo\n(externo)" as Ext
+participant "SessionLogService" as SLS
+database "SQL Server" as DB
+
+== Definir parámetros y generar (CU-007-002, CU-007-004) ==
+DM -> FE : Indica raza, clase, rasgos de estado\ny una idea del diálogo
+FE -> NDC : POST /sessions/:sessionId/npc-dialogue\n{race, class, statusPrompts[], idea}
+NDC -> RoleMW : valida rol DM en la campaña
+RoleMW --> NDC : autorizado
+NDC -> NDS : generateDialogue(sessionId, params)
+NDS -> DB : SELECT sesión, campaña y RuleSet
+DB --> NDS : contexto
+alt la sesión no está en curso
+  NDS --> NDC : error (sesión no en curso)
+  NDC --> FE : 409 Conflict
+  FE --> DM : Informa que la sesión debe estar en curso
+else sesión en curso
+  NDS -> Client : generate(context, params)
+  Client -> Ext : POST /generate (HTTP/JSON, con tiempo de espera)
+
+  note over Ext
+    Internamente: Pipes & Filters.
+    El prompt se construye con Blackboard
+    (CU-007-003) y el proveedor de IA queda
+    detrás de una Facade.
+  end note
+
+  alt el servicio responde
+    Ext --> Client : 200 OK (texto)
+    Client --> NDS : dialogueText
+    NDS --> NDC : dialogueText
+    NDC --> FE : 200 OK
+    FE --> DM : Muestra el diálogo generado
+  else falla o tiempo agotado (CU-007-008)
+    Ext --> Client : error / sin respuesta
+    Client --> NDS : AiServiceUnavailable
+    NDS --> NDC : error controlado
+    NDC --> FE : 503 Service Unavailable
+    FE --> DM : Informa que la generación no está disponible
+  end
+end
+
+== Regenerar (CU-007-006) ==
+DM -> FE : Solicita otro diálogo
+FE -> NDC : POST /sessions/:sessionId/npc-dialogue (mismos parámetros)
+note right of NDC : Repite el flujo de generación;\nel diálogo anterior se descarta.
+
+== Guardar en bitácora (CU-007-005) ==
+DM -> FE : Elige "Guardar en bitácora"
+FE -> NDC : POST /sessions/:sessionId/logs\n{type: "general", message: dialogueText}
+NDC -> SLS : addSessionLog(sessionId, "general", dialogueText)
+SLS -> DB : INSERT INTO SessionLog (type = "general")
+DB --> SLS : entrada creada
+SLS --> NDC : sessionLog
+NDC --> FE : 201 Created
+FE --> DM : Diálogo guardado
+
+== Consultar historial (CU-007-007) ==
+DM -> FE : Abre el historial de diálogos
+FE -> NDC : GET /sessions/:sessionId/logs?type=general
+NDC -> SLS : getSessionLogs(sessionId, "general")
+SLS -> DB : SELECT ... WHERE type = "general"
+DB --> SLS : entradas
+SLS --> NDC : logs[]
+NDC --> FE : 200 OK
+FE --> DM : Muestra los diálogos guardados
+
+@enduml

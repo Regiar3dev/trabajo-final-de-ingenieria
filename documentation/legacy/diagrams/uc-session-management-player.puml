@@ -8,28 +8,34 @@ skinparam shadowing false
 actor "Jugador\n(Player)" as Player
 
 rectangle "Gestión de Sesiones" {
-  usecase "UC-D0\nGestionar Sesiones\nde Campaña" as UCD0 <<core>>
-  usecase "UC-D2\nUnirse / Abandonar\nSesión" as UCD2
-  usecase "UC-D5\nConsultar Sesiones\ny Detalle" as UCD5
+  usecase "CU-004-001\nGestionar Sesiones\nde Campaña" as UCD0 <<core>>
+  usecase "CU-004-010\nUnirse / Abandonar\nSesión" as UCD2
+  usecase "CU-004-003\nConsultar Sesiones\ny Detalle" as UCD5
+  usecase "CU-004-009\nVotar Fechas" as UCI2
+  usecase "CU-004-006\nConsultar Propuestas\ny Resultados" as UCI3
   usecase "Recibir Evento\nen Tiempo Real\n(WebSocket)" as UCD6a
-  usecase "UC-D7\nGestionar Bitácora\nde Sesión" as UCD7
+  usecase "CU-005-011\nGestionar Bitácora\nde Sesión" as UCD7
   usecase "Consultar Bitácora" as UCD7c
 }
 
 Player --> UCD0
 Player --> UCD5
+Player --> UCI2
+Player --> UCI3
 Player --> UCD6a
 Player --> UCD7c
 
 UCD0 ..> UCD5 : <<include>>
 UCD2 ..> UCD0 : <<extend>>
+UCI2 ..> UCD0 : <<extend>>
+UCD0 ..> UCI3 : <<include>>
 UCD7 ..> UCD7c : <<include>>
 
 note bottom of UCD6a
   El Jugador recibe la actualización
   de su personaje en tiempo real
   cuando el DM registra un evento
-  (UC-D6, ver diagrama DM). No
+  (CU-005-001, ver diagrama DM). No
   registra eventos por sí mismo.
 end note
 

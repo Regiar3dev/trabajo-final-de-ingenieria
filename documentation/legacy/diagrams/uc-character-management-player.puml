@@ -9,12 +9,12 @@ actor "Jugador\n(Player)" as Player
 actor "API DnD5e" as DnD5e <<external>>
 
 rectangle "Gestión de Personajes" {
-  usecase "UC-C0\nGestionar Personajes\nde Usuario" as UCC0 <<core>>
-  usecase "UC-C1\nCrear Personaje" as UCC1
-  usecase "UC-C2\nEditar Personaje" as UCC2
-  usecase "UC-C3\nEliminar Personaje" as UCC3
-  usecase "UC-C4\nConsultar Personajes" as UCC4
-  usecase "UC-C5\nConsultar Catálogo\nD&D5e" as UCC5
+  usecase "CU-003-001\nGestionar Personajes\nde Usuario" as UCC0 <<core>>
+  usecase "CU-003-002\nCrear Personaje" as UCC1
+  usecase "CU-003-003\nEditar Personaje" as UCC2
+  usecase "CU-003-004\nEliminar Personaje" as UCC3
+  usecase "CU-003-005\nConsultar Personajes" as UCC4
+  usecase "CU-003-006\nConsultar Catálogo\nD&D5e" as UCC5
 }
 
 Player --> UCC0

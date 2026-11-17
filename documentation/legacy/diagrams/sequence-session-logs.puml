@@ -1,5 +1,5 @@
 @startuml sequence-session-logs
-title Secuencia — Registrar y Consultar Bitácora de Sesión (UC-D7)
+title Secuencia — Registrar y Consultar Bitácora de Sesión (CU-005-011)
 
 actor DM
 actor Jugador
@@ -13,7 +13,7 @@ note over DM, DB
   Este diagrama cubre entradas "combat" y "general"
   redactadas manualmente por el DM. Las entradas
   "action" (generadas automáticamente al registrar un
-  SessionEvent) se muestran en sequence-session-event.puml (UC-D6).
+  SessionEvent) se muestran en sequence-session-event.puml (CU-005-001).
 end note
 
 == Registrar entrada de combate ==

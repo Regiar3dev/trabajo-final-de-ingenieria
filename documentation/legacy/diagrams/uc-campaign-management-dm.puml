@@ -8,11 +8,11 @@ skinparam shadowing false
 actor "Dungeon Master\n(DM)" as DM
 
 rectangle "Administración de Campañas" {
-  usecase "UC-B0\nAdministrar\nCampañas" as UCB0 <<core>>
-  usecase "UC-B1\nCrear Campaña" as UCB1
-  usecase "UC-B4\nEditar / Eliminar\nCampaña" as UCB4
-  usecase "UC-B5\nConsultar Campañas\ny Detalle" as UCB5
-  usecase "UC-A2\nIniciar Sesión" as UCA2 <<external-uc>>
+  usecase "CU-002-001\nAdministrar\nCampañas" as UCB0 <<core>>
+  usecase "CU-002-002\nCrear Campaña" as UCB1
+  usecase "CU-002-004\nEditar / Eliminar\nCampaña" as UCB4
+  usecase "CU-002-003\nConsultar Campañas\ny Detalle" as UCB5
+  usecase "CU-001-003\nIniciar Sesión" as UCA2 <<external-uc>>
 }
 
 DM --> UCB0

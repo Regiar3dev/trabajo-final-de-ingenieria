@@ -1,0 +1,49 @@
+@startuml uc-cu-002-001
+title CU-002-001 (DM) — Administrar Campañas
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Dungeon Master\n(DM)" as DM
+actor "Jugador" as Player <<secundario>>
+
+rectangle "Gestión de Campañas" {
+  usecase "CU-002-001\nAdministrar Campañas" as C0 <<core>>
+  usecase "CU-002-002\nCrear Campaña" as C2
+  usecase "CU-002-003\nConsultar Campañas\ny Detalle" as C3
+  usecase "CU-002-004\nEditar Campaña" as C4
+  usecase "CU-002-005\nEliminar Campaña" as C5
+  usecase "CU-002-006\nGestionar Código\nde Invitación" as C6
+  usecase "CU-002-007\nRemover Jugador\nde la Campaña" as C7
+  usecase "CU-002-008\nUnirse a una\nCampaña" as C8
+  usecase "CU-002-009\nAbandonar una\nCampaña" as C9
+  usecase "CU-006-002\nAsignar Sistema de\nReglas Base" as R2 <<externo>>
+}
+
+DM --> C0
+Player --> C8
+Player --> C9
+Player --> C3
+
+C0 ..> C2 : <<include>>
+C0 ..> C3 : <<include>>
+C2 ..> R2 : <<include>>
+C4 ..> C0 : <<extend>>
+C5 ..> C0 : <<extend>>
+C6 ..> C0 : <<extend>>
+C7 ..> C0 : <<extend>>
+C8 ..> C0 : <<extend>>
+C9 ..> C0 : <<extend>>
+
+note bottom of C3
+  El DM ve el detalle completo; el Jugador,
+  una vista reducida (sin datos del DM).
+end note
+
+note bottom of C6
+  Regenerar el código invalida el anterior;
+  los jugadores ya unidos no se ven afectados.
+end note
+
+@enduml

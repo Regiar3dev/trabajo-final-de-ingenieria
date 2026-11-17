@@ -9,7 +9,7 @@ participant "DnD5eRuleSetProvider" as BaseProvider
 database "SQL Server" as DB
 participant "API DnD5e" as DnD5e <<external>>
 
-Jugador -> ChS : Solicita stats de "Longsword"\npara un personaje (UC-C1 / UC-C2)
+Jugador -> ChS : Solicita stats de "Longsword"\npara un personaje (CU-003-002 / CU-003-003)
 ChS -> DB : SELECT rule_system_id FROM CampaignRuleSet\nWHERE campaign_id = ?
 DB --> ChS : rule_system_id
 ChS -> Factory : createFor(ruleSystem)

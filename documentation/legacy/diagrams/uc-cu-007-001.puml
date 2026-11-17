@@ -1,0 +1,51 @@
+@startuml uc-cu-007-001
+title CU-007-001 (DM) — Generar Diálogo de NPC
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Dungeon Master\n(DM)" as DM
+actor "Servicio de Generación\nde Diálogo (IA)" as Ai <<externo>>
+
+rectangle "Generación de Diálogo de NPC" {
+  usecase "CU-007-001\nGenerar Diálogo\nde NPC" as C0 <<core>>
+  usecase "CU-007-002\nDefinir Parámetros\ndel NPC" as C2
+  usecase "CU-007-003\nConstruir Prompt\n(Blackboard)" as C3
+  usecase "CU-007-004\nSolicitar Generación\nal Servicio de IA" as C4
+  usecase "CU-007-005\nGuardar Diálogo en\nBitácora General" as C5
+  usecase "CU-007-006\nRegenerar Diálogo" as C6
+  usecase "CU-007-007\nConsultar Historial\nde Diálogos" as C7
+  usecase "CU-007-008\nManejar Falla del\nServicio de IA" as C8
+  usecase "CU-004-001\nGestionar Sesiones\nde Campaña" as S0 <<externo>>
+}
+
+DM --> C0
+DM --> C7
+
+C0 ..> S0 : <<extend>>\n(requiere sesión en curso)
+C0 ..> C2 : <<include>>
+C0 ..> C3 : <<include>>
+C0 ..> C4 : <<include>>
+C5 ..> C0 : <<extend>>\n(guardado manual)
+C6 ..> C0 : <<extend>>
+C7 ..> C0 : <<extend>>
+C8 ..> C4 : <<extend>>\n(si el servicio falla)
+
+C3 --> Ai
+C4 --> Ai
+
+note bottom of C0
+  El servicio externo es un pipeline
+  Pipes & Filters; la construcción del
+  prompt usa Blackboard y el proveedor
+  de IA se oculta tras una Facade.
+end note
+
+note bottom of C5
+  El diálogo no se guarda solo:
+  el DM decide si lo guarda como
+  entrada general de la bitácora.
+end note
+
+@enduml

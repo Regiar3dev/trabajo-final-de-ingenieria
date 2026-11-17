@@ -8,11 +8,11 @@ skinparam shadowing false
 actor "Dungeon Master\n(DM)" as DM
 
 rectangle "Gestión de Enemigos (TBD)" {
-  usecase "UC-E0 (TBD)\nGestionar Enemigos\nde Campaña" as UCE0 <<core>>
-  usecase "UC-E1 (TBD)\nCrear Enemigo" as UCE1
-  usecase "UC-E2 (TBD)\nEditar Enemigo" as UCE2
-  usecase "UC-E3 (TBD)\nEliminar Enemigo" as UCE3
-  usecase "UC-E4 (TBD)\nConsultar Enemigos" as UCE4
+  usecase "CU-009-001 (TBD)\nGestionar Enemigos\nde Campaña" as UCE0 <<core>>
+  usecase "CU-009-002 (TBD)\nCrear Enemigo" as UCE1
+  usecase "CU-009-003 (TBD)\nEditar Enemigo" as UCE2
+  usecase "CU-009-004 (TBD)\nEliminar Enemigo" as UCE3
+  usecase "CU-009-005 (TBD)\nConsultar Enemigos" as UCE4
 }
 
 DM --> UCE0

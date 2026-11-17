@@ -2,12 +2,14 @@
 
 Entidades principales (modeladas como tablas relacionales en **SQL Server**):
 
-- **User**: identidad de la aplicación. Gestiona sus propias credenciales (email + password); el mecanismo concreto de autenticación se definirá como decisión de arquitectura.
+- **User**: identidad de la aplicación. Gestiona sus propias credenciales (email + password); la autenticación es propia, basada en JWT (ver `architecture.md`).
 - **Campaign**: agrega un DM (`dm_user_id`), una lista de jugadores (tabla `CampaignPlayer`), personajes y sesiones. Posee un código de invitación único.
 - **CampaignPlayer**: tabla intermedia que resuelve la relación muchos-a-muchos entre `User` y `Campaign` para los jugadores de una campaña.
 - **Character**: ficha de personaje jugable, perteneciente a un `owner_user_id` dentro de una `Campaign`.
 - **CharacterSkill**: tabla intermedia clave-valor para las habilidades de un personaje.
-- **Session**: instancia de juego dentro de una campaña, con estado (`planned`, `ongoing`, `paused`, `completed`), participantes y eventos.
+- **Session**: instancia de juego dentro de una campaña, con estado (`planned`, `ongoing`, `paused`, `completed`), participantes y eventos. Su fecha de inicio (`start_date`) es opcional hasta que el DM confirma una fecha. Posee dos campos de texto largo de notas (`notes_dm` privadas y `notes_players` públicas).
+- **SessionDateProposal**: fecha y horario candidatos propuestos por el DM para una sesión (planificación de sesiones).
+- **SessionDateVote**: voto de un jugador (`yes`, `no` o `maybe`) sobre una propuesta de fecha; un único voto por jugador y propuesta.
 - **SessionParticipant**: tabla intermedia entre `User` y `Session` para los jugadores participantes.
 - **SessionEvent**: suceso ocurrido durante una sesión (daño, curación, XP, loot, custom) que afecta a uno o más personajes.
 - **SessionEventCharacter**: tabla intermedia entre `SessionEvent` y `Character` (un evento puede afectar a varios personajes).
@@ -30,6 +32,9 @@ Ver el diagrama entidad-relación completo en [`diagrams/er-diagram.puml`](./dia
 - `Campaign (1) --- (1) CampaignRuleSet`
 - `RuleSystem (1) --- (N) CampaignRuleSet`
 - `CampaignRuleSet (1) --- (N) RuleOverride`
+- `Session (1) --- (N) SessionDateProposal`
+- `SessionDateProposal (1) --- (N) SessionDateVote`
+- `User (1) --- (N) SessionDateVote`
 - `Session (1) --- (N) SessionEvent`
 - `Session (1) --- (N) SessionLog`
 - `SessionEvent (1) --- (0..N) SessionLog` (un `SessionEvent` origina, como máximo, una entrada `SessionLog` de tipo `action`, vía `source_event_id`)
@@ -39,8 +44,11 @@ Ver el diagrama entidad-relación completo en [`diagrams/er-diagram.puml`](./dia
 
 ## Notas
 
+- Las fechas se almacenan en UTC; los clientes las convierten a la zona horaria del usuario. La fecha confirmada de una sesión es `Session.start_date` (no existe un indicador adicional de confirmación).
+- Las notas de sesión son dos campos de texto largo (`NVARCHAR(MAX)`); su transferencia entre sesiones es una copia por agregado sin vínculo posterior.
+
 - Todas las claves foráneas remiten a claves primarias `id` (`INT`) de tipo entero auto-incremental, propio de un modelo relacional en SQL Server.
 - Las relaciones muchos-a-muchos (jugadores de campaña, participantes de sesión, personajes afectados por un evento o referenciados en una bitácora) se resuelven mediante tablas intermedias en lugar de arreglos embebidos, a diferencia del modelo documental previamente considerado.
 - El acceso/aplicación de `RuleOverride` sobre el `RuleSystem` base es responsabilidad de la capa de negocio (Strategy + Decorator), no una relación de datos adicional: los overrides se leen y se aplican en tiempo de ejecución sobre las respuestas del proveedor de reglas correspondiente.
 - La generación de diálogo de NPC (ver `use-cases.md`, Grupo G) es una operación **no persistida por defecto**: el DM decide manualmente si desea guardar el resultado como una entrada de `SessionLog` (`type = general`).
-- Registrar un `SessionEvent` (UC-D6) **sí** genera automáticamente una entrada `SessionLog` (`type = action`): a diferencia del diálogo de NPC, este registro no requiere decisión manual del DM, ya que forma parte del historial cronológico obligatorio de la sesión. La difusión en tiempo real vía WebSocket es un mecanismo de entrega adicional, no la fuente de verdad (ver `architecture.md`, sección 3).
+- Registrar un `SessionEvent` (CU-005-001) **sí** genera automáticamente una entrada `SessionLog` (`type = action`): a diferencia del diálogo de NPC, este registro no requiere decisión manual del DM, ya que forma parte del historial cronológico obligatorio de la sesión. La difusión en tiempo real vía WebSocket es un mecanismo de entrega adicional, no la fuente de verdad (ver `architecture.md`, sección 3).

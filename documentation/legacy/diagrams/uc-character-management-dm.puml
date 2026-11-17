@@ -8,7 +8,7 @@ skinparam shadowing false
 actor "Dungeon Master\n(DM)" as DM
 
 rectangle "Gestión de Personajes" {
-  usecase "UC-C4\nConsultar Personajes" as UCC4
+  usecase "CU-003-005\nConsultar Personajes" as UCC4
 }
 
 DM --> UCC4

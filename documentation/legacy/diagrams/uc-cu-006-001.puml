@@ -1,0 +1,45 @@
+@startuml uc-cu-006-001
+title CU-006-001 (DM) — Personalizar RuleSet de Campaña
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Dungeon Master\n(DM)" as DM
+actor "API DnD5e /\nSistema de Reglas Externo" as RuleApi <<externo>>
+
+rectangle "Personalización de RuleSet" {
+  usecase "CU-006-001\nPersonalizar RuleSet\nde Campaña" as C0 <<core>>
+  usecase "CU-006-002\nAsignar Sistema de\nReglas Base" as C2
+  usecase "CU-006-003\nConsultar RuleSet\nEfectivo" as C3
+  usecase "CU-006-004\nModificar Estadística\nde Ítem / Hechizo" as C4
+  usecase "CU-006-005\nBanear Arma /\nHechizo / Categoría" as C5
+  usecase "CU-006-006\nQuitar Override" as C6
+  usecase "CU-002-002\nCrear Campaña" as B1 <<externo>>
+}
+
+DM --> C0
+
+B1 ..> C2 : <<include>>\n(al crear campaña)
+C0 ..> C2 : <<include>>
+C0 ..> C3 : <<include>>
+C4 ..> C0 : <<extend>>
+C5 ..> C0 : <<extend>>
+C6 ..> C0 : <<extend>>
+C2 --> RuleApi
+C3 --> RuleApi
+C4 --> RuleApi
+
+note bottom of C0
+  Strategy (un proveedor por sistema de reglas)
+  + Decorator (overrides por campaña)
+  + Factory (elige el proveedor).
+  Ver design-patterns.md.
+end note
+
+note bottom of C3
+  Muestra las reglas base con los overrides
+  de la campaña ya aplicados.
+end note
+
+@enduml

@@ -1,0 +1,70 @@
+@startuml robustness-cu-006-001
+title Robustez — CU-006-001 Personalizar RuleSet de Campaña (DM)
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype polyline
+left to right direction
+hide members
+
+class "DM" as DM << (A,#FFFFFF) actor >>
+class "API DnD5e" as Api << (A,#FFFFFF) actor >>
+
+class "Pantalla\nRuleSet de Campaña" as BLista << (B,#AEDFF7) boundary >>
+class "Selector de\nCatálogo" as BCat << (B,#AEDFF7) boundary >>
+class "Formulario\nModificar Estadística" as BMod << (B,#AEDFF7) boundary >>
+class "Acción\nBanear" as BBan << (B,#AEDFF7) boundary >>
+class "Acción\nQuitar Override" as BQuitar << (B,#AEDFF7) boundary >>
+
+class "Consultar RuleSet\nEfectivo" as CCons << (C,#FFE0A3) control >>
+class "Resolver\nProveedor de Reglas" as CProv << (C,#FFE0A3) control >>
+class "Aplicar\nOverrides" as CApl << (C,#FFE0A3) control >>
+class "Registrar\nOverride" as CReg << (C,#FFE0A3) control >>
+class "Quitar\nOverride" as CQuit << (C,#FFE0A3) control >>
+
+class "Campaña" as ECamp << (E,#C8F0C8) entity >>
+class "RuleSet\nde Campaña" as ERs << (E,#C8F0C8) entity >>
+class "Sistema\nde Reglas" as ESys << (E,#C8F0C8) entity >>
+class "Override\n(ban / modify_stat)" as EOv << (E,#C8F0C8) entity >>
+class "Entrada de\nCatálogo" as ECat << (E,#C8F0C8) entity >>
+
+DM -- BLista
+DM -- BCat
+DM -- BMod
+DM -- BBan
+DM -- BQuitar
+
+BLista --> CCons
+BCat --> CProv : buscar en catálogo
+BMod --> CReg
+BBan --> CReg
+BQuitar --> CQuit
+
+CCons --> CProv
+CCons --> CApl
+CProv --> ERs
+CProv --> ESys
+CProv --> Api : catálogo base
+CProv --> ECat
+CApl --> EOv
+CReg --> EOv
+CReg --> ERs
+CReg --> CProv : valida que el ítem exista
+CQuit --> EOv
+
+ECamp "1" -- "1" ERs
+ESys "1" -- "0..*" ERs
+ERs "1" *-- "0..*" EOv
+EOv "0..*" -- "1" ECat
+
+note bottom of CApl
+  Decorator: aplica ban y modify_stat sobre
+  la respuesta del proveedor base.
+end note
+
+note bottom of CProv
+  Factory elige la Strategy según el
+  sistema de reglas de la campaña.
+end note
+
+@enduml
