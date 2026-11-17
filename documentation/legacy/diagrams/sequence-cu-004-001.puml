@@ -1,0 +1,91 @@
+@startuml sequence-cu-004-001
+title Secuencia — CU-004-001 Gestionar Sesiones de Campaña (DM): planificar y comenzar una sesión
+
+actor DM
+actor Jugador
+participant "Frontend" as FE
+participant "SessionController" as SC
+participant "requireCampaignRole" as RoleMW
+participant "SessionService" as SS
+participant "SessionRepository" as SR
+database "SQL Server" as DB
+
+== Crear sesión (CU-004-002) ==
+DM -> FE : Completa título, descripción y número de sesión
+FE -> SC : POST /campaigns/:campaignId/sessions
+SC -> RoleMW : valida rol DM
+RoleMW --> SC : autorizado
+SC -> SS : createSession(campaignId, data)
+SS -> SR : create(data, status = "planned")
+SR -> DB : INSERT INTO Session (start_date = NULL)
+DB --> SR : sesión creada
+SS -> SR : findPrevious(campaignId, sessionNumber)
+SR -> DB : SELECT TOP 1 ... ORDER BY session_number DESC
+DB --> SR : sesión anterior (o ninguna)
+SS --> SC : { session, previousSession? }
+SC --> FE : 201 Created
+FE --> DM : Sesión creada; ofrece trasladar las notas anteriores
+
+== Proponer fechas (CU-004-005) ==
+DM -> FE : Indica fechas candidatas
+FE -> SC : POST /sessions/:id/date-proposals {proposedAt[]}
+SC -> RoleMW : valida rol DM
+SC -> SS : addDateProposals(id, proposedAt[])
+SS -> SR : createProposals(...)
+SR -> DB : INSERT INTO SessionDateProposal [...]
+SS --> SC : proposals[]
+SC --> FE : 201 Created
+
+== Votar (CU-004-009, Jugador) ==
+Jugador -> FE : Responde sí / no / tal vez por fecha
+FE -> SC : PUT /sessions/:id/date-proposals/:pid/vote {answer}
+SC -> SS : voteDateProposal(pid, userId, answer)
+SS -> SR : getSession(id)
+alt la fecha ya fue confirmada
+  SS --> SC : error (votación cerrada)
+  SC --> FE : 409 Conflict
+else sin fecha confirmada
+  SS -> SR : upsertVote(pid, userId, answer)
+  SR -> DB : MERGE SessionDateVote
+  SS --> SC : voto registrado
+  SC --> FE : 200 OK
+end
+
+== Consultar resultados y confirmar (CU-004-006, CU-004-007) ==
+DM -> FE : Consulta las propuestas
+FE -> SC : GET /sessions/:id/date-proposals
+SC -> SS : getDateProposals(id)
+SS -> SR : findProposalsWithVotes(id)
+SR -> DB : SELECT propuestas y votos
+SS -> SS : calcula fecha sugerida\n(más "sí"; desempate: menos "no")
+SS --> SC : { proposals[], suggestedProposalId? }
+SC --> FE : 200 OK
+DM -> FE : Elige una fecha
+FE -> SC : POST /sessions/:id/date-proposals/:pid/confirm
+SC -> SS : confirmDate(id, pid)
+SS -> SR : setStartDate(id, proposedAt)
+SR -> DB : UPDATE Session SET start_date = ?
+SS --> SC : session
+SC --> FE : 200 OK
+
+== Iniciar sesión (CU-004-004) ==
+DM -> FE : Inicia la sesión
+FE -> SC : POST /sessions/:id/start
+SC -> RoleMW : valida rol DM
+SC -> SS : startSession(id)
+SS -> SR : getSession(id)
+alt mismo día que start_date (zona horaria del servidor)
+  SS -> SR : updateStatus(id, "ongoing")
+else día distinto o sin fecha
+  SS -> SR : updateStatus(id, "ongoing", start_date = ahora)
+end
+SR -> DB : UPDATE Session
+SS --> SC : session
+SC --> FE : 200 OK (status: ongoing)
+
+note over DM, DB
+  Reprogramar (CU-004-008) y consultar sesiones (CU-004-003) siguen el mismo patrón;
+  ver sequence-scheduling.puml. Los jugadores no reciben notificaciones.
+end note
+
+@enduml

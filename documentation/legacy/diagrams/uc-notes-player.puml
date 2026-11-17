@@ -1,0 +1,23 @@
+@startuml uc-notes-player
+title Grupo H (Player) — Consulta de Notas Públicas
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Jugador\n(Player)" as Player
+
+rectangle "Gestión de Notas" {
+  usecase "CU-008-004\nConsultar Notas\nde Sesión" as UCH3
+}
+
+Player --> UCH3
+
+note bottom of UCH3
+  El Jugador solo recibe las notas
+  públicas. El filtrado ocurre en el
+  servidor; las notas privadas nunca
+  se envían a clientes con rol Player.
+end note
+
+@enduml

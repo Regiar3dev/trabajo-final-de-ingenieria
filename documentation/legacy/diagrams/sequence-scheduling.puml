@@ -1,0 +1,88 @@
+@startuml sequence-scheduling
+title Secuencia — Planificar Sesión: Proponer, Votar, Confirmar y Reprogramar (CU-004-005..CU-004-008)
+
+actor DM
+actor Jugador
+participant "Frontend" as FE
+participant "SessionController" as SC
+participant "requireCampaignRole" as RoleMW
+participant "SessionService" as SS
+database "SQL Server" as DB
+
+== Proponer fechas (CU-004-005) ==
+DM -> FE : Indica fechas candidatas
+FE -> SC : POST /sessions/:sessionId/date-proposals\n{proposedAt[]}
+SC -> RoleMW : valida rol DM en la campaña
+RoleMW -> SC : autorizado
+SC -> SS : addDateProposals(sessionId, proposedAt[])
+SS -> DB : INSERT INTO SessionDateProposal (session_id, proposed_at) [...]
+DB --> SS : propuestas creadas
+SS --> SC : proposals[]
+SC --> FE : 201 Created
+FE --> DM : Propuestas registradas
+
+== Votar (CU-004-009) ==
+Jugador -> FE : Responde sí / no / tal vez por fecha
+FE -> SC : PUT /sessions/:sessionId/date-proposals/:proposalId/vote\n{answer}
+SC -> RoleMW : valida rol Player en la campaña
+RoleMW -> SC : autorizado
+SC -> SS : voteDateProposal(proposalId, userId, answer)
+SS -> DB : SELECT start_date FROM Session WHERE id = ?
+alt Fecha ya confirmada
+  SS --> SC : error (votación cerrada)
+  SC --> FE : 409 Conflict
+else Sin fecha confirmada
+  SS -> DB : MERGE SessionDateVote\n(proposal_id, user_id, answer)
+  DB --> SS : voto registrado
+  SS --> SC : vote
+  SC --> FE : 200 OK
+end
+
+== Consultar resultados (CU-004-006) ==
+DM -> FE : Consulta propuestas
+FE -> SC : GET /sessions/:sessionId/date-proposals
+SC -> SS : getDateProposals(sessionId)
+SS -> DB : SELECT propuestas y votos individuales
+DB --> SS : propuestas con votos
+SS -> SS : calcula fecha sugerida\n(más "sí"; desempate: menos "no")
+SS --> SC : { proposals[], suggestedProposalId? }
+SC --> FE : 200 OK
+FE --> DM : Muestra votos por jugador y fecha sugerida
+
+== Confirmar fecha (CU-004-007) ==
+DM -> FE : Elige una fecha
+FE -> SC : POST /sessions/:sessionId/date-proposals/:proposalId/confirm
+SC -> RoleMW : valida rol DM en la campaña
+RoleMW -> SC : autorizado
+SC -> SS : confirmDate(sessionId, proposalId)
+SS -> DB : UPDATE Session SET start_date = proposed_at
+DB --> SS : Session actualizada
+SS --> SC : session
+SC --> FE : 200 OK
+FE --> DM : Fecha confirmada
+
+== Reprogramar (CU-004-008) ==
+DM -> FE : Fija una nueva fecha
+FE -> SC : PATCH /sessions/:sessionId/reschedule\n{startDate}
+SC -> RoleMW : valida rol DM en la campaña
+RoleMW -> SC : autorizado
+SC -> SS : rescheduleSession(sessionId, startDate)
+SS -> DB : SELECT status FROM Session WHERE id = ?
+alt status no es planned ni paused
+  SS --> SC : error
+  SC --> FE : 409 Conflict
+else planned o paused
+  SS -> DB : UPDATE Session SET start_date = ?\n(el estado no cambia)
+  DB --> SS : Session actualizada
+  SS --> SC : session
+  SC --> FE : 200 OK
+  FE --> DM : Sesión reprogramada
+end
+
+note over DM, DB
+  Los jugadores no reciben notificaciones: ven los cambios
+  al consultar la sesión. Fechas en UTC; los clientes las
+  convierten a la zona horaria del usuario.
+end note
+
+@enduml

@@ -9,11 +9,11 @@ actor "Dungeon Master\n(DM)" as DM
 actor "API DnD5e /\nSistema de Reglas Externo" as RuleApi <<external>>
 
 rectangle "Personalización de RuleSet" {
-  usecase "UC-F0\nPersonalizar RuleSet\nde Campaña" as UCF0 <<core>>
-  usecase "UC-F1\nAsignar Sistema de\nReglas Base" as UCF1
-  usecase "UC-F2\nModificar Estadística\nde Item / Hechizo" as UCF2
-  usecase "UC-F3\nBanear Arma / Hechizo" as UCF3
-  usecase "UC-B1\nCrear Campaña" as UCB1 <<external-uc>>
+  usecase "CU-006-001\nPersonalizar RuleSet\nde Campaña" as UCF0 <<core>>
+  usecase "CU-006-002\nAsignar Sistema de\nReglas Base" as UCF1
+  usecase "CU-006-004\nModificar Estadística\nde Item / Hechizo" as UCF2
+  usecase "CU-006-005\nBanear Arma / Hechizo" as UCF3
+  usecase "CU-002-002\nCrear Campaña" as UCB1 <<external-uc>>
 }
 
 DM --> UCF0

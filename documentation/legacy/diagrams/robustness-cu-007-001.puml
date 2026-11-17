@@ -1,0 +1,65 @@
+@startuml robustness-cu-007-001
+title Robustez — CU-007-001 Generar Diálogo de NPC (DM)
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype polyline
+left to right direction
+hide members
+
+class "DM" as DM << (A,#FFFFFF) actor >>
+class "Servicio de IA" as Ai << (A,#FFFFFF) actor >>
+
+class "Formulario\nParámetros del NPC" as BForm << (B,#AEDFF7) boundary >>
+class "Pantalla\nDiálogo Generado" as BRes << (B,#AEDFF7) boundary >>
+class "Pantalla\nHistorial de Diálogos" as BHist << (B,#AEDFF7) boundary >>
+class "Mensaje de Error\ndel Servicio" as BErr << (B,#AEDFF7) boundary >>
+
+class "Validar Parámetros\ny Sesión en Curso" as CVal << (C,#FFE0A3) control >>
+class "Generar Diálogo" as CGen << (C,#FFE0A3) control >>
+class "Manejar Falla\ndel Servicio" as CFail << (C,#FFE0A3) control >>
+class "Guardar en\nBitácora" as CSave << (C,#FFE0A3) control >>
+class "Consultar Historial" as CHist << (C,#FFE0A3) control >>
+
+class "Sesión" as ESes << (E,#C8F0C8) entity >>
+class "Campaña y\nRuleSet" as ECamp << (E,#C8F0C8) entity >>
+class "Parámetros\ndel NPC" as EPar << (E,#C8F0C8) entity >>
+class "Diálogo\nGenerado" as EDia << (E,#C8F0C8) entity >>
+class "Entrada de\nBitácora (general)" as ELog << (E,#C8F0C8) entity >>
+
+DM -- BForm
+DM -- BRes
+DM -- BHist
+DM -- BErr
+
+BForm --> CVal
+BRes --> CGen : regenerar
+BRes --> CSave : guardar
+BHist --> CHist
+
+CVal --> ESes
+CVal --> EPar
+CVal --> CGen
+CGen --> ECamp : contexto
+CGen --> EPar
+CGen --> EDia
+CGen --> Ai : solicita generación
+CGen --> CFail : falla o tiempo agotado
+CFail --> BErr
+CGen --> BRes
+CSave --> EDia
+CSave --> ELog
+CHist --> ELog
+ELog "0..*" -- "1" ESes
+
+note bottom of EDia
+  No se persiste: existe solo hasta que
+  el DM lo guarda o lo descarta.
+end note
+
+note bottom of CFail
+  Una falla del servicio de IA no
+  afecta al resto de la aplicación.
+end note
+
+@enduml

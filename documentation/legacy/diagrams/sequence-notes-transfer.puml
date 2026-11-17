@@ -1,0 +1,62 @@
+@startuml sequence-notes-transfer
+title Secuencia — Editar y Transferir Notas de Sesión (CU-008-002, CU-008-003)
+
+actor DM
+participant "Frontend" as FE
+participant "SessionController" as SC
+participant "requireCampaignRole('DM')" as RoleMW
+participant "SessionService" as SS
+database "SQL Server" as DB
+
+== Editar notas (CU-008-002) ==
+DM -> FE : Escribe notas privadas y/o públicas
+FE -> SC : PUT /sessions/:sessionId/note\n{notesDM?, notesPlayers?}
+SC -> RoleMW : valida rol DM en la campaña
+RoleMW -> SC : autorizado
+SC -> SS : updateNotes(sessionId, notesDM, notesPlayers)
+SS -> DB : UPDATE Session\nSET notes_dm = ?, notes_players = ?
+DB --> SS : Session actualizada
+SS --> SC : session
+SC --> FE : 200 OK
+FE --> DM : Notas guardadas
+
+== Ofrecer traslado al crear una sesión (CU-004-002 + CU-008-003) ==
+DM -> FE : Crea una nueva sesión
+FE -> SC : POST /campaigns/:campaignId/sessions\n{title, sessionNumber, startDate, ...}
+SC -> SS : createSession(campaignId, data)
+SS -> DB : INSERT INTO Session (...)
+DB --> SS : Session creada
+SS -> DB : SELECT id, notes_dm, notes_players\nFROM Session\nWHERE campaign_id = ? AND session_number < ?\nORDER BY session_number DESC (TOP 1)
+DB --> SS : sesión inmediatamente anterior (o ninguna)
+SS --> SC : { session, previousSession? }
+SC --> FE : 201 Created
+FE --> DM : Ofrece trasladar las notas de la sesión anterior
+
+== Transferir notas (CU-008-003) ==
+DM -> FE : Elige qué trasladar:\nprivadas, públicas o ambas
+FE -> SC : POST /sessions/:targetSessionId/notes/transfer\n{fromSessionId, fields: ["private" | "public"]}
+SC -> RoleMW : valida rol DM en la campaña
+RoleMW -> SC : autorizado
+SC -> SS : transferNotes(targetSessionId, fromSessionId, fields)
+SS -> DB : SELECT campaign_id, notes_dm, notes_players\nFROM Session WHERE id IN (?, ?)
+DB --> SS : sesión origen y destino
+
+alt Sesiones de campañas distintas
+  SS --> SC : error (misma campaña requerida)
+  SC --> FE : 400 Bad Request
+else Misma campaña
+  SS -> DB : UPDATE Session (destino)\nSET notes_dm = notes_dm + origen.notes_dm,\nnotes_players = notes_players + origen.notes_players\n(solo los campos elegidos)
+  DB --> SS : Session destino actualizada
+  SS --> SC : session destino
+  SC --> FE : 200 OK
+  FE --> DM : Notas trasladadas; el DM puede editarlas
+end
+
+note over DM, DB
+  Copia simple (append): sin vínculo ni sincronización
+  entre sesiones. La sesión origen no se modifica.
+  Los jugadores solo reciben notes_players al consultar
+  una sesión; el filtrado se hace en el servidor.
+end note
+
+@enduml

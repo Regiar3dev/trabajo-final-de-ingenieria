@@ -1,5 +1,5 @@
 @startuml sequence-npc-dialogue-generation
-title Secuencia — Generar Diálogo de NPC (UC-G0) y Guardado Manual en Bitácora
+title Secuencia — Generar Diálogo de NPC (CU-007-001) y Guardado Manual en Bitácora
 
 actor DM
 participant "Frontend" as FE

@@ -1,0 +1,147 @@
+@startuml domain-diagram
+title DnDManager — Diagrama de Dominio
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide circle
+hide empty members
+
+class User {
+  email
+  displayName
+}
+note right of User
+  Un mismo usuario puede ser DM de una
+  campaña y Player en otra (rol por campaña).
+end note
+
+class Campaign {
+  name
+  description
+  inviteCode
+}
+
+class Character {
+  name
+  race
+  class
+  level
+  xp
+  hitPoints
+  armorClass
+  abilityScores
+  equipment
+}
+
+class Session {
+  number
+  title
+  status
+  startDate
+  privateNotes
+  publicNotes
+}
+
+class DateProposal {
+  proposedAt
+}
+
+class DateVote {
+  answer
+}
+
+class SessionEvent {
+  value
+  payload
+}
+class DamageEvent
+class HealingEvent
+class XpEvent
+class LootEvent
+class CustomEvent
+
+class SessionLogEntry {
+  message
+  createdAt
+}
+class CombatEntry
+class GeneralEntry
+class ActionEntry
+
+class NpcDialogue {
+  npcRace
+  npcClass
+  statusPrompts
+  text
+}
+note bottom of NpcDialogue
+  Se genera mediante un servicio externo.
+  No se persiste salvo que el DM lo guarde
+  como entrada general de la bitácora.
+end note
+
+class RuleSystem {
+  name
+}
+class CampaignRuleSet
+class RuleOverride {
+  target
+}
+class BanOverride
+class StatModifierOverride {
+  newStats
+}
+class CatalogEntry {
+  name
+  type
+}
+note bottom of CatalogEntry
+  Ítem, arma o hechizo del catálogo
+  base del sistema de reglas (externo).
+end note
+
+class Enemy <<diferido>> {
+  name
+  type
+  hitPoints
+}
+
+User "1" -- "0..*" Campaign : dirige como DM
+User "0..*" -- "0..*" Campaign : juega en
+User "1" -- "0..*" Character : posee
+Campaign "1" *-- "0..*" Character
+Campaign "1" *-- "0..*" Session
+User "0..*" -- "0..*" Session : participa en
+
+Session "1" *-- "0..*" DateProposal
+DateProposal "1" *-- "0..*" DateVote
+User "1" -- "0..*" DateVote : emite
+
+Session "1" *-- "0..*" SessionEvent
+SessionEvent "0..*" -- "1..*" Character : afecta a
+SessionEvent <|-- DamageEvent
+SessionEvent <|-- HealingEvent
+SessionEvent <|-- XpEvent
+SessionEvent <|-- LootEvent
+SessionEvent <|-- CustomEvent
+
+Session "1" *-- "0..*" SessionLogEntry
+SessionLogEntry "0..*" -- "0..*" Character : menciona
+SessionLogEntry <|-- CombatEntry
+SessionLogEntry <|-- GeneralEntry
+SessionLogEntry <|-- ActionEntry
+SessionEvent "1" -- "0..1" ActionEntry : origina
+NpcDialogue ..> GeneralEntry : se guarda como
+Session "1" -- "0..*" NpcDialogue : durante
+
+Campaign "1" -- "1" CampaignRuleSet : usa
+RuleSystem "1" -- "0..*" CampaignRuleSet : base de
+CampaignRuleSet "1" *-- "0..*" RuleOverride
+RuleOverride <|-- BanOverride
+RuleOverride <|-- StatModifierOverride
+RuleOverride "0..*" -- "1" CatalogEntry : aplica a
+RuleSystem "1" o-- "0..*" CatalogEntry
+
+Campaign "1" *-- "0..*" Enemy
+
+@enduml

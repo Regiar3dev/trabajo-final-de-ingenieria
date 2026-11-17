@@ -1,0 +1,108 @@
+@startuml sequence-cu-002-001
+title Secuencia — CU-002-001 Administrar Campañas (DM)
+
+actor DM
+actor Jugador
+participant "Frontend" as FE
+participant "CampaignController" as CC
+participant "requireCampaignRole" as RoleMW
+participant "CampaignService" as CS
+participant "CampaignRepository" as CR
+participant "RuleSetService" as RS
+database "SQL Server" as DB
+
+== Crear campaña (CU-002-002 + CU-006-002) ==
+DM -> FE : Completa nombre, descripción y sistema de reglas
+FE -> CC : POST /campaigns
+CC -> CS : createCampaign(data, dmUserId)
+CS -> CS : genera código de invitación único
+CS -> CR : create(data, inviteCode, dmUserId)
+CR -> DB : INSERT INTO Campaign
+DB --> CR : campaña creada
+CS -> RS : assignBaseRuleSystem(campaignId, ruleSystemId)
+RS -> DB : INSERT INTO CampaignRuleSet (sin overrides)
+CS --> CC : campaña
+CC --> FE : 201 Created
+FE --> DM : Campaña creada, con su código de invitación
+
+== Consultar detalle (CU-002-003) ==
+DM -> FE : Abre la campaña
+FE -> CC : GET /campaigns/:campaignId
+CC -> CS : getCampaignDetails(campaignId, userId)
+CS -> CR : findById(campaignId) con jugadores
+CR -> DB : SELECT Campaign, CampaignPlayer
+DB --> CR : datos
+CS -> CS : resuelve el rol del usuario y filtra\n(el Jugador recibe una vista reducida)
+CS --> CC : detalle según rol
+CC --> FE : 200 OK
+FE --> DM : Muestra el detalle completo
+
+== Editar campaña (CU-002-004) ==
+DM -> FE : Modifica nombre o descripción
+FE -> CC : PATCH /campaigns/:campaignId
+CC -> RoleMW : valida rol DM
+RoleMW --> CC : autorizado
+CC -> CS : updateCampaign(campaignId, data)
+CS -> CR : update(campaignId, data)
+CR -> DB : UPDATE Campaign
+CS --> CC : campaña
+CC --> FE : 200 OK
+
+== Gestionar código de invitación (CU-002-006) ==
+DM -> FE : Solicita un código nuevo
+FE -> CC : POST /campaigns/:campaignId/invite-code
+CC -> RoleMW : valida rol DM
+CC -> CS : regenerateInviteCode(campaignId)
+CS -> CS : genera código único
+CS -> CR : updateInviteCode(campaignId, code)
+CR -> DB : UPDATE Campaign SET invite_code = ?
+CS --> CC : código nuevo
+CC --> FE : 200 OK
+FE --> DM : Muestra el código nuevo (el anterior deja de funcionar)
+
+== Unirse con código (CU-002-008, Jugador) ==
+Jugador -> FE : Ingresa el código de invitación
+FE -> CC : POST /campaigns/join {inviteCode}
+CC -> CS : userJoinCampaign(userId, inviteCode)
+CS -> CR : findByInviteCode(inviteCode)
+CR -> DB : SELECT Campaign WHERE invite_code = ?
+alt código inválido
+  DB --> CR : sin resultados
+  CS --> CC : error (código inválido)
+  CC --> FE : 404 Not Found
+else código válido
+  CS -> CR : addPlayer(campaignId, userId)
+  CR -> DB : INSERT INTO CampaignPlayer
+  CS --> CC : campaña
+  CC --> FE : 200 OK
+end
+
+== Remover jugador (CU-002-007) ==
+DM -> FE : Elige remover a un jugador
+FE -> CC : DELETE /campaigns/:campaignId/players/:userId
+CC -> RoleMW : valida rol DM
+CC -> CS : removePlayer(campaignId, userId)
+alt el usuario es el propio DM
+  CS --> CC : error (el DM no puede removerse)
+  CC --> FE : 400 Bad Request
+else es un jugador de la campaña
+  CS -> CR : removePlayer(campaignId, userId)
+  CR -> DB : DELETE FROM CampaignPlayer
+  CS --> CC : ok
+  CC --> FE : 204 No Content
+  FE --> DM : Jugador removido
+end
+
+== Eliminar campaña (CU-002-005) ==
+DM -> FE : Confirma la eliminación
+FE -> CC : DELETE /campaigns/:campaignId
+CC -> RoleMW : valida rol DM
+CC -> CS : deleteCampaign(campaignId)
+CS -> CR : delete(campaignId)
+CR -> DB : DELETE Campaign y datos dependientes\n(sesiones, personajes, RuleSet, bitácoras)
+DB --> CR : eliminado
+CS --> CC : ok
+CC --> FE : 204 No Content
+FE --> DM : Campaña eliminada
+
+@enduml

@@ -1,0 +1,117 @@
+@startuml class-cu-005-001
+title Diagrama de Clases — CU-005-001 Gestionar Eventos de Sesión
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+hide circle
+skinparam class {
+  BackgroundColor<<Controller>> #AEDFF7
+  BackgroundColor<<Service>> #FFE0A3
+  BackgroundColor<<Repository>> #E6D5F5
+  BackgroundColor<<Entity>> #C8F0C8
+  BackgroundColor<<Middleware>> #EEEEEE
+  BackgroundColor<<Gateway>> #FFD6D6
+}
+
+class RequireCampaignRole <<Middleware>> {
+  + handle(role: "DM" | "Player"): RequestHandler
+}
+
+class EventController <<Controller>> {
+  + registerEvent(req, res): void
+  + getEvents(req, res): void
+  + addLog(req, res): void
+  + getLogs(req, res): void
+}
+
+class SessionEventService <<Service>> {
+  + registerEvent(sessionId: number, type: string, value: number, characterIds: number[], payload): SessionEvent
+  + getEventsBySession(sessionId: number): SessionEvent[]
+  - applyEffect(event: SessionEvent, characters: Character[]): Character[]
+  - clampHp(hp: number, maxHp: number): number
+}
+
+class SessionLogService <<Service>> {
+  + addSessionLog(sessionId: number, type: string, message: string, characterIds?: number[]): SessionLog
+  + getSessionLogs(sessionId: number, type?: string): SessionLog[]
+  + logAction(sessionId: number, eventId: number, message: string): SessionLog
+}
+
+class RuleSetService <<Service>> {
+  + isBanned(campaignId: number, targetKey: string): boolean
+}
+
+class SessionGateway <<Gateway>> {
+  + emit(sessionId: number, event: SessionEvent): void
+  - authenticateHandshake(token: string): TokenPayload
+  - joinRoom(socket, sessionId: number): void
+}
+
+class SessionEventRepository <<Repository>> {
+  + create(data, characterIds: number[]): SessionEvent
+  + findBySession(sessionId: number): SessionEvent[]
+}
+class SessionLogRepository <<Repository>> {
+  + create(sessionId: number, type: string, message: string, sourceEventId?: number): SessionLog
+  + findBySession(sessionId: number, type?: string): SessionLog[]
+}
+class SessionRepository <<Repository>> {
+  + findById(id: number): Session
+}
+class CharacterRepository <<Repository>> {
+  + findByIds(ids: number[]): Character[]
+  + saveAll(characters: Character[]): void
+}
+
+class Session <<Entity>> {
+  - id: number
+  - campaignId: number
+  - status: string
+}
+class SessionEvent <<Entity>> {
+  - id: number
+  - sessionId: number
+  - type: "damage" | "healing" | "xp" | "loot" | "custom"
+  - value: number
+  - payload: object
+  - createdAt: Date
+}
+class SessionLog <<Entity>> {
+  - id: number
+  - sessionId: number
+  - type: "combat" | "general" | "action"
+  - message: string
+  - sourceEventId: number [0..1]
+  - createdAt: Date
+}
+class Character <<Entity>> {
+  - id: number
+  - hp: number
+  - maxHp: number
+  - xp: number
+  - equipment: string
+}
+
+EventController ..> RequireCampaignRole : protegido por
+EventController --> SessionEventService
+EventController --> SessionLogService
+SessionEventService --> SessionEventRepository
+SessionEventService --> SessionRepository
+SessionEventService --> CharacterRepository
+SessionEventService --> RuleSetService : valida el loot
+SessionEventService --> SessionLogService : entrada de acción
+SessionEventService --> SessionGateway : difunde
+SessionLogService --> SessionLogRepository
+
+Session "1" *-- "0..*" SessionEvent
+Session "1" *-- "0..*" SessionLog
+SessionEvent "0..*" -- "1..*" Character : afecta a
+SessionEvent "1" -- "0..1" SessionLog : origina
+
+note bottom of SessionEventService
+  Solo registra con la sesión en curso. Daño y curación
+  mantienen los puntos de vida entre 0 y el máximo; un evento
+  de loot con un ítem baneado se rechaza.
+end note
+
+@enduml

@@ -1,0 +1,94 @@
+@startuml sequence-cu-005-001
+title Secuencia — CU-005-001 Gestionar Eventos de Sesión
+
+actor DM
+actor Jugador
+participant "Frontend\n(DM)" as FE
+participant "Frontend\n(Jugador)" as FEP
+participant "EventController" as EC
+participant "requireCampaignRole('DM')" as RoleMW
+participant "SessionEventService" as SES
+participant "SessionRepository" as SR
+participant "RuleSetService" as RS
+participant "CharacterRepository" as CR
+participant "SessionEventRepository" as ER
+participant "SessionLogService" as SLS
+participant "SessionGateway" as GW
+database "SQL Server" as DB
+
+== Registrar evento (CU-005-001, CU-005-004 a CU-005-008) ==
+DM -> FE : Elige tipo, valor y personajes destinatarios
+FE -> EC : POST /sessions/:sessionId/events\n{type, value, characterIds[], payload}
+EC -> RoleMW : valida rol DM en la campaña
+RoleMW --> EC : autorizado
+EC -> SES : registerEvent(sessionId, type, value, characterIds, payload)
+SES -> SR : findById(sessionId)
+SR -> DB : SELECT Session
+DB --> SR : sesión
+alt la sesión no está en curso
+  SES --> EC : error (sesión no en curso)
+  EC --> FE : 409 Conflict
+  FE --> DM : Informa que la sesión debe estar en curso
+else sesión en curso
+  opt type = "loot"
+    SES -> RS : isBanned(campaignId, ítems del payload)
+    RS --> SES : resultado
+  end
+  alt algún ítem está baneado
+    SES --> EC : error (ítem baneado)
+    EC --> FE : 422 Unprocessable Entity
+    FE --> DM : Informa qué ítem está baneado
+  else evento válido
+    SES -> CR : findByIds(characterIds)
+    CR -> DB : SELECT Character [...]
+    SES -> SES : applyEffect(event, personajes)\n(PV entre 0 y máximo)
+    SES -> CR : saveAll(personajes)
+    CR -> DB : UPDATE Character [...]
+    SES -> ER : create(event, characterIds)
+    ER -> DB : INSERT SessionEvent y SessionEventCharacter
+    DB --> ER : evento creado
+    SES -> SLS : logAction(sessionId, eventId, mensaje)
+    SLS -> DB : INSERT SessionLog (type = "action", source_event_id)
+    SES -> GW : emit(sessionId, event, personajes)
+    GW --> FEP : "session:event" por el canal session:{id}
+    FEP --> Jugador : Ficha actualizada al instante
+    SES --> EC : { event, sessionLog }
+    EC --> FE : 201 Created
+    FE --> DM : Evento registrado
+  end
+end
+
+== Consultar historial (CU-005-009) ==
+Jugador -> FEP : Abre el historial de la sesión
+FEP -> EC : GET /sessions/:sessionId/events
+EC -> SES : getEventsBySession(sessionId)
+SES -> ER : findBySession(sessionId)
+ER -> DB : SELECT SessionEvent ORDER BY created_at
+DB --> ER : eventos
+SES --> EC : events[]
+EC --> FEP : 200 OK
+FEP --> Jugador : Muestra todos los eventos de la sesión
+
+== Reconstruir estado tras reconexión (CU-005-010) ==
+Jugador -> FEP : Se reconecta a la sesión
+FEP -> GW : conexión con JWT en el handshake
+GW --> FEP : acepta (miembro de la campaña)
+FEP -> EC : GET /sessions/:sessionId/logs, /events y /characters
+EC --> FEP : bitácora, eventos y fichas persistidos
+FEP --> Jugador : Vista actualizada
+
+== Registrar entrada de bitácora manual (CU-005-011) ==
+DM -> FE : Escribe una entrada de combate o general
+FE -> EC : POST /sessions/:sessionId/logs\n{type: "combat" | "general", message, characterIds[]}
+EC -> RoleMW : valida rol DM
+EC -> SLS : addSessionLog(sessionId, type, message, characterIds)
+SLS -> DB : INSERT SessionLog [...]
+SLS --> EC : sessionLog
+EC --> FE : 201 Created
+
+note over DM, DB
+  El WebSocket solo entrega en tiempo real. SQL Server es la única fuente de verdad:
+  un cliente desconectado reconstruye el estado por REST al reconectarse.
+end note
+
+@enduml

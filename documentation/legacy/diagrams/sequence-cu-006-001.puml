@@ -1,0 +1,85 @@
+@startuml sequence-cu-006-001
+title Secuencia — CU-006-001 Personalizar RuleSet de Campaña (DM)
+
+actor DM
+participant "Frontend" as FE
+participant "RuleSetController" as RC
+participant "requireCampaignRole('DM')" as RoleMW
+participant "RuleSetService" as RS
+participant "RuleSetRepository" as RR
+participant "RuleSetProviderFactory" as Factory
+participant "CampaignRuleSetDecorator" as Deco
+participant "DnD5eRuleSetProvider" as Base
+participant "API DnD5e" as Api <<externo>>
+database "SQL Server" as DB
+
+== Consultar RuleSet efectivo (CU-006-003) ==
+DM -> FE : Abre el RuleSet de la campaña
+FE -> RC : GET /campaigns/:campaignId/ruleset
+RC -> RoleMW : valida rol DM
+RoleMW --> RC : autorizado
+RC -> RS : getEffectiveRuleSet(campaignId)
+RS -> RR : findRuleSet(campaignId) con overrides
+RR -> DB : SELECT CampaignRuleSet y RuleOverride
+DB --> RR : sistema de reglas y overrides[]
+RS -> Factory : createFor(ruleSystem)
+Factory --> RS : proveedor base (Strategy)
+RS -> Deco : new CampaignRuleSetDecorator(base, overrides)
+RS -> Deco : list(targetType)
+Deco -> Base : list(targetType)
+Base -> Api : GET catálogo (con caché)
+Api --> Base : entradas base
+Base --> Deco : entradas base
+Deco -> Deco : aplica ban y modify_stat
+Deco --> RS : entradas efectivas
+RS --> RC : ruleSet efectivo
+RC --> FE : 200 OK
+FE --> DM : Muestra las reglas con sus overrides
+
+== Modificar estadística (CU-006-004) ==
+DM -> FE : Elige un ítem y define nuevos valores
+FE -> RC : POST /campaigns/:campaignId/ruleset/overrides\n{type: "modify_stat", targetType, targetKey, payload}
+RC -> RoleMW : valida rol DM
+RC -> RS : createOverride(campaignId, data)
+RS -> Base : getItem(targetKey) para validar que existe
+Base -> Api : GET /equipment/:key
+alt el ítem no existe en el catálogo
+  Api --> Base : 404
+  RS --> RC : error (ítem inexistente)
+  RC --> FE : 404 Not Found
+else el ítem existe
+  RS -> RR : upsertOverride(campaignId, data)
+  RR -> DB : MERGE RuleOverride (una por objetivo y campaña)
+  DB --> RR : override
+  RS --> RC : override
+  RC --> FE : 201 Created
+  FE --> DM : Override aplicado desde ahora en la campaña
+end
+
+== Banear arma, hechizo o categoría (CU-006-005) ==
+DM -> FE : Marca un ítem o categoría como no disponible
+FE -> RC : POST /campaigns/:campaignId/ruleset/overrides\n{type: "ban", targetType, targetKey}
+RC -> RS : createOverride(campaignId, data)
+RS -> RR : upsertOverride(campaignId, data)
+RR -> DB : MERGE RuleOverride
+RS --> RC : override
+RC --> FE : 201 Created
+
+== Quitar override (CU-006-006) ==
+DM -> FE : Elige quitar un override
+FE -> RC : DELETE /campaigns/:campaignId/ruleset/overrides/:overrideId
+RC -> RoleMW : valida rol DM
+RC -> RS : removeOverride(campaignId, overrideId)
+RS -> RR : delete(overrideId)
+RR -> DB : DELETE FROM RuleOverride
+DB --> RR : eliminado
+RS --> RC : ok
+RC --> FE : 204 No Content
+FE --> DM : La regla base vuelve a regir
+
+note over DM, DB
+  La asignación del sistema de reglas base (CU-006-002) ocurre al crear la campaña
+  (CU-002-002). Los overrides rigen solo en esta campaña.
+end note
+
+@enduml

@@ -11,7 +11,7 @@ participant "CharacterController" as ChC
 participant "CharacterService" as ChS
 database "SQL Server" as DB
 
-Jugador -> FE : Inicia creación de personaje — UC-C1
+Jugador -> FE : Inicia creación de personaje — CU-003-002
 FE -> DnD5e : GET /races, /classes, /skills, /equipment...
 DnD5e --> FE : Catálogo (razas, clases, stats base, traits, items)
 FE --> Jugador : Muestra formulario con opciones

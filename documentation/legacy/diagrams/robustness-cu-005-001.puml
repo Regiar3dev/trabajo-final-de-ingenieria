@@ -1,0 +1,84 @@
+@startuml robustness-cu-005-001
+title Robustez — CU-005-001 Gestionar Eventos de Sesión
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype polyline
+left to right direction
+hide members
+
+class "DM" as DM << (A,#FFFFFF) actor >>
+class "Jugador" as Jugador << (A,#FFFFFF) actor >>
+
+class "Formulario\nRegistrar Evento" as BReg << (B,#AEDFF7) boundary >>
+class "Pantalla\nHistorial de Eventos" as BHist << (B,#AEDFF7) boundary >>
+class "Pantalla\nBitácora de Sesión" as BBit << (B,#AEDFF7) boundary >>
+class "Ficha del Personaje\n(actualización en vivo)" as BFicha << (B,#AEDFF7) boundary >>
+class "Cliente\nreconectado" as BRec << (B,#AEDFF7) boundary >>
+class "Mensaje de\nRechazo" as BErr << (B,#AEDFF7) boundary >>
+
+class "Validar Sesión\nen Curso" as CVal << (C,#FFE0A3) control >>
+class "Validar Loot\ncontra RuleSet" as CLoot << (C,#FFE0A3) control >>
+class "Aplicar Efecto\ndel Evento" as CEf << (C,#FFE0A3) control >>
+class "Registrar Evento" as CReg << (C,#FFE0A3) control >>
+class "Difundir Evento" as CDif << (C,#FFE0A3) control >>
+class "Registrar Entrada\nde Acción" as CAcc << (C,#FFE0A3) control >>
+class "Consultar Historial" as CHist << (C,#FFE0A3) control >>
+class "Gestionar Bitácora" as CBit << (C,#FFE0A3) control >>
+class "Reconstruir Estado" as CRec << (C,#FFE0A3) control >>
+
+class "Sesión" as ESes << (E,#C8F0C8) entity >>
+class "Evento\nde Sesión" as EEv << (E,#C8F0C8) entity >>
+class "Personaje" as EPj << (E,#C8F0C8) entity >>
+class "Entrada de\nBitácora" as ELog << (E,#C8F0C8) entity >>
+class "RuleSet\nde Campaña" as ERs << (E,#C8F0C8) entity >>
+
+DM -- BReg
+DM -- BHist
+DM -- BBit
+DM -- BErr
+Jugador -- BFicha
+Jugador -- BHist
+Jugador -- BBit
+Jugador -- BRec
+
+BReg --> CVal
+BHist --> CHist
+BBit --> CBit
+BRec --> CRec
+
+CVal --> ESes
+CVal --> CLoot : si es loot
+CVal --> BErr : sesión no en curso
+CLoot --> ERs
+CLoot --> BErr : ítem baneado
+CVal --> CEf
+CEf --> EPj : PV entre 0 y máximo
+CEf --> CReg
+CReg --> EEv
+CReg --> CAcc
+CReg --> CDif
+CAcc --> ELog
+CDif --> BFicha
+CHist --> EEv
+CBit --> ELog
+CRec --> ELog
+CRec --> EEv
+CRec --> EPj
+
+ESes "1" *-- "0..*" EEv
+ESes "1" *-- "0..*" ELog
+EEv "0..*" -- "1..*" EPj : afecta a
+EEv "1" -- "0..1" ELog : origina
+
+note bottom of CDif
+  Canal por sesión: solo entrega en tiempo real.
+  La fuente de verdad es la base de datos.
+end note
+
+note bottom of CEf
+  Daño y curación: los puntos de vida
+  se mantienen entre 0 y el máximo.
+end note
+
+@enduml

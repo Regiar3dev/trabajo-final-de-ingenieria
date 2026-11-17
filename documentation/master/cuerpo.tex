@@ -25,7 +25,8 @@
 \addcontentsline{toc}{part}{Carpeta Técnica}
 % El Seminario omite los Cap. 6-9, pero la carpeta técnica es siempre el Cap. 10.
 \iftfi\else\setcounter{section}{9}\fi
-\capitulo{../master/10_solucion_tecnologica/texto}
+% El Cap. 10 es individual: cada carpeta (y master/, como plantilla) tiene su propio texto.tex.
+\capitulo{10_solucion_tecnologica/texto}
 \capitulo{../master/11_contenido/texto}
 
 \input{anexos}

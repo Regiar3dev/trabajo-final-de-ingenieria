@@ -9,11 +9,11 @@ actor "Dungeon Master\n(DM)" as DM
 actor "Servicio de Generación\nde Diálogo (IA)" as AiService <<external>>
 
 rectangle "Generación de Diálogo de NPC" {
-  usecase "UC-G0\nGenerar Diálogo\nde NPC" as UCG0 <<core>>
-  usecase "UC-G1\nConstruir Prompt\n(Blackboard)" as UCG1
-  usecase "UC-G2\nSolicitar Generación\nal Servicio de IA" as UCG2
-  usecase "UC-G3\nGuardar Diálogo en\nBitácora General" as UCG3
-  usecase "UC-D0\nGestionar Sesiones\nde Campaña" as UCD0 <<external-uc>>
+  usecase "CU-007-001\nGenerar Diálogo\nde NPC" as UCG0 <<core>>
+  usecase "CU-007-003\nConstruir Prompt\n(Blackboard)" as UCG1
+  usecase "CU-007-004\nSolicitar Generación\nal Servicio de IA" as UCG2
+  usecase "CU-007-005\nGuardar Diálogo en\nBitácora General" as UCG3
+  usecase "CU-004-001\nGestionar Sesiones\nde Campaña" as UCD0 <<external-uc>>
 }
 
 DM --> UCG0

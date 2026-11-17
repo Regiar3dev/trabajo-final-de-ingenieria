@@ -13,7 +13,7 @@ participant "AuthController" as AC
 participant "AuthService" as AS
 database "SQL Server" as DB
 
-== Registro (UC-A1) ==
+== Registro (CU-001-002) ==
 Usuario -> FE : Completa formulario\n(email, password, displayName)
 FE -> AC : POST /auth/register
 AC -> AS : registerUser(email, password, displayName)
@@ -32,7 +32,7 @@ else Email disponible
   FE --> Usuario : Registro exitoso
 end
 
-== Inicio de Sesión (UC-A2) ==
+== Inicio de Sesión (CU-001-003) ==
 Usuario -> FE : Ingresa credenciales
 FE -> AC : POST /auth/login
 AC -> AS : login(email, password)

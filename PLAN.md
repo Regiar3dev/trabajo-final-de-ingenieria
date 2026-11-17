@@ -1,5 +1,32 @@
 # PLAN – DNDManager: Seminario de Trabajo Final y Trabajo Final de Ingeniería
 
+## Retomar desde aquí (estado al 2026-11-17)
+**Rama de trabajo:** `docs/cap-10-carpeta-tecnica` (creada desde `docs/capitulos-1-9`); su último commit documenta este estado.
+
+**Qué se hizo (resumen)**
+- Cap. 10 (carpeta técnica) individual para Manuel, con la estructura de la cátedra: carátula, historial, documento visión, descripción global (dominio, índice de CU con trazabilidad a requisitos, casos de uso, arquitectura, patrones, clases) y pruebas. Cinco casos de uso núcleo del DM: Sesiones (cu_01), Diálogo de NPC (cu_02), RuleSets (cu_03), Campañas (cu_04) y Eventos (cu_05); en el Seminario entran solo cu_01 y cu_02. Cada uno con tabla de especificación, prototipo, y diagramas de casos de uso, robustez y secuencia.
+- Requisitos completos en cinco categorías (RF, RNF, RD, RS, RE) e historias de usuario; glosario y acrónimos.
+- Documentación original reestructurada (numeración `CU-CCC-XXX`, patrones por separado, arquitectura con Pipes & Filters + Blackboard como decisión arquitectónica) y copiada a `documentation/legacy/`.
+- 26 diagramas en PDF vectorial en `documentation/assets/regiardo_manuel/`.
+- Scripts: `scripts/sync_cap10.sh` (todo el flujo), `scripts/render_diagrams.sh` y `scripts/cap10_gen.py`.
+- Cambios en archivos compartidos: `master/cuerpo.tex` incluye el Cap. 10 relativo a cada carpeta de alumno; `master/preambulo.tex` carga `longtable`, `enumitem` y `float`; Bassi tiene en su carpeta una copia de la plantilla `texto.tex` para armar su propia estructura.
+
+**Cómo retomar**
+1. `docker start plantuml` (los diagramas se renderizan con el contenedor en `localhost:8080`).
+2. Editar la documentación **original** en `/mnt/almacenamiento/Repositorios/MDW/documentation` (fuera de este repositorio); `documentation/legacy/` es solo una copia que `sync_cap10.sh` sobrescribe. Si MDW no estuviera disponible, hay que decidir si se mueve la fuente de verdad dentro de este repo antes de editar.
+3. `scripts/sync_cap10.sh regiardo_manuel main_tfi` copia MDW a `legacy/`, renderiza los diagramas, regenera los `.tex` (`cu_01..05`, `requisitos`, `indice_cu`, `glosario`, `arquitectura`, `patrones`: no editar a mano) y compila. El texto escrito a mano del Cap. 10 está en `documentation/regiardo_manuel/10_solucion_tecnologica/texto.tex` (y `anexos.tex` en la carpeta del alumno).
+4. Antes de publicar: `scripts/build_release.sh /tmp/opencode/dist` compila los seis documentos; si alguno falla, el release no se genera.
+
+**Release:** el workflow `.github/workflows/release.yml` solo se ejecuta cuando se fusiona (merge) un Pull Request en `main`; empujar la rama no genera PDFs. `main` solo tiene el commit inicial, así que ese PR incluye también los capítulos 1 a 9. La etiqueta resultante es `entrega-AAAA-MM-DD-prN`.
+
+**Tareas inmediatas**
+1. **Nuevo: Anexo "Despliegue"** (ver Fase 3).
+2. **Revisiones después de la evaluación de los profesores (18/11):** diagramas (ajustarlos a la notación estándar de cada tipo, p. ej. el de robustez; revisar los muy grandes, como el de clases general y las secuencias) y partes del documento visión (10.4.1, 10.4.3, 10.4.4, 10.4.5). Se editan en MDW y se corre `sync_cap10.sh`.
+3. Prototipos de interfaz (a mano) y especificación de casos de prueba estructurales (10.5.7, hoy con marcador visible de pendiente).
+4. Tabla de especificación: la fila "Extensiones y condiciones" es muy alta y salta de página dejando espacio en blanco; evaluar acortarla.
+5. Bassi: estructura de su Cap. 10 (su carpeta tiene la plantilla).
+6. Resto del documento: CV, normas de calidad, bibliografía APA 7, `\borradorfalse` (ver Fases 5 y 6).
+
 ## Decisiones tomadas
 - Nombre del proyecto: **DNDManager**.
 - `master/main.tex` mantiene placeholders de autor/legajo/sede/profesores; cada carpeta de alumno los completa.
@@ -9,7 +36,7 @@
 - Código fuente (aún incompleto):
   - Backend: `/mnt/almacenamiento/Repositorios/MDW/DnDManager-backend` (`src/modules`, `docs/architecture.puml`)
   - Frontend: `/mnt/almacenamiento/Repositorios/MDW/dnd_front` (`src/pages`, `src/api`, `src/components`)
-  - Documentación original: `/mnt/almacenamiento/Repositorios/MDW/documentation` (`documentation/legacy/` es una copia; solo difiere el formato de tablas).
+  - Documentación original: `/mnt/almacenamiento/Repositorios/MDW/documentation` (`documentation/legacy/` es una copia que se refresca con `scripts/sync_cap10.sh`; a 2026-11-17 coincide con la original).
 - Los diagramas de `legacy/` son de Análisis y Diseño, no derivados del código: se contrastan con el código antes de incluirlos y se marca lo no implementado.
 - Datos financieros del capítulo 8: el usuario los pegará al llegar a esa fase.
 - Herramientas: `pdflatex` y `biber` instalados. PlantUML: contenedor Docker `plantuml` (`plantuml/plantuml-server:jetty`, puerto 8080), hoy detenido; se inicia con `docker start plantuml` solo cuando se necesite.
@@ -51,15 +78,21 @@
 - [x] Cap. 6 Plan de marketing (redactado; falta tu revisión final → tildar *Revisado*)
 
 ## Fase 3 – Capítulo 10 (Carpeta Técnica)
-- [ ] 10.1–10.4 Carátula, índice, historial, documento visión (desde `documentation/legacy/` y el código real)
-- [ ] 10.5.1–10.5.2 Mapa de navegación e índice de CU
-- [ ] Renderizar diagramas `.puml` a `assets/`
-- [ ] Elegir y confirmar los CU de Manuel (DM) entre los de `legacy/use-cases.md` (campañas, sesiones, enemigos, RuleSets, diálogo NPC) según qué esté implementado
-- [ ] CU 1 y 2 (Seminario) con ficha, secuencia y prototipo
-- [ ] CU 3 y 4 (TFI) con ficha, secuencia y prototipo
-- [ ] Diagramas de paquetes, componentes, clases, DER + diccionario, despliegue
-- [ ] Casos de prueba
-- [ ] Tomás: estructura lista para sus CU de Jugador (los completa él)
+Cap. 10 individual por alumno: `documentation/<alumno>/10_solucion_tecnologica/texto.tex` (master/ conserva la plantilla de la guía y Bassi tiene una copia). `master/cuerpo.tex` incluye `10_solucion_tecnologica/texto` relativo a la carpeta que compila.
+Estructura de Manuel (según la lista de la cátedra): carátula, índice, historial, documento visión; descripción global: diagrama de dominio, índice de CU (con trazabilidad a requisitos), casos de uso (ficha + prototipo + casos de uso + robustez + secuencia), arquitectura (incluye Pipes & Filters + Blackboard como decisión arquitectónica), patrones de diseño, diagramas de clases, pruebas. No se incluyen DER, paquetes, componentes ni despliegue (despliegue = anexo opcional).
+Reglas de redacción del Cap. 10 (indicadas por Manuel el 2026-11-17; aplican a todo texto de la tesis): (1) no mencionar qué le corresponde a otra persona o a otro integrante; (2) no mencionar qué está pendiente, diferido, "TBD", ni diferencias con el código actual (es documentación, no un informe de avance); (3) el alcance (10.4.3) no menciona diagramas ni reglas de negocio: se da por sentado; (4) no aclarar que el sistema aún no está en operación. Excepción indicada por Manuel (2026-11-17): las secciones que faltan (p. ej. casos de prueba) se dejan visibles con el marcador "[Pendiente de redacción]" para que quede claro que faltan; no se mencionan los diagramas descartados. No suponer ni mencionar que se está suponiendo: ante la duda, preguntar; las referencias a otros capítulos se nombran y se establecen sin comentarios. Las fuentes (MDW) se limpiaron en ese sentido; `cap10_gen.py` quita de las tablas las filas "Diagrama" y las referencias cruzadas.
+Formato: cada caso de uso se especifica con una tabla (Objetivo, Identificación, Nombre, Descripción, Precondición, Postcondición, Actores primarios y secundarios, Eventos disparadores, Extensiones y condiciones, Escenario principal, Escenarios alternativos) seguida del prototipo y los diagramas de casos de uso, robustez y secuencia. Los diagramas más anchos que altos (relación > 1,2) se colocan en página apaisada con los márgenes normales (encabezado y numeración intactos) (macro `\figdiag` en `texto.tex`). Cada encabezado de diagrama viaja con su figura (macro `\figdiagh`) para que no queden títulos solos en una página. Los patrones de diseño se documentan uno por uno (Strategy, Decorator, Facade) con Problema, Solución, Por qué X y no Y y Comparación canónica, cada uno con su diagrama. En 10.5 hay una nota breve de que los diagramas se ajustarán a la notación estándar de cada tipo; el Anexo indica que se adjuntan los archivos individuales de cada diagrama (`regiardo_manuel/anexos.tex`). Entorno: el backend y la base de datos corren en contenedores LXC sobre Proxmox VE; solo el artefacto se construye con Dockerfile y Makefile.
+Flujo de trabajo: la documentación original está en `/mnt/almacenamiento/Repositorios/MDW/documentation`; `scripts/sync_cap10.sh [alumno] [main|main_tfi]` copia a `documentation/legacy/`, renderiza los `.puml` a PDF vectorial en `documentation/assets/<alumno>/` (`scripts/render_diagrams.sh`, requiere el contenedor `plantuml`), regenera `cu_01..04`, `requisitos`, `indice_cu`, `arquitectura` y `patrones` con `scripts/cap10_gen.py` y compila. Esos `.tex` son generados: no editar a mano.
+- [x] Refrescar `legacy/` desde MDW (rama `docs/cap-10-carpeta-tecnica`)
+- [x] Renderizar diagramas `.puml` a `assets/regiardo_manuel/` (PDF)
+- [x] CU de Manuel (DM): CU-004-001 Sesiones (cu_01), CU-007-001 Diálogo de NPC (cu_02), CU-006-001 RuleSets (cu_03), CU-002-001 Campañas (cu_04), CU-005-001 Gestionar Eventos de Sesión (cu_05, solo TFI); fichas, casos de uso, robustez, secuencia y clases generados
+- [x] Requisitos completos (RF/RNF/RD/RS/RE) e historias de usuario en 10.4.2; índice de CU con trazabilidad
+- [x] Arquitectura, patrones de diseño y diagramas de clases
+- [x] 10.4.1 propuesta de valor, 10.4.3 alcance, 10.4.4 definiciones y acrónimos (glosario generado desde `requirements.md` §9), 10.4.5 entorno: primer borrador redactado en `texto.tex` (a revisar por Manuel)
+- [ ] Prototipos de interfaz (a cargo de Manuel, a mano) y casos de prueba estructurales
+- [ ] Revisión del diagrama de clases general (ilegible impreso a tamaño A4; la versión PDF es vectorial y se amplía) y de las secuencias (texto pequeño)
+- [ ] Tomás: copia de `texto.tex` en su carpeta lista para que arme su estructura con sus CU de Jugador
+- [ ] **Anexo "Despliegue" (nueva tarea):** nuevo punto en el Anexo (`documentation/regiardo_manuel/anexos.tex`) con las instrucciones, los diagramas y una explicación detallada del proceso de despliegue, para reforzar el proyecto. Contenido previsto (a confirmar con Manuel, que aporta los datos reales; no inventar): construcción del artefacto con Dockerfile y Makefile; contenedores LXC en Proxmox VE (backend y base de datos); NGINX como proxy inverso con reenvío de cabeceras de WebSocket; Cloudflare como DNS; variables de entorno; requisitos (SQL Server con al menos 2 GB de RAM); respaldos y medidas de continuidad (Cap. 9, 9.1); diagrama de despliegue y, si corresponde, un diagrama del proceso. Los diagramas se escriben en PlantUML en MDW y se renderizan con el mismo flujo. Fuentes ya redactadas: requisitos RE-001 a RE-005 y 10.4.5.
 
 ## Fase 4 – Capítulos 7–9 (solo TFI)
 - [x] Cap. 7 Operaciones (redactado con organigramas; falta tu revisión final → tildar *Revisado*): resolver los `(x)`, organigramas
@@ -68,7 +101,7 @@
 
 ## Fase 5 – Cap. 11, Anexos y Resumen Ejecutivo
 - [ ] Normas de calidad
-- [ ] Anexos (CV, planilla financiera, normas, manual de funciones)
+- [ ] Anexos (CV, planilla financiera, normas, manual de funciones, **despliegue** y archivos individuales de los diagramas; ver Fase 3)
 - [ ] Bibliografía real en APA 7 (`referencias.bib`)
 - [x] Resumen Ejecutivo (carpeta `master/00_resumen_ejecutivo/`, incluido en `preliminares.tex`; falta tu revisión; ver puntos a conciliar abajo)
 
@@ -95,7 +128,8 @@ Fase 0 → 1 → 3 (2 CU) → Resumen → **Seminario listo** → 2 → 3 (2 CU 
 
 ## Estado general (resumen)
 - Redactados (falta tu revisión final y tildar *Revisado*): Resumen Ejecutivo y cap. 1–9.
-- Pendiente de escribir: cap. 10 (carpeta técnica), cap. 11, anexos, bibliografía real, y el desbloqueo final (`\borradorfalse`).
+- Cap. 10 de Manuel: redactado en borrador (ver "Retomar desde aquí"); falta el anexo de despliegue, los prototipos, los casos de prueba y las revisiones posteriores a la evaluación.
+- Pendiente de escribir: cap. 11, anexos, bibliografía real, y el desbloqueo final (`\borradorfalse`).
 
 ## Pendientes del usuario
 - Resumen Ejecutivo: ya conciliado con el cap. 8; falta tu revisión.

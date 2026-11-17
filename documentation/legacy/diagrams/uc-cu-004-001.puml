@@ -1,0 +1,53 @@
+@startuml uc-cu-004-001
+title CU-004-001 (DM) — Gestionar Sesiones de Campaña
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Dungeon Master\n(DM)" as DM
+actor "Jugador" as Player <<secundario>>
+
+rectangle "Gestión de Sesiones" {
+  usecase "CU-004-001\nGestionar Sesiones\nde Campaña" as C0 <<core>>
+  usecase "CU-004-002\nCrear Sesión" as C2
+  usecase "CU-004-003\nConsultar Sesiones\ny Detalle" as C3
+  usecase "CU-004-005\nProponer Fechas" as C5
+  usecase "CU-004-006\nConsultar Propuestas\ny Resultados" as C6
+  usecase "CU-004-007\nConfirmar Fecha" as C7
+  usecase "CU-004-004\nGestionar Ciclo\nde Vida" as C4
+  usecase "CU-004-008\nReprogramar Sesión" as C8
+  usecase "CU-004-009\nVotar Fechas" as C9
+  usecase "CU-004-010\nUnirse / Abandonar\nSesión" as C10
+  usecase "CU-008-001\nGestionar Notas\nde Sesión" as N1 <<apoyo>>
+}
+
+DM --> C0
+Player --> C9
+Player --> C10
+Player --> C3
+
+C0 ..> C2 : <<include>>
+C0 ..> C3 : <<include>>
+C0 ..> C5 : <<include>>
+C0 ..> C6 : <<include>>
+C0 ..> C7 : <<include>>
+C4 ..> C0 : <<extend>>
+C8 ..> C0 : <<extend>>
+C9 ..> C0 : <<extend>>
+C10 ..> C0 : <<extend>>
+N1 ..> C0 : <<extend>>
+
+note bottom of C7
+  Confirmar guarda la fecha elegida como
+  fecha de inicio. La sugerencia (más "sí",
+  desempate por menos "no") es orientativa.
+end note
+
+note bottom of C4
+  Iniciar o reanudar compara el día con la
+  fecha de inicio: si difiere, prevalece el
+  momento real de inicio.
+end note
+
+@enduml

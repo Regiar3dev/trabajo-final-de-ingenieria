@@ -8,15 +8,20 @@ skinparam shadowing false
 actor "Dungeon Master\n(DM)" as DM
 
 rectangle "Gestión de Sesiones" {
-  usecase "UC-D0\nGestionar Sesiones\nde Campaña" as UCD0 <<core>>
-  usecase "UC-D1\nCrear Sesión" as UCD1
-  usecase "UC-D3\nGestionar Ciclo de\nVida de Sesión" as UCD3
-  usecase "UC-D4\nAgregar Notas\na Sesión" as UCD4
-  usecase "UC-D5\nConsultar Sesiones\ny Detalle" as UCD5
-  usecase "UC-D6\nRegistrar Evento\nde Sesión" as UCD6 <<core>>
+  usecase "CU-004-001\nGestionar Sesiones\nde Campaña" as UCD0 <<core>>
+  usecase "CU-004-002\nCrear Sesión" as UCD1
+  usecase "CU-004-004\nGestionar Ciclo de\nVida de Sesión" as UCD3
+  usecase "CU-008-001\nGestionar Notas\nde Sesión" as UCD4 <<external-uc>>
+  usecase "CU-004-005\nProponer Fechas" as UCI1
+  usecase "CU-004-006\nConsultar Propuestas\ny Resultados" as UCI3
+  usecase "CU-004-007\nConfirmar Fecha" as UCI4
+  usecase "CU-004-008\nReprogramar Sesión" as UCI5
+  usecase "CU-004-009\nVotar Fechas" as UCI2
+  usecase "CU-004-003\nConsultar Sesiones\ny Detalle" as UCD5
+  usecase "CU-005-001\nRegistrar Evento\nde Sesión" as UCD6 <<core>>
   usecase "Difundir Evento\nen Tiempo Real\n(WebSocket)" as UCD6a
   usecase "Registrar Entrada\nde Acción en Bitácora" as UCD6b
-  usecase "UC-D7\nGestionar Bitácora\nde Sesión" as UCD7
+  usecase "CU-005-011\nGestionar Bitácora\nde Sesión" as UCD7
   usecase "Registrar Entrada\nde Combate" as UCD7a
   usecase "Registrar Entrada\nGeneral" as UCD7b
   usecase "Consultar Bitácora" as UCD7c
@@ -28,6 +33,11 @@ DM --> UCD7
 
 UCD0 ..> UCD1 : <<include>>
 UCD0 ..> UCD5 : <<include>>
+UCD0 ..> UCI1 : <<include>>
+UCD0 ..> UCI3 : <<include>>
+UCD0 ..> UCI4 : <<include>>
+UCI2 ..> UCD0 : <<extend>>\n(rol Jugador)
+UCI5 ..> UCD0 : <<extend>>
 UCD3 ..> UCD0 : <<extend>>
 UCD4 ..> UCD0 : <<extend>>
 UCD6 ..> UCD0 : <<extend>>
@@ -42,9 +52,16 @@ UCD7 ..> UCD7b : <<include>>
 UCD7 ..> UCD7c : <<include>>
 
 note right of UCD3
-  A futuro se evaluarán nuevas
-  extensiones: Reprogramar Sesión
-  y Confirmación de Asistencia.
+  Reprogramar Sesión se cubre en
+  CU-004-008. A futuro se evaluará:
+  Confirmación de Asistencia.
+end note
+
+note bottom of UCI4
+  Confirmar guarda la fecha elegida
+  en Session.start_date. La sugerencia
+  (más "sí", desempate por menos "no")
+  es solo orientativa.
 end note
 
 note bottom of UCD6
@@ -60,8 +77,8 @@ note bottom of UCD7
   SessionLog es el historial
   narrativo unificado: entradas
   de combate/general (DM), de
-  acción (automáticas, UC-D6) y
-  diálogos de NPC guardados (UC-G3).
+  acción (automáticas, CU-005-001) y
+  diálogos de NPC guardados (CU-007-005).
 end note
 
 @enduml

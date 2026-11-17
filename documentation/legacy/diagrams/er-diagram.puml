@@ -76,10 +76,10 @@ entity "Session" as Session {
   description : VARCHAR
   * status : VARCHAR
   cover_photo : VARCHAR
-  * start_date : DATETIME
+  start_date : DATETIME <<nullable>>
   end_date : DATETIME
-  notes_dm : VARCHAR
-  notes_players : VARCHAR
+  notes_dm : NVARCHAR(MAX)
+  notes_players : NVARCHAR(MAX)
   created_at : DATETIME
   updated_at : DATETIME
 }
@@ -90,6 +90,28 @@ entity "SessionParticipant" as SessionParticipant {
   --
   joined_at : DATETIME
 }
+
+entity "SessionDateProposal" as SessionDateProposal {
+  * id : INT <<PK>>
+  --
+  * session_id : INT <<FK Session.id>>
+  * proposed_at : DATETIME
+  created_at : DATETIME
+}
+
+entity "SessionDateVote" as SessionDateVote {
+  * proposal_id : INT <<PK, FK SessionDateProposal.id>>
+  * user_id : INT <<PK, FK User.id>>
+  --
+  * answer : VARCHAR
+  voted_at : DATETIME
+}
+
+note right of SessionDateVote
+  answer: "yes" | "no" | "maybe"
+  La fecha confirmada se guarda en
+  Session.start_date.
+end note
 
 entity "SessionEvent" as SessionEvent {
   * id : INT <<PK>>
@@ -148,7 +170,7 @@ entity "SessionLog" as SessionLog {
 note right of SessionLog
   type: "combat" | "general" | "action"
   "action" se genera automáticamente
-  al registrar un SessionEvent (UC-D6);
+  al registrar un SessionEvent (CU-005-001);
   source_event_id enlaza a ese evento.
 end note
 
@@ -191,6 +213,9 @@ Character ||--o{ CharacterSkill : ""
 Campaign ||--o{ Session : ""
 Session ||--o{ SessionParticipant : ""
 User ||--o{ SessionParticipant : ""
+Session ||--o{ SessionDateProposal : ""
+SessionDateProposal ||--o{ SessionDateVote : ""
+User ||--o{ SessionDateVote : "vota"
 Session ||--o{ SessionEvent : ""
 SessionEvent ||--o{ SessionEventCharacter : ""
 Character ||--o{ SessionEventCharacter : "afectado por"

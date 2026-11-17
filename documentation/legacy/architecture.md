@@ -14,7 +14,7 @@ Además del backend principal, existe un **servicio externo independiente** para
 
 ## 2. Frontend — Arquitectura MVC
 
-| Capa | Responsabilidad | Mapeo en el código actual |
+| Capa | Responsabilidad | Implementación |
 |---|---|---|
 | **View** | Presentación pura; renderiza el estado recibido. | `pages/`, `components/` (React) |
 | **Controller** | Procesa eventos de entrada del usuario (submits, clicks, navegación) y los traduce en acciones sobre el Model. | Hooks y manejadores de eventos dentro de páginas/componentes |
@@ -24,7 +24,7 @@ El flujo es unidireccional: **View → Controller → Model → View** (el Model
 
 ## 3. Backend — Sistema Estratificado Modularizado
 
-El backend sigue una **arquitectura estratificada (Stratified Systems)**, organizada en **módulos por dominio** (`auth`, `campaign`, `character`, `session`, `enemy`, `ruleset`, `npc-dialogue`, y a futuro `event`/`session-log`). Cada módulo replica las mismas 4 capas:
+El backend sigue una **arquitectura estratificada (Stratified Systems)**, organizada en **módulos por dominio** (`auth`, `campaign`, `character`, `session`, `enemy`, `ruleset`, `npc-dialogue`, `event` y `session-log`). Cada módulo replica las mismas 4 capas:
 
 ```
 Routes → Controller → Service → Repository
@@ -35,38 +35,59 @@ Routes → Controller → Service → Repository
 | **Routes** | Define los endpoints HTTP del módulo y aplica middleware (autenticación, autorización por rol de campaña, validación de esquema). |
 | **Controller** | Adapta la request/response HTTP; delega la lógica al Service. Sin lógica de negocio. |
 | **Service** | Lógica de negocio y de dominio (p. ej. generación de `inviteCode`, aplicación de `RuleOverride` vía Strategy + Decorator, orquestación de llamadas a servicios externos). |
-| **Repository** | Encapsula el acceso a la persistencia (SQL Server). Es una capa **nueva respecto al código actual**, donde los `Service` acceden directamente a los modelos de Mongoose; introducirla desacopla la lógica de negocio del motor/tecnología de persistencia concreta y facilita testear los `Service` con un Repository simulado (mock/stub). |
+| **Repository** | Encapsula el acceso a la persistencia (SQL Server). Desacopla la lógica de negocio del motor y la tecnología de persistencia concretos, y facilita testear los `Service` con un Repository simulado (mock/stub). |
 
-Middleware transversal (`auth`, `userContext`, `campaignRole`, `validation`) se mantiene igual que en el diseño actual, aplicado a nivel de `Routes` antes de llegar al `Controller`.
+Middleware transversal (`auth`, `userContext`, `campaignRole`, `validation`) se aplica a nivel de `Routes` antes de llegar al `Controller`.
 
 ### Entrega en tiempo real — WebSocket Gateway (módulo `session`)
 
 El módulo `session` incorpora, junto a las 4 capas estándar, un **WebSocket Gateway** (canal `session:{id}`). No es una capa adicional del stack Routes→Controller→Service→Repository, sino un mecanismo de **entrega** paralelo al ciclo HTTP request/response:
 
-- El `Service` de sesión, tras persistir un `SessionEvent` (y su reflejo automático en `SessionLog`, ver UC-D6), emite el evento por WebSocket a los clientes conectados al canal de esa sesión.
+- El `Service` de sesión, tras persistir un `SessionEvent` (y su reflejo automático en `SessionLog`, ver CU-005-001), emite el evento por WebSocket a los clientes conectados al canal de esa sesión.
 - Los jugadores afectados ven su ficha de personaje actualizarse sin recargar la página.
-- **SQL Server sigue siendo la única fuente de verdad.** El WebSocket es puramente de entrega en tiempo real: si un cliente se desconecta y reconecta, reconstruye el estado consultando la bitácora (UC-D7) y la ficha del personaje vía REST, no depende de haber recibido el mensaje de socket.
+- **SQL Server sigue siendo la única fuente de verdad.** El WebSocket es puramente de entrega en tiempo real: si un cliente se desconecta y reconecta, reconstruye el estado consultando la bitácora (CU-005-011) y la ficha del personaje vía REST, no depende de haber recibido el mensaje de socket.
 
 Diagramas: [`diagrams/component-architecture.puml`](./diagrams/component-architecture.puml) (componente `WebSocket Gateway`), [`diagrams/sequence-session-event.puml`](./diagrams/sequence-session-event.puml).
 
 ## 4. Servicio de Generación de Diálogo de NPC — Pipes & Filters + Blackboard
 
-Implementado como **servicio externo**, no como un módulo más del backend estratificado, dado que:
-- Tiene un ciclo de evolución y de escalado propio (agregar/quitar filtros, cambiar de proveedor de IA).
-- No debe acoplar la disponibilidad del backend principal a la latencia de un proveedor de IA externo.
+Decisión de **arquitectura**: el servicio se implementa como un **servicio externo independiente**, no como un módulo más del backend estratificado.
 
-Su estructura interna es **Pipes & Filters**, con el filtro de construcción de prompt resuelto mediante **Blackboard**. El backend lo consume desde el módulo `npc-dialogue` (capa `Service`) como un cliente HTTP más, análogo a la integración existente con la API DnD5e.
+### Problema
 
-Diagramas: [`diagrams/component-npc-dialogue-service.puml`](./diagrams/component-npc-dialogue-service.puml), [`diagrams/sequence-npc-dialogue-generation.puml`](./diagrams/sequence-npc-dialogue-generation.puml).
+- El DM necesita, en medio de una sesión, generar diálogo genérico para un NPC no planificado, sin bloquear el resto del sistema ante la latencia o eventuales fallos del proveedor de IA.
+- Armar un buen prompt requiere combinar información heterogénea y de distintas fuentes (tono/ambientación de la campaña, ficha del NPC, contexto de la escena, reglas activas) antes de poder invocar al modelo de lenguaje.
+- El servicio tiene un ciclo de evolución y de escalado propio (agregar/quitar filtros, cambiar de proveedor de IA) y no debe acoplar la disponibilidad del backend principal a la latencia de un proveedor externo.
+
+### Solución
+
+- El servicio se estructura como **Pipes & Filters**: una secuencia de filtros independientes conectados por "pipes", donde la salida de un filtro es la entrada del siguiente (recibir solicitud y contexto, construir el prompt, invocar el modelo de IA, formatear y validar la respuesta).
+- El filtro de construcción del prompt se resuelve internamente con una arquitectura **Blackboard**: múltiples "fuentes de conocimiento" (contexto de campaña, perfil del NPC, tono narrativo, reglas activas de la campaña) escriben sus aportes sobre una pizarra compartida; un controlador decide cuándo la información acumulada es suficiente para ensamblar el prompt final.
+- El filtro que invoca al modelo oculta al proveedor de IA concreto detrás de una **Facade** (patrón de diseño; ver [`design-patterns.md`](./design-patterns.md), sección 2).
+- El backend lo consume desde el módulo `npc-dialogue` (capa `Service`) como un cliente HTTP, análogo a la integración con la API DnD5e: le envía el contexto necesario y recibe el texto generado, sin conocer los detalles internos del pipeline.
+- La persistencia del resultado es **opcional y manual**: el DM decide si el diálogo amerita guardarse como una entrada de `SessionLog` (`type = general`); no ocurre automáticamente.
+
+### Por qué esta arquitectura
+
+- **Pipes & Filters** permite evolucionar el pipeline (agregar un filtro de moderación, cachear resultados, cambiar de proveedor de IA) sin afectar al resto de los filtros, y facilita el despliegue y escalado independientes respecto del backend principal.
+- **Blackboard** es apropiado porque construir el prompt no es un pipeline lineal simple: distintas fuentes de contexto (campaña, NPC, reglas, escena) contribuyen de forma no necesariamente secuencial y con prioridades variables; el Blackboard modela ese ensamblado colaborativo antes de "cerrar" el prompt.
+
+Diagramas: [`diagrams/component-npc-dialogue-service.puml`](./diagrams/component-npc-dialogue-service.puml), [`diagrams/sequence-npc-dialogue-generation.puml`](./diagrams/sequence-npc-dialogue-generation.puml), [`diagrams/uc-npc-dialogue-dm.puml`](./diagrams/uc-npc-dialogue-dm.puml).
 
 ## 5. Patrones de Diseño Aplicados
 
 Ver [`design-patterns.md`](./design-patterns.md) para el detalle de:
-- **Strategy + Decorator** — personalización de RuleSet por campaña.
-- **Pipes & Filters + Blackboard** — generación de diálogo de NPC.
+- **Strategy + Decorator + Factory** — personalización de RuleSet por campaña.
+- **Facade** — selección de proveedor de IA dentro del servicio de diálogo.
 
 ## 6. Pendiente de Definición
 
-- Mecanismo concreto de autenticación (sesiones, tokens, proveedor).
 - Estrategia de despliegue e infraestructura (contenedores, orquestación, entornos).
-- ORM/driver concreto para SQL Server y convenciones de migraciones.
+- Detalles de la autenticación propia (algoritmo de hashing, expiración y renovación de tokens, cierre de sesión, recuperación de contraseña).
+
+## 7. Decisiones Tomadas
+
+- **Autenticación**: propia, basada en **JWT** (registro y login con email + password persistidos en SQL Server). No se depende de un proveedor de identidad externo.
+- **Persistencia**: **SQL Server** con **Prisma** como ORM y sistema de migraciones; el acceso a datos queda encapsulado en la capa `Repository` de cada módulo.
+- **Servicio de diálogo de NPC**: servicio externo contactado por **HTTP/JSON** desde el módulo `npc-dialogue`.
+- **Tiempo real**: **WebSocket** (canal `session:{id}`) como mecanismo de entrega.

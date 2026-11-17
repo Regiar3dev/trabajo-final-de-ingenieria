@@ -1,5 +1,5 @@
 @startuml class-ruleset-patterns
-title Patrones de Diseño — RuleSet (Strategy + Decorator)
+title Patrones de Diseño — RuleSet (Strategy + Decorator + Factory)
 
 skinparam classAttributeIconSize 0
 hide circle
@@ -10,6 +10,7 @@ interface IRuleSetProvider {
   + getSpell(key: string): SpellStats
   + getWeapon(key: string): WeaponStats
   + getMonster(key: string): MonsterStats
+  + list(targetType: string): CatalogEntry[]
   + isBanned(targetType: string, key: string): boolean
 }
 
@@ -18,6 +19,7 @@ class DnD5eRuleSetProvider {
   + getSpell(key: string): SpellStats
   + getWeapon(key: string): WeaponStats
   + getMonster(key: string): MonsterStats
+  + list(targetType: string): CatalogEntry[]
   + isBanned(targetType: string, key: string): boolean
   --
   - dnd5eApiClient : HttpClient
@@ -32,6 +34,7 @@ class "PathfinderRuleSetProvider\n(futuro)" as PathfinderRuleSetProvider {
   + getSpell(key: string): SpellStats
   + getWeapon(key: string): WeaponStats
   + getMonster(key: string): MonsterStats
+  + list(targetType: string): CatalogEntry[]
   + isBanned(targetType: string, key: string): boolean
 }
 note right of PathfinderRuleSetProvider
@@ -48,6 +51,7 @@ class CampaignRuleSetDecorator {
   + getSpell(key: string): SpellStats
   + getWeapon(key: string): WeaponStats
   + getMonster(key: string): MonsterStats
+  + list(targetType: string): CatalogEntry[]
   + isBanned(targetType: string, key: string): boolean
 }
 note bottom of CampaignRuleSetDecorator
@@ -67,11 +71,24 @@ note bottom of RuleSetProviderFactory
 end note
 
 class RuleOverride {
-  + targetType: string
+  + targetType: "item" | "spell" | "weapon" | "category"
   + targetKey: string
   + overrideType: "modify_stat" | "ban"
   + payload: object
 }
+
+class CatalogEntry {
+  + key: string
+  + name: string
+  + type: string
+}
+
+note bottom of RuleOverride
+  targetType = "category" permite banear
+  un grupo entero (p. ej. magia) con un
+  único override; isBanned() también
+  consulta la categoría del ítem.
+end note
 
 IRuleSetProvider <|.. DnD5eRuleSetProvider
 IRuleSetProvider <|.. PathfinderRuleSetProvider
@@ -79,5 +96,6 @@ IRuleSetProvider <|.. CampaignRuleSetDecorator
 CampaignRuleSetDecorator o-- IRuleSetProvider : wraps >
 CampaignRuleSetDecorator "1" *-- "0..*" RuleOverride
 RuleSetProviderFactory ..> IRuleSetProvider : creates >
+IRuleSetProvider ..> CatalogEntry : list() devuelve
 
 @enduml

@@ -9,7 +9,7 @@ participant "SessionController" as SC
 participant "SessionService" as SS
 database "SQL Server" as DB
 
-DM -> FE : Crea sesión (título, fecha, N° sesión) — UC-D1
+DM -> FE : Crea sesión (título, fecha, N° sesión) — CU-004-002
 FE -> SC : POST /campaigns/:campaignId/sessions
 SC -> AuthMW : valida sesión del usuario
 AuthMW -> RoleMW : valida rol DM en la campaña
@@ -20,7 +20,7 @@ DB --> SS : Session creada
 SS --> SC : session
 SC --> FE : 201 Created
 
-DM -> FE : Inicia sesión — UC-D3
+DM -> FE : Inicia sesión — CU-004-004
 FE -> SC : POST /sessions/:sessionId/start
 SC -> RoleMW : valida rol DM
 SC -> SS : startSession(sessionId)
@@ -37,7 +37,7 @@ DB --> SS : Session actualizada
 SS --> SC : session
 SC --> FE : 200 OK (status: paused)
 
-DM -> FE : Agrega nota — UC-D4
+DM -> FE : Agrega nota — CU-008-002
 FE -> SC : PUT /sessions/:sessionId/note\n{note, forDM}
 SC -> SS : addNoteToSession(sessionId, note, forDM)
 alt forDM = true
@@ -49,7 +49,7 @@ DB --> SS : Session actualizada
 SS --> SC : session
 SC --> FE : 200 OK
 
-DM -> FE : Finaliza sesión — UC-D3
+DM -> FE : Finaliza sesión — CU-004-004
 FE -> SC : POST /sessions/:sessionId/end
 SC -> SS : endSession(sessionId)
 SS -> DB : UPDATE Session SET status = "completed"
