@@ -23,6 +23,11 @@
 \end{titlepage}
 
 % ---------- Ficha de seguimiento y revisión ----------
+% Cada alumno puede definir sus filas en ficha_revision.tex (en su carpeta); si no existe, las tablas quedan vacías.
+\newcommand{\filascambios}{ & & & \\ \hline}
+\newcommand{\filasrevisiones}{ & & & \\ \hline}
+\newcommand{\fechacreacion}{}
+\IfFileExists{ficha_revision.tex}{\input{ficha_revision}}{}
 \section*{Ficha de Seguimiento y Revisión}
 \addcontentsline{toc}{section}{Ficha de Seguimiento y Revisión}
 
@@ -30,14 +35,14 @@
 \begin{tabularx}{\textwidth}{|l|X|l|X|}
 \hline
 \textbf{Fecha} & \textbf{Autor} & \textbf{Versión} & \textbf{Referencia de los cambios}\\ \hline
- & & & \\ \hline
+\filascambios
 \end{tabularx}
 
 \medskip\noindent\textbf{Revisiones}\par\smallskip
 \begin{tabularx}{\textwidth}{|X|l|X|l|}
 \hline
 \textbf{Auditor} & \textbf{Versión aprobada} & \textbf{Responsabilidad/Rol} & \textbf{Fecha}\\ \hline
- & & & \\ \hline
+\filasrevisiones
 \end{tabularx}
 
 \medskip\noindent\textbf{Descripción del documento}\par\smallskip
@@ -46,7 +51,7 @@
 \textbf{Ítem} & \textbf{Detalle}\\ \hline
 Título del documento & \titulodoc\\ \hline
 Autor & \autor\\ \hline
-Fecha de creación & \\ \hline
+Fecha de creación & \fechacreacion\\ \hline
 Última actualización & \fechadoc\\ \hline
 \end{tabularx}
 
