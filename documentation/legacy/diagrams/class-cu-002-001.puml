@@ -3,29 +3,38 @@ title Diagrama de Clases — CU-002-001 Administrar Campañas
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 40
 hide circle
 skinparam class {
-  BackgroundColor<<Controller>> #AEDFF7
-  BackgroundColor<<Service>> #FFE0A3
-  BackgroundColor<<Repository>> #E6D5F5
   BackgroundColor<<Entity>> #C8F0C8
-  BackgroundColor<<Middleware>> #EEEEEE
+  BackgroundColor<<Service>> #FFE0A3
+  BackgroundColor<<Strategy>> #AEDFF7
+  BackgroundColor<<Decorator>> #AEDFF7
+  BackgroundColor<<Factory>> #AEDFF7
+  BackgroundColor<<Facade>> #AEDFF7
+  BackgroundColor<<Cliente>> #FFD6D6
+}
+skinparam interface {
+  BackgroundColor #E6D5F5
 }
 
-class RequireCampaignRole <<Middleware>> {
-  + handle(role: "DM" | "Player"): RequestHandler
+class User <<Entity>> {
+  - id: number
+  - email: string
+  - displayName: string
 }
-
-class CampaignController <<Controller>> {
-  + createCampaign(req, res): void
-  + getCampaigns(req, res): void
-  + getCampaignDetails(req, res): void
-  + updateCampaign(req, res): void
-  + deleteCampaign(req, res): void
-  + regenerateInviteCode(req, res): void
-  + removePlayer(req, res): void
-  + joinCampaign(req, res): void
-  + leaveCampaign(req, res): void
+class Campaign <<Entity>> {
+  - id: number
+  - name: string
+  - description: string
+  - inviteCode: string
+}
+class CampaignPlayer <<Entity>> {
+  - joinedAt: Date
+}
+class CampaignRuleSet <<Entity>> {
+  - ruleSystemId: number
 }
 
 class CampaignService <<Service>> {
@@ -41,60 +50,35 @@ class CampaignService <<Service>> {
   - generateUniqueInviteCode(): string
   - toViewForRole(campaign: Campaign, role: string): CampaignView
 }
-
-class CampaignRepository <<Repository>> {
-  + create(data, inviteCode: string, dmUserId: number): Campaign
+interface ICampaignRepository {
   + findById(id: number): Campaign
   + findByInviteCode(code: string): Campaign
   + findByUser(userId: number): Campaign[]
-  + update(id: number, data): Campaign
-  + updateInviteCode(id: number, code: string): void
+  + save(campaign: Campaign): Campaign
   + addPlayer(campaignId: number, userId: number): void
   + removePlayer(campaignId: number, userId: number): void
   + delete(id: number): void
 }
-
 class RuleSetService <<Service>> {
   + assignBaseRuleSystem(campaignId: number, ruleSystemId: number): CampaignRuleSet
 }
 
-class User <<Entity>> {
-  id: number
-  email: string
-  displayName: string
-}
-class Campaign <<Entity>> {
-  id: number
-  name: string
-  description: string
-  inviteCode: string
-  dmUserId: number
-}
-class CampaignPlayer <<Entity>> {
-  campaignId: number
-  userId: number
-  joinedAt: Date
-}
-class CampaignRuleSet <<Entity>> {
-  id: number
-  campaignId: number
-  ruleSystemId: number
-}
-
-CampaignController ..> RequireCampaignRole : protegido por
-CampaignController --> CampaignService
-CampaignService --> CampaignRepository
-CampaignService ..> RuleSetService : asigna el sistema base
-CampaignRepository ..> Campaign
-CampaignRepository ..> CampaignPlayer
 User "1" -- "0..*" Campaign : dirige como DM
 Campaign "1" *-- "0..*" CampaignPlayer
 CampaignPlayer "0..*" -- "1" User
 Campaign "1" -- "1" CampaignRuleSet
+CampaignService --> ICampaignRepository
+CampaignService ..> RuleSetService : asigna el sistema base
+CampaignService ..> Campaign : gestiona
+
+note bottom of ICampaignRepository
+  Interfaz: oculta el motor de persistencia (su secreto).
+end note
 
 note bottom of CampaignService
-  toViewForRole: el Jugador recibe una vista
-  reducida (sin datos exclusivos del DM).
+  El Jugador recibe una vista reducida de la campaña,
+  sin datos exclusivos del DM. Regenerar el código invalida
+  el anterior sin afectar a los jugadores ya unidos.
 end note
 
 @enduml

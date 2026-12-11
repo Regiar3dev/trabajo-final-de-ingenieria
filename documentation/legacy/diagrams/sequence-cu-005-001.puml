@@ -41,7 +41,7 @@ else sesión en curso
   else evento válido
     SES -> CR : findByIds(characterIds)
     CR -> DB : SELECT Character [...]
-    SES -> SES : applyEffect(event, personajes)\n(PV entre 0 y máximo)
+    SES -> SES : effectFor(type): IEventEffect\napply(personaje, evento) para cada destinatario\n(PV entre 0 y máximo)
     SES -> CR : saveAll(personajes)
     CR -> DB : UPDATE Character [...]
     SES -> ER : create(event, characterIds)

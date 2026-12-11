@@ -3,16 +3,51 @@ title Diagrama de Clases — CU-006-001 Personalizar RuleSet de Campaña
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 40
 hide circle
 skinparam class {
-  BackgroundColor<<Controller>> #AEDFF7
-  BackgroundColor<<Service>> #FFE0A3
-  BackgroundColor<<Repository>> #E6D5F5
   BackgroundColor<<Entity>> #C8F0C8
-  BackgroundColor<<Middleware>> #EEEEEE
+  BackgroundColor<<Service>> #FFE0A3
+  BackgroundColor<<Strategy>> #AEDFF7
+  BackgroundColor<<Decorator>> #AEDFF7
+  BackgroundColor<<Factory>> #AEDFF7
+  BackgroundColor<<Facade>> #AEDFF7
+  BackgroundColor<<Cliente>> #FFD6D6
+}
+skinparam interface {
+  BackgroundColor #E6D5F5
 }
 
-interface IRuleSetProvider {
+class Campaign <<Entity>> {
+  - id: number
+}
+class RuleSystem <<Entity>> {
+  - id: number
+  - name: string
+  - sourceType: string
+}
+class CampaignRuleSet <<Entity>> {
+  - id: number
+  - ruleSystemId: number
+}
+abstract class RuleOverride <<Entity>> {
+  - id: number
+  - targetType: "item" | "spell" | "weapon" | "category"
+  - targetKey: string
+}
+class BanOverride <<Entity>> {
+}
+class StatModifierOverride <<Entity>> {
+  - newStats: object
+}
+class CatalogEntry {
+  - key: string
+  - name: string
+  - type: string
+}
+
+interface IRuleSetProvider <<Strategy>> {
   + getItem(key: string): ItemStats
   + getSpell(key: string): SpellStats
   + getWeapon(key: string): WeaponStats
@@ -20,95 +55,66 @@ interface IRuleSetProvider {
   + list(targetType: string): CatalogEntry[]
   + isBanned(targetType: string, key: string): boolean
 }
-
-class DnD5eRuleSetProvider {
+class DnD5eRuleSetProvider <<Strategy>> {
   - apiClient: DnD5eApiClient
 }
-class "PathfinderRuleSetProvider\n(futuro)" as PathfinderRuleSetProvider
-class CampaignRuleSetDecorator {
+class PathfinderRuleSetProvider <<Strategy>> {
+}
+class CampaignRuleSetDecorator <<Decorator>> {
   - wrapped: IRuleSetProvider
   - overrides: RuleOverride[]
 }
-class RuleSetProviderFactory {
+class RuleSetProviderFactory <<Factory>> {
   + {static} createFor(ruleSystem: RuleSystem): IRuleSetProvider
 }
 class DnD5eApiClient {
-  + get(endpoint: string): any
+  - baseUrl: string
+  + get(endpoint: string): object
 }
-note bottom of DnD5eApiClient
-  Cliente HTTP de la API pública DnD5e
-  (con caché; tolera caídas del servicio).
-end note
 
-class RequireCampaignRole <<Middleware>> {
-  + handle(role: "DM" | "Player"): RequestHandler
-}
-class RuleSetController <<Controller>> {
-  + getEffectiveRuleSet(req, res): void
-  + createOverride(req, res): void
-  + removeOverride(req, res): void
-}
 class RuleSetService <<Service>> {
   + assignBaseRuleSystem(campaignId: number, ruleSystemId: number): CampaignRuleSet
   + getEffectiveRuleSet(campaignId: number): CatalogEntry[]
   + createOverride(campaignId: number, data: OverrideDto): RuleOverride
   + removeOverride(campaignId: number, overrideId: number): void
-  + getProviderFor(campaignId: number): IRuleSetProvider
   + isBanned(campaignId: number, targetKey: string): boolean
 }
-class RuleSetRepository <<Repository>> {
-  + createRuleSet(campaignId: number, ruleSystemId: number): CampaignRuleSet
-  + findRuleSetWithOverrides(campaignId: number): CampaignRuleSet
-  + upsertOverride(campaignId: number, data: OverrideDto): RuleOverride
+interface IRuleSetRepository {
+  + findWithOverrides(campaignId: number): CampaignRuleSet
+  + save(ruleSet: CampaignRuleSet): CampaignRuleSet
+  + saveOverride(campaignId: number, override: RuleOverride): RuleOverride
   + deleteOverride(overrideId: number): void
 }
 
-class RuleSystem <<Entity>> {
-  id: number
-  name: string
-  sourceType: string
-}
-class CampaignRuleSet <<Entity>> {
-  id: number
-  campaignId: number
-  ruleSystemId: number
-}
-class RuleOverride <<Entity>> {
-  id: number
-  targetType: "item" | "spell" | "weapon" | "category"
-  targetKey: string
-  overrideType: "ban" | "modify_stat"
-  payload: object
-}
-class CatalogEntry {
-  key: string
-  name: string
-  type: string
-}
-
+Campaign "1" -- "1" CampaignRuleSet
+RuleSystem "1" -- "0..*" CampaignRuleSet
+CampaignRuleSet "1" *-- "0..*" RuleOverride
+RuleOverride <|-- BanOverride
+RuleOverride <|-- StatModifierOverride
 IRuleSetProvider <|.. DnD5eRuleSetProvider
 IRuleSetProvider <|.. PathfinderRuleSetProvider
 IRuleSetProvider <|.. CampaignRuleSetDecorator
-CampaignRuleSetDecorator o-- IRuleSetProvider : wrapped
+CampaignRuleSetDecorator o-- IRuleSetProvider : envuelve
 CampaignRuleSetDecorator "1" o-- "0..*" RuleOverride
 RuleSetProviderFactory ..> IRuleSetProvider : crea
 DnD5eRuleSetProvider --> DnD5eApiClient
-
-RuleSetController ..> RequireCampaignRole : protegido por
-RuleSetController --> RuleSetService
-RuleSetService --> RuleSetRepository
+IRuleSetProvider ..> CatalogEntry
+RuleSetService --> IRuleSetRepository
 RuleSetService ..> RuleSetProviderFactory : elige la Strategy
 RuleSetService ..> CampaignRuleSetDecorator : arma el Decorator
-RuleSetRepository ..> CampaignRuleSet
-RuleSetRepository ..> RuleOverride
-RuleSystem "1" -- "0..*" CampaignRuleSet
-CampaignRuleSet "1" *-- "0..*" RuleOverride
-IRuleSetProvider ..> CatalogEntry
 
-note bottom of RuleSetService
-  Valida que el ítem exista en el catálogo base antes de
-  crear un override (404 si no). Un único override por
-  objetivo en cada campaña.
+note bottom of IRuleSetProvider
+  Interfaz: oculta el sistema de reglas y su catálogo (su secreto);
+  agregar uno nuevo no modifica a los existentes.
+end note
+
+note bottom of CampaignRuleSetDecorator
+  Aplica ban y modify_stat de la campaña sobre la
+  respuesta del proveedor base; no lo modifica.
+end note
+
+note bottom of IRuleSetRepository
+  Interfaz: oculta el motor de persistencia.
 end note
 
 @enduml

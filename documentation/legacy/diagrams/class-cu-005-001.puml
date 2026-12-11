@@ -3,86 +3,26 @@ title Diagrama de Clases — CU-005-001 Gestionar Eventos de Sesión
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 40
 hide circle
 skinparam class {
-  BackgroundColor<<Controller>> #AEDFF7
-  BackgroundColor<<Service>> #FFE0A3
-  BackgroundColor<<Repository>> #E6D5F5
   BackgroundColor<<Entity>> #C8F0C8
-  BackgroundColor<<Middleware>> #EEEEEE
-  BackgroundColor<<Gateway>> #FFD6D6
+  BackgroundColor<<Service>> #FFE0A3
+  BackgroundColor<<Strategy>> #AEDFF7
+  BackgroundColor<<Decorator>> #AEDFF7
+  BackgroundColor<<Factory>> #AEDFF7
+  BackgroundColor<<Facade>> #AEDFF7
+  BackgroundColor<<Cliente>> #FFD6D6
 }
-
-class RequireCampaignRole <<Middleware>> {
-  + handle(role: "DM" | "Player"): RequestHandler
-}
-
-class EventController <<Controller>> {
-  + registerEvent(req, res): void
-  + getEvents(req, res): void
-  + addLog(req, res): void
-  + getLogs(req, res): void
-}
-
-class SessionEventService <<Service>> {
-  + registerEvent(sessionId: number, type: string, value: number, characterIds: number[], payload): SessionEvent
-  + getEventsBySession(sessionId: number): SessionEvent[]
-  - applyEffect(event: SessionEvent, characters: Character[]): Character[]
-  - clampHp(hp: number, maxHp: number): number
-}
-
-class SessionLogService <<Service>> {
-  + addSessionLog(sessionId: number, type: string, message: string, characterIds?: number[]): SessionLog
-  + getSessionLogs(sessionId: number, type?: string): SessionLog[]
-  + logAction(sessionId: number, eventId: number, message: string): SessionLog
-}
-
-class RuleSetService <<Service>> {
-  + isBanned(campaignId: number, targetKey: string): boolean
-}
-
-class SessionGateway <<Gateway>> {
-  + emit(sessionId: number, event: SessionEvent): void
-  - authenticateHandshake(token: string): TokenPayload
-  - joinRoom(socket, sessionId: number): void
-}
-
-class SessionEventRepository <<Repository>> {
-  + create(data, characterIds: number[]): SessionEvent
-  + findBySession(sessionId: number): SessionEvent[]
-}
-class SessionLogRepository <<Repository>> {
-  + create(sessionId: number, type: string, message: string, sourceEventId?: number): SessionLog
-  + findBySession(sessionId: number, type?: string): SessionLog[]
-}
-class SessionRepository <<Repository>> {
-  + findById(id: number): Session
-}
-class CharacterRepository <<Repository>> {
-  + findByIds(ids: number[]): Character[]
-  + saveAll(characters: Character[]): void
+skinparam interface {
+  BackgroundColor #E6D5F5
 }
 
 class Session <<Entity>> {
   - id: number
   - campaignId: number
-  - status: string
-}
-class SessionEvent <<Entity>> {
-  - id: number
-  - sessionId: number
-  - type: "damage" | "healing" | "xp" | "loot" | "custom"
-  - value: number
-  - payload: object
-  - createdAt: Date
-}
-class SessionLog <<Entity>> {
-  - id: number
-  - sessionId: number
-  - type: "combat" | "general" | "action"
-  - message: string
-  - sourceEventId: number [0..1]
-  - createdAt: Date
+  - status: SessionStatus
 }
 class Character <<Entity>> {
   - id: number
@@ -91,27 +31,98 @@ class Character <<Entity>> {
   - xp: number
   - equipment: string
 }
+class SessionEvent <<Entity>> {
+  - id: number
+  - type: "damage" | "healing" | "xp" | "loot" | "custom"
+  - value: number
+  - payload: object
+  - createdAt: Date
+}
+abstract class SessionLogEntry <<Entity>> {
+  - id: number
+  - message: string
+  - createdAt: Date
+}
+class ActionEntry <<Entity>> {
+  - sourceEventId: number
+}
+class CombatEntry <<Entity>> {
+}
+class GeneralEntry <<Entity>> {
+}
 
-EventController ..> RequireCampaignRole : protegido por
-EventController --> SessionEventService
-EventController --> SessionLogService
-SessionEventService --> SessionEventRepository
-SessionEventService --> SessionRepository
-SessionEventService --> CharacterRepository
-SessionEventService --> RuleSetService : valida el loot
-SessionEventService --> SessionLogService : entrada de acción
-SessionEventService --> SessionGateway : difunde
-SessionLogService --> SessionLogRepository
+interface IEventEffect <<Strategy>> {
+  + apply(character: Character, event: SessionEvent): void
+}
+class DamageEffect <<Strategy>> {
+}
+class HealingEffect <<Strategy>> {
+}
+class XpEffect <<Strategy>> {
+}
+class LootEffect <<Strategy>> {
+}
+class CustomEffect <<Strategy>> {
+}
+
+class SessionEventService <<Service>> {
+  + registerEvent(sessionId: number, type: string, value: number, characterIds: number[], payload: object): SessionEvent
+  + getEventsBySession(sessionId: number): SessionEvent[]
+  - effectFor(type: string): IEventEffect
+}
+class SessionLogService <<Service>> {
+  + addSessionLog(sessionId: number, type: string, message: string): SessionLogEntry
+  + getSessionLogs(sessionId: number, type?: string): SessionLogEntry[]
+  + logAction(sessionId: number, eventId: number, message: string): ActionEntry
+}
+class RuleSetService <<Service>> {
+  + isBanned(campaignId: number, targetKey: string): boolean
+}
+interface IEventPublisher {
+  + publish(sessionId: number, event: SessionEvent): void
+}
+class SocketEventPublisher {
+  - authenticateHandshake(token: string): TokenPayload
+  - joinRoom(socket, sessionId: number): void
+}
+interface ISessionEventRepository {
+  + save(event: SessionEvent, characterIds: number[]): SessionEvent
+  + findBySession(sessionId: number): SessionEvent[]
+}
+interface ISessionLogRepository {
+  + save(entry: SessionLogEntry): SessionLogEntry
+  + findBySession(sessionId: number, type?: string): SessionLogEntry[]
+}
 
 Session "1" *-- "0..*" SessionEvent
-Session "1" *-- "0..*" SessionLog
+Session "1" *-- "0..*" SessionLogEntry
 SessionEvent "0..*" -- "1..*" Character : afecta a
-SessionEvent "1" -- "0..1" SessionLog : origina
+SessionEvent "1" -- "0..1" ActionEntry : origina
+SessionLogEntry <|-- ActionEntry
+SessionLogEntry <|-- CombatEntry
+SessionLogEntry <|-- GeneralEntry
+IEventEffect <|.. DamageEffect
+IEventEffect <|.. HealingEffect
+IEventEffect <|.. XpEffect
+IEventEffect <|.. LootEffect
+IEventEffect <|.. CustomEffect
+SessionEventService --> IEventEffect : elige según el tipo
+SessionEventService --> ISessionEventRepository
+SessionEventService --> SessionLogService : entrada de acción
+SessionEventService --> IEventPublisher : difunde
+SessionLogService --> ISessionLogRepository
+LootEffect ..> RuleSetService : rechaza ítems baneados
+IEventPublisher <|.. SocketEventPublisher
 
-note bottom of SessionEventService
-  Solo registra con la sesión en curso. Daño y curación
-  mantienen los puntos de vida entre 0 y el máximo; un evento
-  de loot con un ítem baneado se rechaza.
+note bottom of IEventEffect
+  Interfaz: oculta cómo cada tipo de evento modifica al personaje
+  (su secreto). Daño y curación mantienen los puntos de vida entre
+  0 y el máximo; agregar un tipo no modifica a los existentes.
+end note
+
+note bottom of IEventPublisher
+  Interfaz: oculta la tecnología de entrega en tiempo real.
+  La fuente de verdad es la base de datos.
 end note
 
 @enduml
