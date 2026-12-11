@@ -13,7 +13,7 @@
 
 **Cómo retomar**
 1. `docker start plantuml` (los diagramas se renderizan con el contenedor en `localhost:8080`).
-2. Editar la documentación **original** en `/mnt/almacenamiento/Repositorios/MDW/documentation` (fuera de este repositorio); `documentation/legacy/` es solo una copia que `sync_cap10.sh` sobrescribe. Si MDW no estuviera disponible, hay que decidir si se mueve la fuente de verdad dentro de este repo antes de editar.
+2. Editar la documentación **original** en `/mnt/almacenamiento/Repositorios/MDW/documentation` (fuera de este repositorio; desde el 11/12/2026 tiene un repositorio git **solo local**, sin remoto: commitear ahí cada cambio, y copiar la carpeta a otro disco de vez en cuando porque no hay copia en la nube); `documentation/legacy/` es solo una copia que `sync_cap10.sh` sobrescribe. Si MDW no estuviera disponible, hay que decidir si se mueve la fuente de verdad dentro de este repo antes de editar.
 3. `scripts/sync_cap10.sh regiardo_manuel main_tfi` copia MDW a `legacy/`, renderiza los diagramas, regenera los `.tex` (`cu_01..05`, `requisitos`, `indice_cu`, `glosario`, `arquitectura`, `patrones`: no editar a mano) y compila. El texto escrito a mano del Cap. 10 está en `documentation/regiardo_manuel/10_solucion_tecnologica/texto.tex` (y `anexos.tex` en la carpeta del alumno).
 4. Antes de publicar: `scripts/build_release.sh /tmp/opencode/dist` compila los seis documentos; si alguno falla, el release no se genera.
 
