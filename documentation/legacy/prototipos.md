@@ -29,5 +29,20 @@ Nombre: `cu-<código>-P<n>.png` (también se aceptan `.jpg` y `.pdf`). El genera
 | `cu-007-001-P2` | Diálogo generado | Tres estados: "Generando…"; texto del diálogo con los botones "Guardar en bitácora", "Regenerar", "Cambiar parámetros" y "Descartar"; aviso "Servicio no disponible" con el botón "Reintentar". |
 | `cu-007-001-P3` | Historial de diálogos | Lista de los diálogos guardados. |
 
-## Siguientes (después del examen)
-RuleSets, Campañas y Eventos siguen el mismo método; sus tablas de trazabilidad se escriben cuando se redacten sus especificaciones incluidas.
+## Después del examen: Campañas, RuleSets y Eventos (12 dibujos)
+Salen en el TFI y no en el Seminario. Las tablas de trazabilidad de sus fichas ya están escritas.
+
+| Archivo | Pantalla | Qué dibujar |
+|---|---|---|
+| `cu-002-001-P1` | Mis campañas | Lista de campañas con su rol; botón "Crear campaña". |
+| `cu-002-001-P2` | Crear campaña | Nombre, descripción y selector de sistema de reglas; botones "Crear campaña" y "Cancelar". |
+| `cu-002-001-P3` | Detalle de campaña | Datos de la campaña; código de invitación con "Regenerar"; lista de jugadores con "Remover"; botones "Editar" y "Eliminar". |
+| `cu-002-001-P4` | Editar campaña (diálogo) | Nombre y descripción; botones "Guardar" y "Cancelar". |
+| `cu-002-001-P5` | Confirmar eliminación (diálogo) | Botones "Eliminar campaña" y "Cancelar". |
+| `cu-002-001-P6` | Confirmar remoción (diálogo) | Botones "Remover jugador" y "Cancelar". |
+| `cu-006-001-P1` | RuleSet de la campaña | Lista de reglas con la marca de override; "Buscar en el catálogo" y filtro por tipo; botones "Modificar", "Banear" y "Quitar override". |
+| `cu-006-001-P2` | Modificar estadísticas (diálogo) | Estadísticas actuales y campos de valores nuevos; botones "Guardar" y "Cancelar". |
+| `cu-006-001-P3` | Confirmar baneo (diálogo) | Elemento o categoría a banear; botones "Banear" y "Cancelar". |
+| `cu-005-001-P1` | Registrar evento | Tipo, valor, personajes o "Todo el grupo", ítems (botín) y descripción (personalizado); botones "Registrar evento" y "Cancelar"; mensaje de rechazo. |
+| `cu-005-001-P2` | Historial de la sesión | Lista de eventos y entradas de bitácora en orden; filtro por tipo; botón "Nueva entrada". |
+| `cu-005-001-P3` | Nueva entrada de bitácora (diálogo) | Combate o general, mensaje y personajes; botones "Guardar" y "Cancelar". |
