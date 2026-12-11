@@ -110,10 +110,10 @@ Hecho el 11/12 (rama `docs/revision-profesores`):
 - [x] Guía de dibujo `prototipos.md` (en MDW y en `legacy/`): lista de dibujos con nombres de archivo `documentation/assets/regiardo_manuel/prototipos/cu-<código>-P<n>.png`; el generador los incluye solo.
 Pendiente:
 - [ ] **Prototipos (Manuel):** dibujar P1..P6 de Sesiones y P1..P3 de Diálogo de NPC, guardarlos con ese nombre y regenerar (`scripts/sync_cap10.sh`).
-- [ ] RuleSets (cu_03), Campañas (cu_04) y Eventos (cu_05): especificaciones de sus include (2, 2 y 2), fila de criterios de aceptación, escenarios y trazabilidad de prototipo, y robustez por pantalla. Quedan fuera del Seminario.
-- [ ] Alinear con el diagrama de clases los diagramas de secuencia (siguen con controlador y repositorio por capas; solo se cambió el de Eventos para la Strategy) si los profesores lo piden.
+- [x] RuleSets (cu_03), Campañas (cu_04) y Eventos (cu_05): especificaciones de sus include (2, 2 y 2), criterios de aceptación, escenarios con los botones del prototipo, tabla de trazabilidad y robustez por pantalla (12/12). No aparecen en el Seminario (`\iftfi`). Prototipos a dibujar de estos tres: Campañas P1-P6, RuleSets P1-P3, Eventos P1-P3 (ver las tablas de cada ficha).
+- Los diagramas de secuencia mantienen controlador, servicio y repositorio (decisión de Manuel: interactúan con las funciones y son responsables de las entidades); solo se quitan del diagrama de clases para que no quede enorme. Se alinearon los nombres de Diálogo de NPC y Eventos con las clases nuevas (`HttpDialogueClient`, `SocketEventPublisher`) y se agregaron los repositorios de la bitácora.
 - [ ] Testing (después de programar): elegir un caso de uso significativo (candidata: `DateSuggestionPolicy.suggest`) para la prueba de caja blanca contra sus criterios de aceptación.
-- [ ] Recalcular las ubicaciones del informe de seguimiento: el documento cambió de tamaño (Seminario 81 páginas, TFI 120).
+- [x] Ubicaciones del informe de seguimiento recalculadas el 11/12 en `documentation/informe-seguimiento.md` (44/59; TFI de 130 páginas, Seminario de 81). Recalcular tras cada cambio; al insertar los prototipos las páginas se corren y se podrán referenciar los 5 criterios de Prototipo.
 
 ## Informe de seguimiento (profesor Sartorio): criterios pendientes
 El profesor Sartorio entregó un informe que lista los criterios de la carpeta técnica y la ubicación de cada uno en el documento (se genera a partir del PDF del release). Estado al 2026-11-17: **43/59 criterios con ubicación**. Los 16 pendientes y su plan:
