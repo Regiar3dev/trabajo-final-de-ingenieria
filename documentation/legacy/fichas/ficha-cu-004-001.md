@@ -5,7 +5,8 @@
 ## Historial de revisión de la especificación
 | Versión | Responsable | Descripción de la revisión | Fecha |
 |---|---|---|---|
-| 0.1 | Regiardo, Manuel | Versión inicial | 2026-11-16 |
+| 1.0 | Regiardo, Manuel | Versión inicial | 2026-11-17 |
+| 1.1 | Regiardo, Manuel | Casos de uso incluidos, trazabilidad del prototipo y criterios de aceptación | 2026-12-11 |
 
 ## Objetivo
 Permitir al DM planificar la fecha de una sesión de su campaña junto con el grupo y conducirla (iniciar, pausar, reanudar, finalizar), manteniendo a los jugadores informados de su estado y fecha.
@@ -21,7 +22,6 @@ El DM crea una sesión dentro de su campaña, propone fechas candidatas y los ju
 
 ## Precondición
 - El usuario está autenticado y es DM de la campaña.
-- La campaña tiene al menos un jugador para que la votación tenga sentido (no es obligatorio para crear la sesión).
 
 ## Postcondición
 - La sesión existe con su fecha de inicio confirmada (o sin fecha, si el DM aún no confirmó una) y en el estado que corresponde a la última acción del DM (`planned`, `ongoing`, `paused` o `completed`).
@@ -52,36 +52,75 @@ El DM decide crear una nueva sesión o gestionar una existente de su campaña.
 Requisitos relacionados: RF-022 a RF-034, RD-004 a RD-010, RNF-001, RNF-002, RNF-004, RNF-012 (ver HU-05 a HU-09).
 
 ## Escenario principal de éxito
-1. **DM:** solicita crear una sesión e ingresa título, descripción y número de sesión.
-2. **Sistema:** crea la sesión en estado "planificada" sin fecha de inicio y ofrece trasladar las notas de la sesión anterior.
-3. **DM:** acepta o rechaza el traslado de notas.
-4. **DM:** propone una o más fechas candidatas.
-5. **Sistema:** registra las propuestas y las muestra a los jugadores.
-6. **Jugador:** responde sí, no o tal vez para cada fecha.
-7. **Sistema:** registra los votos y muestra a todos los miembros los votos individuales y los totales por fecha.
-8. **DM:** consulta los resultados; el sistema indica la fecha sugerida (más "sí"; ante empate, menos "no").
-9. **DM:** confirma una fecha.
-10. **Sistema:** fija la fecha de inicio de la sesión y cierra la votación.
-11. **DM:** inicia la sesión el día acordado.
-12. **Sistema:** marca la sesión como "en curso" y conserva la fecha de inicio.
-13. **DM:** finaliza la sesión.
-14. **Sistema:** marca la sesión como "completada".
+1. **DM:** abre la lista de sesiones de la campaña y pulsa "Nueva sesión".
+2. **Sistema:** muestra el formulario de creación de sesión.
+3. **DM:** ingresa título, descripción y número de sesión, y pulsa "Crear sesión".
+4. **Sistema:** crea la sesión en estado "planificada", sin fecha de inicio, y ofrece trasladar las notas de la sesión anterior.
+5. **DM:** elige qué notas trasladar (privadas, públicas o ambas) y pulsa "Trasladar".
+6. **Sistema:** agrega las notas elegidas a la sesión nueva y abre la planificación de fechas.
+7. **DM:** pulsa "Agregar fecha" e indica una o más fechas y horarios candidatos.
+8. **Sistema:** registra las propuestas y las muestra a los jugadores.
+9. **Jugador:** responde sí, no o tal vez para cada fecha propuesta.
+10. **Sistema:** muestra a todos los miembros los votos individuales y los totales por fecha, e indica la fecha sugerida.
+11. **DM:** pulsa "Confirmar fecha" sobre una de las fechas propuestas.
+12. **Sistema:** fija la fecha de inicio de la sesión y cierra la votación.
+13. **DM:** abre el detalle de la sesión el día acordado y pulsa "Iniciar sesión".
+14. **Sistema:** marca la sesión como "en curso" y conserva la fecha de inicio.
+15. **DM:** pulsa "Finalizar sesión".
+16. **Sistema:** marca la sesión como "completada".
 
 ## Caminos alternativos
-- **Paso 1 — sin fecha prevista:** el DM no propone fechas; la sesión queda planificada sin fecha hasta que confirme o reprograme una.
-- **Paso 2 — es la primera sesión:** no hay sesión anterior; el sistema no ofrece traslado de notas.
-- **Paso 3 — traslado de notas:** el DM elige qué trasladar (privadas, públicas o ambas); el sistema agrega ese texto al final de las notas de la nueva sesión, sin vínculo posterior.
-- **Paso 4 — quitar propuesta:** el DM elimina una propuesta; el sistema elimina también sus votos.
-- **Paso 6 — cambio de voto:** el jugador cambia su respuesta mientras no haya fecha confirmada.
-- **Paso 6 — votar con fecha confirmada:** el sistema rechaza el voto e informa que la votación está cerrada.
-- **Paso 8 — empate persistente:** el sistema no sugiere una fecha y el DM decide libremente.
-- **Paso 11 — día distinto al acordado:** el sistema registra como fecha de inicio el momento real en que se inició la sesión.
-- **Después del paso 11 — pausar:** el DM pausa la sesión; el sistema la marca como "pausada" y el DM la reanuda en un encuentro posterior.
-- **Reprogramar:** con la sesión planificada o pausada, el DM fija una nueva fecha; el sistema la actualiza sin reabrir la votación ni cambiar el estado (una sesión pausada sigue pausada).
+- **Paso 3 — datos incompletos:** el sistema indica los campos faltantes y no crea la sesión.
+- **Paso 3 — cancelar:** el DM pulsa "Cancelar" y vuelve a la lista de sesiones sin crear nada.
+- **Paso 4 — es la primera sesión:** no hay sesión anterior; el sistema no ofrece el traslado y abre la planificación de fechas.
+- **Paso 5 — omitir el traslado:** el DM pulsa "Omitir"; el sistema abre la planificación de fechas sin copiar notas.
+- **Paso 5 — traslado parcial:** el sistema copia solo los campos elegidos, agregándolos al final de las notas de la sesión nueva, sin vínculo posterior.
+- **Paso 7 — quitar propuesta:** el DM pulsa "Quitar" sobre una propuesta; el sistema la elimina junto con sus votos.
+- **Paso 7 — sin fechas previstas:** el DM no propone fechas; la sesión queda planificada sin fecha hasta que confirme o reprograme una.
+- **Paso 9 — cambio de voto:** el jugador cambia su respuesta mientras no haya fecha confirmada.
+- **Paso 9 — votar con fecha confirmada:** el sistema rechaza el voto e informa que la votación está cerrada.
+- **Paso 10 — empate persistente:** el sistema no sugiere una fecha y el DM decide libremente.
+- **Paso 13 — día distinto al acordado:** el sistema registra como fecha de inicio el momento real en que se inició la sesión.
+- **Después del paso 14 — pausar y reanudar:** el DM pulsa "Pausar"; el sistema marca la sesión como "pausada". En un encuentro posterior, el DM pulsa "Reanudar" y el sistema la marca nuevamente "en curso".
+- **Reprogramar:** con la sesión planificada o pausada, el DM pulsa "Reprogramar", ingresa la nueva fecha y pulsa "Guardar" (o "Cancelar" para descartar); el sistema actualiza la fecha sin reabrir la votación ni cambiar el estado, de modo que una sesión pausada sigue pausada.
 - **Usuario sin permiso:** si el usuario no es DM de la campaña, el sistema rechaza la operación.
 
+## Criterios de aceptación
+- **Dado** un DM de la campaña, **cuando** crea una sesión con título y número, **entonces** la sesión queda "planificada" y sin fecha de inicio.
+- **Dado** una sesión con varias propuestas y votos, **cuando** se consultan los resultados, **entonces** se sugiere la fecha con más votos "sí" y, ante empate, la de menos votos "no".
+- **Dado** una sesión con fecha confirmada, **cuando** un jugador intenta votar, **entonces** el sistema rechaza el voto.
+- **Dado** una sesión planificada con fecha confirmada, **cuando** el DM la inicia el mismo día, **entonces** pasa a "en curso" y la fecha de inicio no cambia; si la inicia otro día, la fecha de inicio pasa a ser el momento real.
+- **Dado** una sesión pausada, **cuando** el DM la reprograma, **entonces** conserva el estado "pausada" con la nueva fecha.
+- **Dado** un usuario que no es DM de la campaña, **cuando** intenta crear una sesión, proponer o confirmar fechas, **entonces** el sistema rechaza la operación.
+
 ## Prototipo de la interfaz de usuario
-Pantallas: Crear Sesión; Planificar Fechas (propuestas, votos por jugador, fecha sugerida, botón Confirmar); Detalle de Sesión (estado, fecha, notas, botones Iniciar / Pausar / Finalizar / Reprogramar).
+Pantallas: P1 Lista de sesiones; P2 Crear sesión; P3 Trasladar notas (diálogo); P4 Planificar fechas; P5 Detalle de sesión; P6 Reprogramar sesión (diálogo). Cada elemento del prototipo se vincula con su frontera del diagrama de robustez y con su paso de la especificación.
+
+| Pantalla | Elemento | Frontera en el diagrama de robustez | Paso de la especificación |
+|---|---|---|---|
+| P1 Lista de sesiones | Lista (título, número, fecha, estado) | Lista de Sesiones | CU-004-003, pasos 1 y 2 |
+| P1 Lista de sesiones | Botón "Nueva sesión" | Lista de Sesiones | Paso 1 |
+| P2 Crear sesión | Campos título, descripción y número | Formulario Crear Sesión | Paso 3 |
+| P2 Crear sesión | Botón "Crear sesión" | Formulario Crear Sesión | Paso 3 |
+| P2 Crear sesión | Botón "Cancelar" | Formulario Crear Sesión | Alternativo, paso 3 |
+| P3 Trasladar notas | Casillas "Notas privadas" y "Notas públicas" | Diálogo Trasladar Notas | Paso 5 |
+| P3 Trasladar notas | Botón "Trasladar" | Diálogo Trasladar Notas | Paso 5 |
+| P3 Trasladar notas | Botón "Omitir" | Diálogo Trasladar Notas | Alternativo, paso 5 |
+| P4 Planificar fechas | Botón "Agregar fecha" y selector de fecha y hora | Pantalla Planificar Fechas | Paso 7 |
+| P4 Planificar fechas | Lista de propuestas con votos por jugador y totales | Pantalla Planificar Fechas | Paso 10 |
+| P4 Planificar fechas | Indicador de fecha sugerida | Pantalla Planificar Fechas | Paso 10 |
+| P4 Planificar fechas | Botón "Quitar" | Pantalla Planificar Fechas | Alternativo, paso 7 |
+| P4 Planificar fechas | Botón "Confirmar fecha" | Pantalla Planificar Fechas | Paso 11 |
+| P5 Detalle de sesión | Estado, fecha de inicio y notas | Pantalla Detalle de Sesión | CU-004-003, paso 3 |
+| P5 Detalle de sesión | Botón "Iniciar sesión" | Pantalla Detalle de Sesión | Paso 13 |
+| P5 Detalle de sesión | Botones "Pausar" y "Reanudar" | Pantalla Detalle de Sesión | Alternativo, después del paso 14 |
+| P5 Detalle de sesión | Botón "Finalizar sesión" | Pantalla Detalle de Sesión | Paso 15 |
+| P5 Detalle de sesión | Botón "Reprogramar" | Pantalla Detalle de Sesión | Alternativo, Reprogramar |
+| P6 Reprogramar sesión | Selector de nueva fecha y hora | Diálogo Reprogramar Sesión | Alternativo, Reprogramar |
+| P6 Reprogramar sesión | Botones "Guardar" y "Cancelar" | Diálogo Reprogramar Sesión | Alternativo, Reprogramar |
+
+## Casos de uso incluidos
+CU-004-002, CU-004-003, CU-004-005, CU-004-006, CU-004-007
 
 ## Diagramas asociados
 - Casos de uso: `../diagrams/uc-cu-004-001.puml`

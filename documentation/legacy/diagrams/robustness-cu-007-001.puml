@@ -10,10 +10,10 @@ hide members
 class "DM" as DM << (A,#FFFFFF) actor >>
 class "Servicio de IA" as Ai << (A,#FFFFFF) actor >>
 
-class "Formulario\nParámetros del NPC" as BForm << (B,#AEDFF7) boundary >>
-class "Pantalla\nDiálogo Generado" as BRes << (B,#AEDFF7) boundary >>
-class "Pantalla\nHistorial de Diálogos" as BHist << (B,#AEDFF7) boundary >>
-class "Mensaje de Error\ndel Servicio" as BErr << (B,#AEDFF7) boundary >>
+class "P1 Formulario\nParámetros del NPC" as BForm << (B,#AEDFF7) boundary >>
+class "P2 Pantalla\nDiálogo Generado" as BRes << (B,#AEDFF7) boundary >>
+class "P2 Mensaje de Error\ndel Servicio" as BErr << (B,#AEDFF7) boundary >>
+class "P3 Pantalla\nHistorial de Diálogos" as BHist << (B,#AEDFF7) boundary >>
 
 class "Validar Parámetros\ny Sesión en Curso" as CVal << (C,#FFE0A3) control >>
 class "Generar Diálogo" as CGen << (C,#FFE0A3) control >>
@@ -29,24 +29,28 @@ class "Entrada de\nBitácora (general)" as ELog << (E,#C8F0C8) entity >>
 
 DM -- BForm
 DM -- BRes
-DM -- BHist
 DM -- BErr
+DM -- BHist
 
-BForm --> CVal
-BRes --> CGen : regenerar
-BRes --> CSave : guardar
-BHist --> CHist
+BForm --> CVal : [Generar diálogo]
+CVal --> CGen : parámetros válidos
+CGen --> BRes : muestra [Generando…] y el diálogo
+BRes --> CGen : [Regenerar]
+BRes --> BForm : [Cambiar parámetros]
+BRes --> CSave : [Guardar en bitácora]
+BRes --> BRes : [Descartar]
+BErr --> CGen : [Reintentar]
+BForm --> BForm : [Cancelar]
+BHist --> CHist : abrir historial
 
 CVal --> ESes
 CVal --> EPar
-CVal --> CGen
 CGen --> ECamp : contexto
 CGen --> EPar
 CGen --> EDia
 CGen --> Ai : solicita generación
 CGen --> CFail : falla o tiempo agotado
 CFail --> BErr
-CGen --> BRes
 CSave --> EDia
 CSave --> ELog
 CHist --> ELog

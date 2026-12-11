@@ -9,7 +9,6 @@ Nombre & Gestionar Sesiones de Campaña \\ \hline
 Descripción & El DM crea una sesión dentro de su campaña, propone fechas candidatas y los jugadores votan sí, no o tal vez en cada una. El sistema muestra los votos de todos y sugiere una fecha, pero el DM decide y confirma. Llegado el momento, el DM inicia la sesión, puede pausarla y reanudarla en un encuentro posterior, y finalmente la finaliza. Si el grupo no puede reunirse, el DM reprograma la sesión fijando una nueva fecha. Al crear una sesión nueva, el sistema ofrece trasladar las notas de la sesión anterior. \\ \hline
 Precondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \item El usuario está autenticado y es DM de la campaña.
-\item La campaña tiene al menos un jugador para que la votación tenga sentido (no es obligatorio para crear la sesión).
 \end{itemize} \\ \hline
 Postcondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \item La sesión existe con su fecha de inicio confirmada (o sin fecha, si el DM aún no confirmó una) y en el estado que corresponde a la última acción del DM (\texttt{planned}, \texttt{ongoing}, \texttt{paused} o \texttt{completed}).
@@ -31,38 +30,279 @@ Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \end{itemize}
 Requisitos relacionados: RF-022 a RF-034, RD-004 a RD-010, RNF-001, RNF-002, RNF-004, RNF-012 (ver HU-05 a HU-09). \\ \hline
 Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
-\item \textbf{DM:} solicita crear una sesión e ingresa título, descripción y número de sesión.
-\item \textbf{Sistema:} crea la sesión en estado "planificada" sin fecha de inicio y ofrece trasladar las notas de la sesión anterior.
-\item \textbf{DM:} acepta o rechaza el traslado de notas.
-\item \textbf{DM:} propone una o más fechas candidatas.
+\item \textbf{DM:} abre la lista de sesiones de la campaña y pulsa "Nueva sesión".
+\item \textbf{Sistema:} muestra el formulario de creación de sesión.
+\item \textbf{DM:} ingresa título, descripción y número de sesión, y pulsa "Crear sesión".
+\item \textbf{Sistema:} crea la sesión en estado "planificada", sin fecha de inicio, y ofrece trasladar las notas de la sesión anterior.
+\item \textbf{DM:} elige qué notas trasladar (privadas, públicas o ambas) y pulsa "Trasladar".
+\item \textbf{Sistema:} agrega las notas elegidas a la sesión nueva y abre la planificación de fechas.
+\item \textbf{DM:} pulsa "Agregar fecha" e indica una o más fechas y horarios candidatos.
 \item \textbf{Sistema:} registra las propuestas y las muestra a los jugadores.
-\item \textbf{Jugador:} responde sí, no o tal vez para cada fecha.
-\item \textbf{Sistema:} registra los votos y muestra a todos los miembros los votos individuales y los totales por fecha.
-\item \textbf{DM:} consulta los resultados; el sistema indica la fecha sugerida (más "sí"; ante empate, menos "no").
-\item \textbf{DM:} confirma una fecha.
+\item \textbf{Jugador:} responde sí, no o tal vez para cada fecha propuesta.
+\item \textbf{Sistema:} muestra a todos los miembros los votos individuales y los totales por fecha, e indica la fecha sugerida.
+\item \textbf{DM:} pulsa "Confirmar fecha" sobre una de las fechas propuestas.
 \item \textbf{Sistema:} fija la fecha de inicio de la sesión y cierra la votación.
-\item \textbf{DM:} inicia la sesión el día acordado.
+\item \textbf{DM:} abre el detalle de la sesión el día acordado y pulsa "Iniciar sesión".
 \item \textbf{Sistema:} marca la sesión como "en curso" y conserva la fecha de inicio.
-\item \textbf{DM:} finaliza la sesión.
+\item \textbf{DM:} pulsa "Finalizar sesión".
 \item \textbf{Sistema:} marca la sesión como "completada".
 \end{enumerate} \\ \hline
 Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
-\item \textbf{Paso 1 — sin fecha prevista:} el DM no propone fechas; la sesión queda planificada sin fecha hasta que confirme o reprograme una.
-\item \textbf{Paso 2 — es la primera sesión:} no hay sesión anterior; el sistema no ofrece traslado de notas.
-\item \textbf{Paso 3 — traslado de notas:} el DM elige qué trasladar (privadas, públicas o ambas); el sistema agrega ese texto al final de las notas de la nueva sesión, sin vínculo posterior.
-\item \textbf{Paso 4 — quitar propuesta:} el DM elimina una propuesta; el sistema elimina también sus votos.
-\item \textbf{Paso 6 — cambio de voto:} el jugador cambia su respuesta mientras no haya fecha confirmada.
-\item \textbf{Paso 6 — votar con fecha confirmada:} el sistema rechaza el voto e informa que la votación está cerrada.
-\item \textbf{Paso 8 — empate persistente:} el sistema no sugiere una fecha y el DM decide libremente.
-\item \textbf{Paso 11 — día distinto al acordado:} el sistema registra como fecha de inicio el momento real en que se inició la sesión.
-\item \textbf{Después del paso 11 — pausar:} el DM pausa la sesión; el sistema la marca como "pausada" y el DM la reanuda en un encuentro posterior.
-\item \textbf{Reprogramar:} con la sesión planificada o pausada, el DM fija una nueva fecha; el sistema la actualiza sin reabrir la votación ni cambiar el estado (una sesión pausada sigue pausada).
+\item \textbf{Paso 3 — datos incompletos:} el sistema indica los campos faltantes y no crea la sesión.
+\item \textbf{Paso 3 — cancelar:} el DM pulsa "Cancelar" y vuelve a la lista de sesiones sin crear nada.
+\item \textbf{Paso 4 — es la primera sesión:} no hay sesión anterior; el sistema no ofrece el traslado y abre la planificación de fechas.
+\item \textbf{Paso 5 — omitir el traslado:} el DM pulsa "Omitir"; el sistema abre la planificación de fechas sin copiar notas.
+\item \textbf{Paso 5 — traslado parcial:} el sistema copia solo los campos elegidos, agregándolos al final de las notas de la sesión nueva, sin vínculo posterior.
+\item \textbf{Paso 7 — quitar propuesta:} el DM pulsa "Quitar" sobre una propuesta; el sistema la elimina junto con sus votos.
+\item \textbf{Paso 7 — sin fechas previstas:} el DM no propone fechas; la sesión queda planificada sin fecha hasta que confirme o reprograme una.
+\item \textbf{Paso 9 — cambio de voto:} el jugador cambia su respuesta mientras no haya fecha confirmada.
+\item \textbf{Paso 9 — votar con fecha confirmada:} el sistema rechaza el voto e informa que la votación está cerrada.
+\item \textbf{Paso 10 — empate persistente:} el sistema no sugiere una fecha y el DM decide libremente.
+\item \textbf{Paso 13 — día distinto al acordado:} el sistema registra como fecha de inicio el momento real en que se inició la sesión.
+\item \textbf{Después del paso 14 — pausar y reanudar:} el DM pulsa "Pausar"; el sistema marca la sesión como "pausada". En un encuentro posterior, el DM pulsa "Reanudar" y el sistema la marca nuevamente "en curso".
+\item \textbf{Reprogramar:} con la sesión planificada o pausada, el DM pulsa "Reprogramar", ingresa la nueva fecha y pulsa "Guardar" (o "Cancelar" para descartar); el sistema actualiza la fecha sin reabrir la votación ni cambiar el estado, de modo que una sesión pausada sigue pausada.
 \item \textbf{Usuario sin permiso:} si el usuario no es DM de la campaña, el sistema rechaza la operación.
+\end{itemize} \\ \hline
+Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Dado} un DM de la campaña, \textbf{cuando} crea una sesión con título y número, \textbf{entonces} la sesión queda "planificada" y sin fecha de inicio.
+\item \textbf{Dado} una sesión con varias propuestas y votos, \textbf{cuando} se consultan los resultados, \textbf{entonces} se sugiere la fecha con más votos "sí" y, ante empate, la de menos votos "no".
+\item \textbf{Dado} una sesión con fecha confirmada, \textbf{cuando} un jugador intenta votar, \textbf{entonces} el sistema rechaza el voto.
+\item \textbf{Dado} una sesión planificada con fecha confirmada, \textbf{cuando} el DM la inicia el mismo día, \textbf{entonces} pasa a "en curso" y la fecha de inicio no cambia; si la inicia otro día, la fecha de inicio pasa a ser el momento real.
+\item \textbf{Dado} una sesión pausada, \textbf{cuando} el DM la reprograma, \textbf{entonces} conserva el estado "pausada" con la nueva fecha.
+\item \textbf{Dado} un usuario que no es DM de la campaña, \textbf{cuando} intenta crear una sesión, proponer o confirmar fechas, \textbf{entonces} el sistema rechaza la operación.
+\end{itemize} \\ \hline
+\end{longtable}}
+\subparagraph{CU-004-002 -- Crear Sesión (caso de uso incluido)}
+{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|>{\raggedright\arraybackslash\bfseries}p{3.2cm}|>{\raggedright\arraybackslash}p{11.9cm}|}
+\hline
+Objetivo & Registrar una nueva sesión dentro de la campaña, en estado planificada, y dejarla lista para acordar su fecha. \\ \hline
+Identificación & CU-004-002 \\ \hline
+Nombre & Crear Sesión \\ \hline
+Descripción & El DM completa el título, la descripción y el número de la sesión. El sistema la crea en estado "planificada", sin fecha de inicio, y la agrega a la lista de sesiones de la campaña. Si existe una sesión inmediatamente anterior, ofrece trasladar sus notas a la nueva. \\ \hline
+Precondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item El usuario está autenticado y es DM de la campaña.
+\end{itemize} \\ \hline
+Postcondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item La sesión existe en estado "planificada" y sin fecha de inicio.
+\item Si el DM aceptó el traslado, las notas elegidas se agregaron a la sesión nueva.
+\end{itemize} \\ \hline
+Actores primarios & DM \\ \hline
+Actores secundarios & Ninguno. \\ \hline
+Eventos disparadores & El DM decide sumar una sesión a su campaña. \\ \hline
+Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{incluido por}: CU-004-001 Gestionar Sesiones de Campaña. Siempre al planificar una sesión nueva
+\item \textbf{extend}: CU-008-003 Transferir Notas a Otra Sesión. Existe una sesión anterior y el DM acepta el traslado
+\end{itemize}
+Requisitos relacionados: RF-022, RF-027, RD-004, RD-009, RD-010. \\ \hline
+Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item \textbf{DM:} pulsa "Nueva sesión" en la lista de sesiones.
+\item \textbf{Sistema:} muestra el formulario de creación.
+\item \textbf{DM:} ingresa título, descripción y número de sesión, y pulsa "Crear sesión".
+\item \textbf{Sistema:} crea la sesión en estado "planificada", sin fecha de inicio, y la muestra en la lista.
+\end{enumerate} \\ \hline
+Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Paso 3 — datos incompletos:} el sistema indica los campos faltantes y no crea la sesión.
+\item \textbf{Paso 3 — cancelar:} el DM pulsa "Cancelar"; el sistema vuelve a la lista sin crear nada.
+\item \textbf{Paso 4 — existe una sesión anterior:} el sistema ofrece trasladar sus notas; si el DM acepta, se ejecuta CU-008-003, y si pulsa "Omitir", la sesión queda sin notas copiadas.
+\item \textbf{Usuario sin permiso:} si el usuario no es DM de la campaña, el sistema rechaza la operación.
+\end{itemize} \\ \hline
+Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Dado} un DM de la campaña, \textbf{cuando} completa título y número y pulsa "Crear sesión", \textbf{entonces} la sesión aparece en la lista como "planificada" y sin fecha de inicio.
+\item \textbf{Dado} que falta el título, \textbf{cuando} el DM pulsa "Crear sesión", \textbf{entonces} el sistema no crea la sesión e indica el campo faltante.
+\item \textbf{Dado} una sesión anterior con notas, \textbf{cuando} el DM elige trasladar las notas públicas, \textbf{entonces} la sesión nueva recibe solo ese texto al final de sus notas públicas.
+\item \textbf{Dado} un usuario que no es DM, \textbf{cuando} intenta crear una sesión, \textbf{entonces} el sistema rechaza la operación.
+\end{itemize} \\ \hline
+\end{longtable}}
+\subparagraph{CU-004-003 -- Consultar Sesiones y Detalle (caso de uso incluido)}
+{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|>{\raggedright\arraybackslash\bfseries}p{3.2cm}|>{\raggedright\arraybackslash}p{11.9cm}|}
+\hline
+Objetivo & Permitir a los miembros de la campaña conocer sus sesiones, su estado y su fecha, con la información que corresponde a su rol. \\ \hline
+Identificación & CU-004-003 \\ \hline
+Nombre & Consultar Sesiones y Detalle \\ \hline
+Descripción & El usuario abre la lista de sesiones de la campaña y selecciona una para ver su detalle: estado, fecha de inicio y notas. El DM ve las notas privadas y las públicas; el jugador solo ve las públicas. \\ \hline
+Precondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item El usuario está autenticado y es miembro de la campaña (DM o Jugador).
+\end{itemize} \\ \hline
+Postcondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item El usuario ve la lista de sesiones o el detalle de la sesión elegida, filtrado según su rol.
+\end{itemize} \\ \hline
+Actores primarios & DM, Jugador \\ \hline
+Actores secundarios & Ninguno. \\ \hline
+Eventos disparadores & El usuario quiere revisar el estado o la fecha de las sesiones de su campaña. \\ \hline
+Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{incluido por}: CU-004-001 Gestionar Sesiones de Campaña. Siempre que se revisa el estado
+\item \textbf{extend}: CU-004-004 Gestionar Ciclo de Vida de la Sesión. El DM actúa desde el detalle
+\item \textbf{extend}: CU-004-008 Reprogramar Sesión. El DM actúa desde el detalle
+\end{itemize}
+Requisitos relacionados: RF-028, RF-029, RNF-004, RD-009. \\ \hline
+Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item \textbf{Usuario:} abre la campaña.
+\item \textbf{Sistema:} muestra la lista de sesiones con título, número, fecha y estado.
+\item \textbf{Usuario:} selecciona una sesión.
+\item \textbf{Sistema:} muestra el detalle de la sesión: estado, fecha de inicio y notas.
+\end{enumerate} \\ \hline
+Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Paso 2 — la campaña no tiene sesiones:} el sistema informa que todavía no hay sesiones; el DM puede pulsar "Nueva sesión".
+\item \textbf{Paso 4 — consulta de un jugador:} el sistema muestra solo las notas públicas.
+\item \textbf{Usuario que no pertenece a la campaña:} el sistema rechaza la consulta.
+\end{itemize} \\ \hline
+Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Dado} una campaña con sesiones, \textbf{cuando} un miembro abre la campaña, \textbf{entonces} ve cada sesión con título, número, fecha y estado.
+\item \textbf{Dado} una sesión con notas privadas y públicas, \textbf{cuando} un jugador abre el detalle, \textbf{entonces} recibe solo las notas públicas.
+\item \textbf{Dado} una sesión con notas privadas y públicas, \textbf{cuando} el DM abre el detalle, \textbf{entonces} ve ambas.
+\item \textbf{Dado} un usuario que no es miembro de la campaña, \textbf{cuando} intenta consultar sus sesiones, \textbf{entonces} el sistema rechaza la consulta.
+\end{itemize} \\ \hline
+\end{longtable}}
+\subparagraph{CU-004-005 -- Proponer Fechas (caso de uso incluido)}
+{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|>{\raggedright\arraybackslash\bfseries}p{3.2cm}|>{\raggedright\arraybackslash}p{11.9cm}|}
+\hline
+Objetivo & Permitir al DM presentar al grupo las fechas candidatas para una sesión. \\ \hline
+Identificación & CU-004-005 \\ \hline
+Nombre & Proponer Fechas \\ \hline
+Descripción & El DM indica una o más fechas y horarios candidatos para una sesión planificada. El sistema los registra como propuestas y los muestra a los jugadores para que voten. Mientras no se confirme una fecha, el DM puede agregar nuevas propuestas o quitar las existentes. \\ \hline
+Precondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item El usuario está autenticado y es DM de la campaña.
+\item La sesión está planificada y no tiene fecha confirmada.
+\end{itemize} \\ \hline
+Postcondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item La sesión tiene registradas las propuestas indicadas, visibles para los jugadores.
+\end{itemize} \\ \hline
+Actores primarios & DM \\ \hline
+Actores secundarios & Jugador (ve las propuestas). \\ \hline
+Eventos disparadores & El DM necesita acordar con el grupo cuándo se juega la sesión. \\ \hline
+Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{incluido por}: CU-004-001 Gestionar Sesiones de Campaña. Al planificar la fecha
+\item \textbf{extend}: CU-004-009 Votar Fechas. Lo realiza el Jugador sobre cada propuesta
+\end{itemize}
+Requisitos relacionados: RF-030, RD-005, RD-006. \\ \hline
+Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item \textbf{DM:} abre la planificación de fechas de la sesión y pulsa "Agregar fecha".
+\item \textbf{Sistema:} muestra el selector de fecha y hora.
+\item \textbf{DM:} elige una o más fechas y horarios candidatos.
+\item \textbf{Sistema:} registra las propuestas y las muestra a los jugadores.
+\end{enumerate} \\ \hline
+Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Paso 3 — quitar propuesta:} el DM pulsa "Quitar" sobre una propuesta; el sistema la elimina junto con sus votos.
+\item \textbf{Paso 3 — fecha ya confirmada:} el sistema no permite agregar ni quitar propuestas.
+\item \textbf{Usuario sin permiso:} si el usuario no es DM de la campaña, el sistema rechaza la operación.
+\end{itemize} \\ \hline
+Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Dado} una sesión planificada sin fecha confirmada, \textbf{cuando} el DM agrega dos fechas, \textbf{entonces} los jugadores ven ambas propuestas.
+\item \textbf{Dado} una propuesta con votos, \textbf{cuando} el DM la quita, \textbf{entonces} desaparece junto con sus votos.
+\item \textbf{Dado} una sesión con fecha confirmada, \textbf{cuando} el DM intenta agregar una propuesta, \textbf{entonces} el sistema la rechaza.
+\item \textbf{Dado} un usuario que no es DM, \textbf{cuando} intenta proponer fechas, \textbf{entonces} el sistema rechaza la operación.
+\end{itemize} \\ \hline
+\end{longtable}}
+\subparagraph{CU-004-006 -- Consultar Propuestas y Resultados (caso de uso incluido)}
+{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|>{\raggedright\arraybackslash\bfseries}p{3.2cm}|>{\raggedright\arraybackslash}p{11.9cm}|}
+\hline
+Objetivo & Permitir al grupo ver quién puede en cada fecha propuesta y cuál es la fecha sugerida. \\ \hline
+Identificación & CU-004-006 \\ \hline
+Nombre & Consultar Propuestas y Resultados \\ \hline
+Descripción & El usuario consulta las propuestas de fecha de una sesión. El sistema muestra, para cada fecha, el voto individual de cada jugador y los totales, e indica la fecha sugerida: la que tiene más votos "sí" y, ante empate, la de menos votos "no". La sugerencia es orientativa; la decisión es del DM. \\ \hline
+Precondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item El usuario está autenticado y es miembro de la campaña.
+\item La sesión tiene al menos una propuesta de fecha.
+\end{itemize} \\ \hline
+Postcondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item El usuario ve las propuestas, los votos y la fecha sugerida, si existe.
+\end{itemize} \\ \hline
+Actores primarios & DM, Jugador \\ \hline
+Actores secundarios & Ninguno. \\ \hline
+Eventos disparadores & El usuario quiere conocer el estado de la votación. \\ \hline
+Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{incluido por}: CU-004-001 Gestionar Sesiones de Campaña. Antes de confirmar la fecha
+\end{itemize}
+Requisitos relacionados: RF-032, RD-006, RD-007. \\ \hline
+Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item \textbf{Usuario:} abre la planificación de fechas de la sesión.
+\item \textbf{Sistema:} muestra cada propuesta con el voto de cada jugador (sí, no o tal vez) y los totales por respuesta.
+\item \textbf{Sistema:} indica la fecha sugerida.
+\end{enumerate} \\ \hline
+Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Paso 3 — empate persistente:} si tras el desempate por menos votos "no" sigue habiendo empate, el sistema no sugiere ninguna fecha y el DM decide libremente.
+\item \textbf{Sin votos todavía:} el sistema muestra las propuestas sin votos y no sugiere ninguna fecha.
+\item \textbf{Usuario que no pertenece a la campaña:} el sistema rechaza la consulta.
+\end{itemize} \\ \hline
+Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Dado} tres propuestas con distinta cantidad de votos "sí", \textbf{cuando} se consultan los resultados, \textbf{entonces} se sugiere la de más votos "sí".
+\item \textbf{Dado} dos propuestas con igual cantidad de votos "sí", \textbf{cuando} se consultan los resultados, \textbf{entonces} se sugiere la que tiene menos votos "no".
+\item \textbf{Dado} dos propuestas empatadas en votos "sí" y "no", \textbf{cuando} se consultan los resultados, \textbf{entonces} no se sugiere ninguna.
+\item \textbf{Dado} cualquier miembro de la campaña, \textbf{cuando} consulta los resultados, \textbf{entonces} ve el voto individual de cada jugador.
+\end{itemize} \\ \hline
+\end{longtable}}
+\subparagraph{CU-004-007 -- Confirmar Fecha (caso de uso incluido)}
+{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|>{\raggedright\arraybackslash\bfseries}p{3.2cm}|>{\raggedright\arraybackslash}p{11.9cm}|}
+\hline
+Objetivo & Fijar la fecha de inicio de la sesión entre las propuestas, cerrando la votación. \\ \hline
+Identificación & CU-004-007 \\ \hline
+Nombre & Confirmar Fecha \\ \hline
+Descripción & El DM elige una de las fechas propuestas, sea o no la sugerida. El sistema la guarda como fecha de inicio de la sesión y deja de admitir votos y cambios en las propuestas. Los jugadores ven la fecha actualizada al consultar la sesión. \\ \hline
+Precondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item El usuario está autenticado y es DM de la campaña.
+\item La sesión tiene al menos una propuesta y no tiene fecha confirmada.
+\end{itemize} \\ \hline
+Postcondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item La fecha de inicio de la sesión es la elegida y la votación queda cerrada.
+\end{itemize} \\ \hline
+Actores primarios & DM \\ \hline
+Actores secundarios & Jugador (ve la fecha confirmada). \\ \hline
+Eventos disparadores & El DM decide cuándo se juega la sesión. \\ \hline
+Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{incluido por}: CU-004-001 Gestionar Sesiones de Campaña. Para fijar la fecha
+\item \textbf{extend}: CU-004-008 Reprogramar Sesión. La fecha confirmada debe cambiar
+\end{itemize}
+Requisitos relacionados: RF-033, RD-005, RD-008. \\ \hline
+Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item \textbf{DM:} pulsa "Confirmar fecha" sobre una de las propuestas.
+\item \textbf{Sistema:} guarda esa fecha como fecha de inicio de la sesión.
+\item \textbf{Sistema:} cierra la votación y muestra la fecha confirmada.
+\end{enumerate} \\ \hline
+Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Paso 1 — fecha distinta de la sugerida:} el sistema acepta la elegida; la sugerencia no condiciona al DM.
+\item \textbf{Sesión con fecha ya confirmada:} el sistema rechaza una nueva confirmación; para cambiarla, el DM usa "Reprogramar".
+\item \textbf{Usuario sin permiso:} si el usuario no es DM de la campaña, el sistema rechaza la operación.
+\end{itemize} \\ \hline
+Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Dado} una sesión con propuestas, \textbf{cuando} el DM confirma una fecha, \textbf{entonces} la fecha de inicio de la sesión es esa y los jugadores la ven.
+\item \textbf{Dado} una fecha confirmada, \textbf{cuando} un jugador intenta votar, \textbf{entonces} el sistema rechaza el voto.
+\item \textbf{Dado} una fecha sugerida distinta de la elegida, \textbf{cuando} el DM confirma la elegida, \textbf{entonces} el sistema la acepta.
+\item \textbf{Dado} un usuario que no es DM, \textbf{cuando} intenta confirmar una fecha, \textbf{entonces} el sistema rechaza la operación.
 \end{itemize} \\ \hline
 \end{longtable}}
 \subparagraph{Prototipo de la interfaz de usuario}
-Pantallas: Crear Sesión; Planificar Fechas (propuestas, votos por jugador, fecha sugerida, botón Confirmar); Detalle de Sesión (estado, fecha, notas, botones Iniciar / Pausar / Finalizar / Reprogramar).
+Pantallas: P1 Lista de sesiones; P2 Crear sesión; P3 Trasladar notas (diálogo); P4 Planificar fechas; P5 Detalle de sesión; P6 Reprogramar sesión (diálogo). Cada elemento del prototipo se vincula con su frontera del diagrama de robustez y con su paso de la especificación.
 
+{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+\hline
+\textbf{Pantalla} & \textbf{Elemento} & \textbf{Frontera en el diagrama de robustez} & \textbf{Paso de la especificación} \\ \hline\endhead
+P1 Lista de sesiones & Lista (título, número, fecha, estado) & Lista de Sesiones & CU-004-003, pasos 1 y 2 \\ \hline
+P1 Lista de sesiones & Botón "Nueva sesión" & Lista de Sesiones & Paso 1 \\ \hline
+P2 Crear sesión & Campos título, descripción y número & Formulario Crear Sesión & Paso 3 \\ \hline
+P2 Crear sesión & Botón "Crear sesión" & Formulario Crear Sesión & Paso 3 \\ \hline
+P2 Crear sesión & Botón "Cancelar" & Formulario Crear Sesión & Alternativo, paso 3 \\ \hline
+P3 Trasladar notas & Casillas "Notas privadas" y "Notas públicas" & Diálogo Trasladar Notas & Paso 5 \\ \hline
+P3 Trasladar notas & Botón "Trasladar" & Diálogo Trasladar Notas & Paso 5 \\ \hline
+P3 Trasladar notas & Botón "Omitir" & Diálogo Trasladar Notas & Alternativo, paso 5 \\ \hline
+P4 Planificar fechas & Botón "Agregar fecha" y selector de fecha y hora & Pantalla Planificar Fechas & Paso 7 \\ \hline
+P4 Planificar fechas & Lista de propuestas con votos por jugador y totales & Pantalla Planificar Fechas & Paso 10 \\ \hline
+P4 Planificar fechas & Indicador de fecha sugerida & Pantalla Planificar Fechas & Paso 10 \\ \hline
+P4 Planificar fechas & Botón "Quitar" & Pantalla Planificar Fechas & Alternativo, paso 7 \\ \hline
+P4 Planificar fechas & Botón "Confirmar fecha" & Pantalla Planificar Fechas & Paso 11 \\ \hline
+P5 Detalle de sesión & Estado, fecha de inicio y notas & Pantalla Detalle de Sesión & CU-004-003, paso 3 \\ \hline
+P5 Detalle de sesión & Botón "Iniciar sesión" & Pantalla Detalle de Sesión & Paso 13 \\ \hline
+P5 Detalle de sesión & Botones "Pausar" y "Reanudar" & Pantalla Detalle de Sesión & Alternativo, después del paso 14 \\ \hline
+P5 Detalle de sesión & Botón "Finalizar sesión" & Pantalla Detalle de Sesión & Paso 15 \\ \hline
+P5 Detalle de sesión & Botón "Reprogramar" & Pantalla Detalle de Sesión & Alternativo, Reprogramar \\ \hline
+P6 Reprogramar sesión & Selector de nueva fecha y hora & Diálogo Reprogramar Sesión & Alternativo, Reprogramar \\ \hline
+P6 Reprogramar sesión & Botones "Guardar" y "Cancelar" & Diálogo Reprogramar Sesión & Alternativo, Reprogramar \\ \hline
+\end{longtable}}
 \figdiagh{\subparagraph{Diagrama de casos de uso}}{regiardo_manuel/uc-cu-004-001}{Diagrama de casos de uso de CU-004-001.}{0.9}
 \figdiagh{\subparagraph{Diagrama de robustez}}{regiardo_manuel/robustness-cu-004-001}{Diagrama de robustez de CU-004-001.}{0.9}
 \figdiagh{\subparagraph{Diagrama de secuencia}}{regiardo_manuel/sequence-cu-004-001}{Diagrama de secuencia de CU-004-001.}{0.9}
