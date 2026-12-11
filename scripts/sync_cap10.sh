@@ -14,3 +14,7 @@ done
 "$root/scripts/render_diagrams.sh" "$alumno" $diagramas
 python3 "$root/scripts/cap10_gen.py" "$alumno"
 "$root/scripts/build.sh" "$alumno" "$main"
+# Con el TFI compilado, recalcula las ubicaciones del informe de seguimiento (documentation/informe-seguimiento.md).
+if [ "$main" = "main_tfi" ] && [ "$alumno" = "regiardo_manuel" ]; then
+  python3 "$root/scripts/cap10_locations.py"
+fi

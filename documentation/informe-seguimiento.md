@@ -1,6 +1,6 @@
 # Informe de seguimiento del Trabajo Práctico
 
-> Ubicaciones recalculadas el 11/12/2026 sobre el PDF del TFI (`TFI_Regiardo_Manuel.pdf`, 130 páginas). Las páginas son las impresas (página del PDF menos uno). Volver a calcularlas después de cada cambio del documento.
+> Ubicaciones calculadas con `scripts/cap10_locations.py` sobre el PDF del TFI (129 páginas). Las páginas son las impresas (las que muestra el pie de página). Este archivo se genera desde `documentation/informe-seguimiento.tpl.md`: para cambiar un criterio o su estado, editar la plantilla y volver a generarlo.
 
 - **Alumno/a o equipo:** Manuel Regiardo
 - **Comisión:** SAP-TFI-2026 - Comision A
@@ -56,8 +56,8 @@
 | ✅ Cumple | Vistas funcional, de datos y del sistema separadas | Sección | Páginas 113 a 117, sección 10.5.4. |
 | ✅ Cumple | Componentes, capas, responsabilidades e interfaces visibles | Sección | Páginas 113 a 117, sección 10.5.4. |
 | ⬜ Pendiente | Despliegue, nodos y tecnologías documentados | — | — |
-| ✅ Cumple | Decisiones justificadas por requerimientos | Sección | Páginas 113, 114 y 115. Secciones 10.5.4.2, 10.5.4.3, 10.5.4.3.1, 10.5.4.4 y 10.5.4.5. |
-| ✅ Cumple | Calidad y testing considerados | Sección | Páginas 113, 114 y 115. Secciones 10.5.4.2, 10.5.4.3, 10.5.4.3.1, 10.5.4.4 y 10.5.4.5. |
+| ✅ Cumple | Decisiones justificadas por requerimientos | Sección | Páginas 113 a 115. Secciones 10.5.4.2, 10.5.4.3, 10.5.4.3.1, 10.5.4.4 y 10.5.4.5. |
+| ✅ Cumple | Calidad y testing considerados | Sección | Páginas 113 a 115. Secciones 10.5.4.2, 10.5.4.3, 10.5.4.3.1, 10.5.4.4 y 10.5.4.5. |
 
 ## Diagramas de robustez
 
@@ -89,7 +89,7 @@
 | ✅ Cumple | Clases con responsabilidades, atributos y operaciones | Figura o diagrama | Página 123, Figura 27. Páginas 124 a 128, Figuras 28 a 32. Sección 10.5.6. |
 | ✅ Cumple | Tipos, visibilidad y firmas especificados | Figura o diagrama | Página 123, Figura 27. Páginas 124 a 128, Figuras 28 a 32. Sección 10.5.6. |
 | ✅ Cumple | Relaciones y multiplicidades correctas | Figura o diagrama | Página 123, Figura 27. Páginas 124 a 128, Figuras 28 a 32. Sección 10.5.6. |
-| ✅ Cumple | Alta cohesión y bajo acoplamiento revisados | Sección | Página 114, sección 10.5.4.3. Páginas 118 a 122, sección 10.5.5. |
+| ✅ Cumple | Alta cohesión y bajo acoplamiento revisados | Sección | Página 113, sección 10.5.4.3. Páginas 118 a 122, sección 10.5.5. |
 | ✅ Cumple | Interfaces aíslan decisiones que pueden cambiar | Figura o diagrama | Página 119, Figura 25. Página 122, Figura 26. Páginas 124 a 128, Figuras 28 a 32 (cada interfaz indica el secreto que oculta). |
 | ✅ Cumple | Consistencia con dominio, secuencias y código | Figura o diagrama | Página 62, Figura 7. Páginas 78, 87, 95, 103 y 112, Figuras 10, 13, 16, 19 y 22. Páginas 123 a 128, Figuras 27 a 32. |
 | ✅ Cumple | Hito CDR aprobado | Sección | Página 1, Ficha de Seguimiento y Revisión (tabla Revisiones). Página 48, sección 10.3. |

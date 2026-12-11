@@ -127,6 +127,8 @@ El profesor Sartorio entregó un informe que lista los criterios de la carpeta t
 8. **Consistencia con el código.** Los diagramas de clases son el diseño objetivo y el backend todavía no está alineado (ver Fase 1 del PLAN del backend). Cerrarlo cuando el código esté alineado.
 9. **Revisiones del diagrama** después de la evaluación de los profesores (notación estándar de cada tipo, diagramas muy grandes): ver "Tareas inmediatas".
 
+**Recalcular las ubicaciones:** `scripts/cap10_locations.py` lee el PDF del TFI (`documentation/regiardo_manuel/main_tfi.pdf`) y genera `documentation/informe-seguimiento.md` a partir de la plantilla `documentation/informe-seguimiento.tpl.md`, que usa marcadores (`{{P:sección}}`, `{{FL:leyenda}}`, etc.; ver el encabezado del script). `scripts/sync_cap10.sh regiardo_manuel main_tfi` lo ejecuta al final. Con `--list` muestra la página de cada sección y figura. Para cambiar un criterio o su estado (por ejemplo, tildar un criterio de Prototipo), editar la plantilla y volver a ejecutarlo.
+
 Referencias ya cargadas en el informe para Robustez, Secuencia, Clases y Patrones (25 criterios), y los hitos PDR y CDR apuntan a la ficha de seguimiento (página 1) y a 10.3 (página 48).
 
 ## Fase 4 – Capítulos 7–9 (solo TFI)
