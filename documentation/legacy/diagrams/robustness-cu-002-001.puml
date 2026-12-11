@@ -10,17 +10,18 @@ hide members
 class "DM" as DM << (A,#FFFFFF) actor >>
 class "Jugador" as Jugador << (A,#FFFFFF) actor >>
 
-class "Formulario\nCrear Campaña" as BCrear << (B,#AEDFF7) boundary >>
-class "Lista de\nMis Campañas" as BLista << (B,#AEDFF7) boundary >>
-class "Detalle de\nCampaña" as BDet << (B,#AEDFF7) boundary >>
-class "Formulario\nEditar Campaña" as BEdit << (B,#AEDFF7) boundary >>
-class "Panel de\nCódigo de Invitación" as BCod << (B,#AEDFF7) boundary >>
-class "Lista de\nJugadores" as BJug << (B,#AEDFF7) boundary >>
-class "Confirmar\nEliminación" as BDel << (B,#AEDFF7) boundary >>
+class "P1 Lista de\nMis Campañas" as BLista << (B,#AEDFF7) boundary >>
+class "P2 Formulario\nCrear Campaña" as BCrear << (B,#AEDFF7) boundary >>
+class "P3 Detalle de\nCampaña" as BDet << (B,#AEDFF7) boundary >>
+class "P3 Panel de Código\nde Invitación" as BCod << (B,#AEDFF7) boundary >>
+class "P3 Lista de\nJugadores" as BJug << (B,#AEDFF7) boundary >>
+class "P4 Formulario\nEditar Campaña" as BEdit << (B,#AEDFF7) boundary >>
+class "P5 Confirmar\nEliminación" as BDel << (B,#AEDFF7) boundary >>
+class "P6 Confirmar\nRemoción" as BRem << (B,#AEDFF7) boundary >>
 class "Formulario\nUnirse" as BUnir << (B,#AEDFF7) boundary >>
 
-class "Crear Campaña" as CCrear << (C,#FFE0A3) control >>
 class "Consultar Campañas" as CCons << (C,#FFE0A3) control >>
+class "Crear Campaña" as CCrear << (C,#FFE0A3) control >>
 class "Editar Campaña" as CEdit << (C,#FFE0A3) control >>
 class "Gestionar Código\nde Invitación" as CCod << (C,#FFE0A3) control >>
 class "Remover Jugador" as CRem << (C,#FFE0A3) control >>
@@ -32,28 +33,34 @@ class "Campaña" as ECamp << (E,#C8F0C8) entity >>
 class "Jugador de\nCampaña" as EJug << (E,#C8F0C8) entity >>
 class "RuleSet\nde Campaña" as ERs << (E,#C8F0C8) entity >>
 
-DM -- BCrear
 DM -- BLista
+DM -- BCrear
 DM -- BDet
 DM -- BEdit
-DM -- BCod
-DM -- BJug
 DM -- BDel
+DM -- BRem
 Jugador -- BUnir
 Jugador -- BLista
 Jugador -- BDet
 
-BCrear --> CCrear
-BLista --> CCons
-BDet --> CCons
-BEdit --> CEdit
-BCod --> CCod
-BJug --> CRem
-BDel --> CDel
-BUnir --> CUnir
+BLista --> BCrear : [Crear campaña]
+BLista --> CCons : abrir lista
+BLista --> BDet : seleccionar campaña
+BCrear --> CCrear : [Crear campaña] / [Cancelar]
+BDet --> CCons : abrir detalle
+BDet --> BEdit : [Editar]
+BDet --> BDel : [Eliminar]
+BDet --> BCod : código de invitación
+BDet --> BJug : jugadores
+BCod --> CCod : [Regenerar]
+BJug --> BRem : [Remover]
+BEdit --> CEdit : [Guardar] / [Cancelar]
+BDel --> CDel : [Eliminar campaña] / [Cancelar]
+BRem --> CRem : [Remover jugador] / [Cancelar]
+BUnir --> CUnir : código de invitación
 
 CCrear --> ECamp
-CCrear --> ERs
+CCrear --> ERs : asigna sistema base
 CCrear --> EUser
 CCrear --> CCod : genera código
 CCons --> ECamp

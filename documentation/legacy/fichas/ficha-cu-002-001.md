@@ -5,7 +5,8 @@
 ## Historial de revisión de la especificación
 | Versión | Responsable | Descripción de la revisión | Fecha |
 |---|---|---|---|
-| 0.1 | Regiardo, Manuel | Versión inicial | 2026-11-16 |
+| 1.0 | Regiardo, Manuel | Versión inicial | 2026-11-17 |
+| 1.1 | Regiardo, Manuel | Casos de uso incluidos, trazabilidad del prototipo y criterios de aceptación | 2026-12-11 |
 
 ## Objetivo
 Permitir al DM crear y administrar sus campañas: armar el grupo de jugadores, mantener los datos de la campaña y controlar quién puede entrar.
@@ -51,29 +52,62 @@ Reglas: cada campaña tiene un único DM, su creador, que no puede removerse a s
 Requisitos relacionados: RF-006 a RF-016, RD-001 a RD-003, RNF-001, RNF-002, RNF-004 (ver HU-01, HU-02, HU-04).
 
 ## Escenario principal de éxito
-1. **Usuario:** solicita crear una campaña e ingresa nombre, descripción y sistema de reglas.
-2. **Sistema:** crea la campaña, lo designa DM y muestra el código de invitación.
-3. **DM:** comparte el código con sus jugadores.
-4. **Jugador:** ingresa el código de invitación.
-5. **Sistema:** agrega al jugador a la campaña y la muestra en su lista.
-6. **DM:** abre la campaña.
-7. **Sistema:** muestra el detalle completo: datos, jugadores y código de invitación.
-8. **DM:** modifica el nombre o la descripción.
-9. **Sistema:** guarda los cambios y los muestra.
+1. **DM:** pulsa "Crear campaña" en la lista de sus campañas.
+2. **Sistema:** muestra el formulario de creación de campaña.
+3. **DM:** ingresa nombre y descripción, elige el sistema de reglas y pulsa "Crear campaña".
+4. **Sistema:** crea la campaña, designa al usuario como DM, asigna el sistema de reglas base y muestra el detalle con el código de invitación.
+5. **DM:** comparte el código con sus jugadores.
+6. **Jugador:** ingresa el código de invitación.
+7. **Sistema:** agrega al jugador a la campaña.
+8. **DM:** abre el detalle de la campaña.
+9. **Sistema:** muestra el detalle completo: datos, jugadores y código de invitación.
+10. **DM:** pulsa "Editar", modifica el nombre o la descripción y pulsa "Guardar".
+11. **Sistema:** guarda los cambios y los muestra.
 
 ## Caminos alternativos
-- **Paso 1 — datos incompletos:** el sistema indica los campos faltantes y no crea la campaña.
-- **Paso 4 — código inválido:** el sistema informa que el código no existe y no agrega al jugador.
-- **Paso 4 — el jugador ya pertenece a la campaña:** el sistema informa que ya forma parte.
-- **Paso 7 — consulta de un Jugador:** el sistema muestra una vista reducida, sin datos exclusivos del DM.
-- **Regenerar código:** el DM solicita un código nuevo; el sistema invalida el anterior, muestra el nuevo y conserva a los jugadores ya unidos.
-- **Remover jugador:** el DM elige a un jugador; el sistema lo saca de la campaña. Si el DM intenta removerse a sí mismo, el sistema lo rechaza.
+- **Paso 3 — datos incompletos:** el sistema indica los campos faltantes y no crea la campaña.
+- **Paso 3 — cancelar:** el DM pulsa "Cancelar" y vuelve a la lista sin crear nada.
+- **Paso 6 — código inválido:** el sistema informa que el código no existe y no agrega al jugador.
+- **Paso 6 — el jugador ya pertenece a la campaña:** el sistema informa que ya forma parte.
+- **Paso 9 — consulta de un Jugador:** el sistema muestra una vista reducida, sin datos exclusivos del DM.
+- **Paso 10 — cancelar:** el DM pulsa "Cancelar" y el sistema descarta los cambios.
+- **Regenerar código:** el DM pulsa "Regenerar"; el sistema invalida el código anterior, muestra el nuevo y conserva a los jugadores ya unidos.
+- **Remover jugador:** el DM pulsa "Remover" sobre un jugador y confirma con "Remover jugador"; el sistema lo saca de la campaña. Si el DM intenta removerse a sí mismo, el sistema lo rechaza.
 - **Abandonar:** un Jugador abandona la campaña y el sistema lo saca de la lista.
-- **Eliminar campaña:** el DM confirma la eliminación; el sistema elimina la campaña con sus sesiones, personajes, RuleSet y bitácoras.
+- **Eliminar campaña:** el DM pulsa "Eliminar" y confirma con "Eliminar campaña"; el sistema elimina la campaña con sus sesiones, personajes, RuleSet y bitácoras. Con "Cancelar" no se elimina nada.
 - **Usuario sin permiso:** si el usuario no es DM de la campaña, el sistema rechaza editar, eliminar, regenerar el código o remover jugadores.
 
+## Criterios de aceptación
+- **Dado** un usuario autenticado, **cuando** completa nombre y sistema de reglas y pulsa "Crear campaña", **entonces** la campaña existe, el usuario es su DM y tiene un código de invitación.
+- **Dado** una campaña con un código vigente, **cuando** un usuario ingresa ese código, **entonces** pasa a ser jugador de la campaña.
+- **Dado** que el DM regenera el código, **cuando** un usuario ingresa el código anterior, **entonces** el sistema lo rechaza y los jugadores ya unidos siguen en la campaña.
+- **Dado** el DM de una campaña, **cuando** intenta removerse a sí mismo, **entonces** el sistema lo rechaza.
+- **Dado** una campaña eliminada, **cuando** se consultan sus sesiones o personajes, **entonces** ya no existen.
+- **Dado** un usuario que no es DM, **cuando** intenta editar o eliminar la campaña, **entonces** el sistema rechaza la operación.
+
 ## Prototipo de la interfaz de usuario
-Pantallas: Mis campañas (lista con rol); Crear campaña (nombre, descripción, sistema de reglas); Detalle de campaña (datos, jugadores, código de invitación con botón Regenerar, acciones Editar y Eliminar); Unirse con código.
+Pantallas: P1 Mis campañas; P2 Crear campaña; P3 Detalle de campaña; P4 Editar campaña (diálogo); P5 Confirmar eliminación (diálogo); P6 Confirmar remoción de jugador (diálogo). Cada elemento del prototipo se vincula con su frontera del diagrama de robustez y con su paso de la especificación.
+
+| Pantalla | Elemento | Frontera en el diagrama de robustez | Paso de la especificación |
+|---|---|---|---|
+| P1 Mis campañas | Lista de campañas con su rol | Lista de Mis Campañas | CU-002-003, pasos 1 y 2 |
+| P1 Mis campañas | Botón "Crear campaña" | Lista de Mis Campañas | Paso 1 |
+| P2 Crear campaña | Campos nombre y descripción | Formulario Crear Campaña | Paso 3 |
+| P2 Crear campaña | Selector de sistema de reglas | Formulario Crear Campaña | Paso 3 |
+| P2 Crear campaña | Botón "Crear campaña" | Formulario Crear Campaña | Paso 3 |
+| P2 Crear campaña | Botón "Cancelar" | Formulario Crear Campaña | Alternativo, paso 3 |
+| P3 Detalle de campaña | Nombre, descripción y sistema de reglas | Detalle de Campaña | Paso 9 |
+| P3 Detalle de campaña | Código de invitación y botón "Regenerar" | Panel de Código de Invitación | Paso 4; alternativo, Regenerar código |
+| P3 Detalle de campaña | Lista de jugadores y botón "Remover" | Lista de Jugadores | Alternativo, Remover jugador |
+| P3 Detalle de campaña | Botón "Editar" | Detalle de Campaña | Paso 10 |
+| P3 Detalle de campaña | Botón "Eliminar" | Detalle de Campaña | Alternativo, Eliminar campaña |
+| P4 Editar campaña | Campos nombre y descripción | Formulario Editar Campaña | Paso 10 |
+| P4 Editar campaña | Botones "Guardar" y "Cancelar" | Formulario Editar Campaña | Paso 10; alternativo, paso 10 |
+| P5 Confirmar eliminación | Botones "Eliminar campaña" y "Cancelar" | Confirmar Eliminación | Alternativo, Eliminar campaña |
+| P6 Confirmar remoción | Botones "Remover jugador" y "Cancelar" | Confirmar Remoción | Alternativo, Remover jugador |
+
+## Casos de uso incluidos
+CU-002-002, CU-002-003
 
 ## Diagramas asociados
 - Casos de uso: `../diagrams/uc-cu-002-001.puml`

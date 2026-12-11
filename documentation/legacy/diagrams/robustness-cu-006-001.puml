@@ -10,11 +10,9 @@ hide members
 class "DM" as DM << (A,#FFFFFF) actor >>
 class "API DnD5e" as Api << (A,#FFFFFF) actor >>
 
-class "Pantalla\nRuleSet de Campaña" as BLista << (B,#AEDFF7) boundary >>
-class "Selector de\nCatálogo" as BCat << (B,#AEDFF7) boundary >>
-class "Formulario\nModificar Estadística" as BMod << (B,#AEDFF7) boundary >>
-class "Acción\nBanear" as BBan << (B,#AEDFF7) boundary >>
-class "Acción\nQuitar Override" as BQuitar << (B,#AEDFF7) boundary >>
+class "P1 Pantalla\nRuleSet de Campaña" as BLista << (B,#AEDFF7) boundary >>
+class "P2 Diálogo Modificar\nEstadística" as BMod << (B,#AEDFF7) boundary >>
+class "P3 Diálogo\nConfirmar Baneo" as BBan << (B,#AEDFF7) boundary >>
 
 class "Consultar RuleSet\nEfectivo" as CCons << (C,#FFE0A3) control >>
 class "Resolver\nProveedor de Reglas" as CProv << (C,#FFE0A3) control >>
@@ -29,16 +27,15 @@ class "Override\n(ban / modify_stat)" as EOv << (E,#C8F0C8) entity >>
 class "Entrada de\nCatálogo" as ECat << (E,#C8F0C8) entity >>
 
 DM -- BLista
-DM -- BCat
 DM -- BMod
 DM -- BBan
-DM -- BQuitar
 
-BLista --> CCons
-BCat --> CProv : buscar en catálogo
-BMod --> CReg
-BBan --> CReg
-BQuitar --> CQuit
+BLista --> CCons : abrir RuleSet / [Buscar en el catálogo]
+BLista --> BMod : [Modificar]
+BLista --> BBan : [Banear]
+BLista --> CQuit : [Quitar override]
+BMod --> CReg : [Guardar] / [Cancelar]
+BBan --> CReg : [Banear] / [Cancelar]
 
 CCons --> CProv
 CCons --> CApl

@@ -10,12 +10,13 @@ hide members
 class "DM" as DM << (A,#FFFFFF) actor >>
 class "Jugador" as Jugador << (A,#FFFFFF) actor >>
 
-class "Formulario\nRegistrar Evento" as BReg << (B,#AEDFF7) boundary >>
-class "Pantalla\nHistorial de Eventos" as BHist << (B,#AEDFF7) boundary >>
-class "Pantalla\nBitácora de Sesión" as BBit << (B,#AEDFF7) boundary >>
+class "P1 Formulario\nRegistrar Evento" as BReg << (B,#AEDFF7) boundary >>
+class "P1 Mensaje\nde Rechazo" as BErr << (B,#AEDFF7) boundary >>
+class "P2 Pantalla\nHistorial de Eventos" as BHist << (B,#AEDFF7) boundary >>
+class "P2 Pantalla\nBitácora de Sesión" as BBit << (B,#AEDFF7) boundary >>
+class "P3 Diálogo\nNueva Entrada" as BNueva << (B,#AEDFF7) boundary >>
 class "Ficha del Personaje\n(actualización en vivo)" as BFicha << (B,#AEDFF7) boundary >>
 class "Cliente\nreconectado" as BRec << (B,#AEDFF7) boundary >>
-class "Mensaje de\nRechazo" as BErr << (B,#AEDFF7) boundary >>
 
 class "Validar Sesión\nen Curso" as CVal << (C,#FFE0A3) control >>
 class "Validar Loot\ncontra RuleSet" as CLoot << (C,#FFE0A3) control >>
@@ -34,18 +35,22 @@ class "Entrada de\nBitácora" as ELog << (E,#C8F0C8) entity >>
 class "RuleSet\nde Campaña" as ERs << (E,#C8F0C8) entity >>
 
 DM -- BReg
+DM -- BErr
 DM -- BHist
 DM -- BBit
-DM -- BErr
+DM -- BNueva
 Jugador -- BFicha
 Jugador -- BHist
 Jugador -- BBit
 Jugador -- BRec
 
-BReg --> CVal
-BHist --> CHist
-BBit --> CBit
-BRec --> CRec
+BReg --> CVal : [Registrar evento]
+BHist --> CHist : abrir historial / filtro por tipo
+BHist --> BBit : abrir bitácora
+BBit --> BNueva : [Nueva entrada]
+BNueva --> CBit : [Guardar] / [Cancelar]
+BBit --> CBit : abrir bitácora
+BRec --> CRec : reconectar
 
 CVal --> ESes
 CVal --> CLoot : si es loot
