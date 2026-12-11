@@ -15,6 +15,12 @@ LEGACY = os.path.join(ROOT, 'documentation', 'legacy')
 # Orden de los casos de uso núcleo: cu_01 y cu_02 son los del Seminario.
 CORES = [('cu_01', '004-001'), ('cu_02', '007-001'), ('cu_03', '006-001'), ('cu_04', '002-001'), ('cu_05', '005-001')]
 
+# Casos de uso incluidos que se especifican con su propia tabla (fichas/ficha-cu-<id>.md).
+INCLUDES = {
+    '004-001': ['004-002', '004-003', '004-005', '004-006', '004-007'],
+    '007-001': ['007-002', '007-003', '007-004'],
+}
+
 UNI = {'→': r'$\rightarrow$', '↔': r'$\leftrightarrow$', '≥': r'$\geq$', '≤': r'$\leq$', '≈': r'$\approx$',
        '⚙': '', '✓': r'$\checkmark$', '×': r'$\times$', '▸': '--'}
 
@@ -67,6 +73,7 @@ def widths(header):
         ('Relación', 'Caso de uso', 'Condición'): [2.6, 5.6, 7.2],
         ('Título', 'Contenido'): [3.4, 12.0],
         ('Código', 'Nombre', 'Tipo', 'Actor primario', 'Requisitos'): [2.0, 4.6, 1.8, 2.6, 4.2],
+        ('Pantalla', 'Elemento', 'Frontera en el diagrama de robustez', 'Paso de la especificación'): [3.0, 4.8, 3.8, 3.8],
         ('Requisito', 'Casos de uso que lo cubren'): [2.4, 13.0],
         ('Término', 'Definición'): [4.2, 11.2],
     }
@@ -91,7 +98,7 @@ def table(rows):
     body = [[clean_ref(c) for c in r] for r in body]
     w = widths(header)
     spec = ''.join(r'p{%.1fcm}' % x for x in w)
-    size = r'\footnotesize' if len(header) >= 5 else r'\small'
+    size = r'\footnotesize' if (len(header) >= 5 or header[0] == 'Pantalla') else r'\small'
     o = [r'{' + size + r'\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}',
          r'\begin{longtable}{|' + '|'.join(r'>{\raggedright\arraybackslash}p{%.1fcm}' % x for x in w) + '|}', r'\hline']
     o.append(' & '.join(r'\textbf{' + inline(c) + '}' for c in header) + r' \\ \hline\endhead')
@@ -199,7 +206,8 @@ FIELDS = [('Objetivo', 'Objetivo'), ('Identificación del caso de uso', 'Identif
           ('Actores primarios', 'Actores primarios'), ('Actores secundarios', 'Actores secundarios'),
           ('Eventos disparadores del caso de uso', 'Eventos disparadores'),
           ('Extensiones y condiciones', 'Extensiones y condiciones'),
-          ('Escenario principal de éxito', 'Escenario principal'), ('Caminos alternativos', 'Escenarios alternativos')]
+          ('Escenario principal de éxito', 'Escenario principal'), ('Caminos alternativos', 'Escenarios alternativos'),
+          ('Criterios de aceptación', 'Criterios de aceptación')]
 
 
 def ext_list(body):
@@ -222,22 +230,56 @@ def ext_list(body):
     return '\n'.join(out)
 
 
-def gen_ficha(path, core):
-    txt = open(path, encoding='utf-8').read()
-    m = re.search(r'^# (CU-\d{3}-\d{3}) — (.+)$', txt, re.M)
-    cid, name = m.group(1), m.group(2).strip()
-    secs = {t: b for t, b in split_h(txt, 2)[1:]}
-    o = [r'\paragraph{%s -- %s}' % (cid, esc(name))]
-    o.append(r'{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}')
-    o.append(r'\begin{longtable}{|>{\raggedright\arraybackslash\bfseries}p{3.2cm}|>{\raggedright\arraybackslash}p{11.9cm}|}')
-    o.append(r'\hline')
+def spec_table(secs):
+    """Tabla de especificación de un caso de uso (campos de la guía más los criterios de aceptación)."""
+    o = [r'{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}',
+         r'\begin{longtable}{|>{\raggedright\arraybackslash\bfseries}p{3.2cm}|>{\raggedright\arraybackslash}p{11.9cm}|}',
+         r'\hline']
     for key, label in FIELDS:
         body = secs.get(key, [])
+        if key == 'Criterios de aceptación' and not any(l.strip() for l in body):
+            continue
         cell = ext_list(body) if key == 'Extensiones y condiciones' else blocks(body)
         o.append(r'%s & %s \\ \hline' % (label, cell.strip()))
     o.append(r'\end{longtable}}')
+    return '\n'.join(o)
+
+
+def read_ficha(path):
+    txt = open(path, encoding='utf-8').read()
+    m = re.search(r'^# (CU-\d{3}-\d{3}) — (.+)$', txt, re.M)
+    return m.group(1), m.group(2).strip(), {t: b for t, b in split_h(txt, 2)[1:]}
+
+
+def prototype_figures(cid):
+    """Imágenes del prototipo (dibujadas a mano) si existen: assets/<alumno>/prototipos/<cu>-P<n>.png|jpg|pdf."""
+    out = []
+    d = os.path.join(ROOT, 'documentation', 'assets', 'regiardo_manuel', 'prototipos')
+    n = 1
+    while True:
+        found = None
+        for ext in ('png', 'jpg', 'jpeg', 'pdf'):
+            f = os.path.join(d, '%s-P%d.%s' % (cid.lower(), n, ext))
+            if os.path.exists(f):
+                found = 'regiardo_manuel/prototipos/%s-P%d.%s' % (cid.lower(), n, ext)
+                break
+        if not found:
+            break
+        out.append(figure(found, 'Prototipo P%d de %s.' % (n, esc(cid)), 0.8))
+        n += 1
+    return out
+
+
+def gen_ficha(path, core):
+    cid, name, secs = read_ficha(path)
+    o = [r'\paragraph{%s -- %s}' % (cid, esc(name)), spec_table(secs)]
+    for inc in INCLUDES.get(cid[3:], []):
+        icid, iname, isecs = read_ficha(os.path.join(os.path.dirname(path), 'ficha-cu-%s.md' % inc))
+        o.append(r'\subparagraph{%s -- %s (caso de uso incluido)}' % (icid, esc(iname)))
+        o.append(spec_table(isecs))
     o.append(r'\subparagraph{Prototipo de la interfaz de usuario}')
     o.append(blocks(secs.get('Prototipo de la interfaz de usuario', [])))
+    o.extend(prototype_figures(cid))
     fid = cid.lower()
     o.append(figure('regiardo_manuel/uc-%s' % fid, 'Diagrama de casos de uso de %s.' % esc(cid),
                     head=r'\subparagraph{Diagrama de casos de uso}'))
@@ -285,7 +327,11 @@ def reqlist(lines):
     if items:
         o.append(r'\begin{description}[leftmargin=2.2cm,labelwidth=2cm,itemsep=2pt]')
         for tag, tx in items:
-            o.append(r'\item[%s] %s' % (esc(tag), inline(tx)))
+            crit = ''
+            if ' Criterio de aceptación: ' in tx:
+                tx, crit = tx.split(' Criterio de aceptación: ', 1)
+                crit = r' \par\textit{Criterio de aceptación:} ' + inline(crit)
+            o.append(r'\item[%s] %s%s' % (esc(tag), inline(tx), crit))
         o.append(r'\end{description}')
     return '\n'.join(o)
 
