@@ -24,7 +24,7 @@
 **Tareas inmediatas**
 1. **Nuevo: Anexo "Despliegue"** (ver Fase 3).
 2. **Revisiones después de la evaluación de los profesores (18/11):** diagramas (ajustarlos a la notación estándar de cada tipo, p. ej. el de robustez; revisar los muy grandes, como el de clases general y las secuencias) y partes del documento visión (10.4.1, 10.4.3, 10.4.4, 10.4.5). Se editan en MDW y se corre `sync_cap10.sh`.
-3. Prototipos de interfaz (a mano) y especificación de casos de prueba estructurales (10.5.7, hoy con marcador visible de pendiente).
+3. Prototipos de interfaz (a mano) y especificación de casos de prueba estructurales (10.5.7, hoy con marcador visible de pendiente). El detalle de criterios está en "Informe de seguimiento (profesor Sartorio): criterios pendientes".
 4. Tabla de especificación: la fila "Extensiones y condiciones" es muy alta y salta de página dejando espacio en blanco; evaluar acortarla.
 5. Bassi: estructura de su Cap. 10 (su carpeta tiene la plantilla).
 6. Resto del documento: CV, normas de calidad, bibliografía APA 7, `\borradorfalse` (ver Fases 5 y 6).
@@ -95,6 +95,39 @@ Flujo de trabajo: la documentación original está en `/mnt/almacenamiento/Repos
 - [ ] Revisión del diagrama de clases general (ilegible impreso a tamaño A4; la versión PDF es vectorial y se amplía) y de las secuencias (texto pequeño)
 - [ ] Tomás: copia de `texto.tex` en su carpeta lista para que arme su estructura con sus CU de Jugador
 - [ ] **Anexo "Despliegue" (nueva tarea):** nuevo punto en el Anexo (`documentation/regiardo_manuel/anexos.tex`) con las instrucciones, los diagramas y una explicación detallada del proceso de despliegue, para reforzar el proyecto. Contenido previsto (a confirmar con Manuel, que aporta los datos reales; no inventar): construcción del artefacto con Dockerfile y Makefile; contenedores LXC en Proxmox VE (backend y base de datos); NGINX como proxy inverso con reenvío de cabeceras de WebSocket; Cloudflare como DNS; variables de entorno; requisitos (SQL Server con al menos 2 GB de RAM); respaldos y medidas de continuidad (Cap. 9, 9.1); diagrama de despliegue y, si corresponde, un diagrama del proceso. Los diagramas se escriben en PlantUML en MDW y se renderizan con el mismo flujo. Fuentes ya redactadas: requisitos RE-001 a RE-005 y 10.4.5.
+
+## Devolución de los profesores (2026-12-11) y examen del Seminario (martes 15/12)
+El examen del Seminario incluye solo los dos primeros casos de uso (Sesiones, cu_01, y Diálogo de NPC, cu_02); el testing no entra y se hace después de programar. Prioridades: (1) especificar los casos de uso incluidos, (2) diagramas de clases, (3) prototipos; los criterios de aceptación se agregan en el mismo paso que las especificaciones.
+Devolución:
+1. La especificación de cada caso de uso núcleo debe incluir también la de sus casos de uso **include**.
+2. El diagrama de clases debe ser general **y** uno por caso de uso núcleo, con solo las entidades y clases significativas o con interacciones importantes; deben verse herencia, patrones de diseño, interfaces y propiedades. Las interfaces encierran el "secreto" de la clase (Parnas). Evitar controladores, routers y similares.
+3. Declarar criterios de aceptación por requisito y por caso de uso, para elegir luego un caso de uso significativo y hacerle una prueba de caja blanca en la sección de testing.
+Hecho el 11/12 (rama `docs/revision-profesores`):
+- [x] Sesiones y Diálogo de NPC: especificaciones de los include (CU-004-002, 003, 005, 006, 007 y CU-007-002, 003, 004), fila "Criterios de aceptación" en las tablas, escenarios con los botones del prototipo y tabla de trazabilidad pantalla-elemento-frontera-paso. Los include se renderizan como subapartados de cada núcleo (`INCLUDES` en `cap10_gen.py`).
+- [x] Diagramas de robustez de Sesiones y Diálogo de NPC con una frontera por pantalla o diálogo (P1..P6 y P1..P3) y los botones en las flechas.
+- [x] Diagramas de clases nuevos: general y uno por núcleo (5), con herencia, patrones (Strategy, Decorator, Factory, Facade), interfaces con su secreto y repositorios como interfaz. Diseño nuevo: los tipos de evento son una Strategy (`IEventEffect`), la entrega en tiempo real es `IEventPublisher`, las entradas de bitácora y los overrides usan herencia.
+- [x] Criterio de aceptación para los 101 requisitos (10.4.2).
+- [x] Guía de dibujo `prototipos.md` (en MDW y en `legacy/`): lista de dibujos con nombres de archivo `documentation/assets/regiardo_manuel/prototipos/cu-<código>-P<n>.png`; el generador los incluye solo.
+Pendiente:
+- [ ] **Prototipos (Manuel):** dibujar P1..P6 de Sesiones y P1..P3 de Diálogo de NPC, guardarlos con ese nombre y regenerar (`scripts/sync_cap10.sh`).
+- [ ] RuleSets (cu_03), Campañas (cu_04) y Eventos (cu_05): especificaciones de sus include (2, 2 y 2), fila de criterios de aceptación, escenarios y trazabilidad de prototipo, y robustez por pantalla. Quedan fuera del Seminario.
+- [ ] Alinear con el diagrama de clases los diagramas de secuencia (siguen con controlador y repositorio por capas; solo se cambió el de Eventos para la Strategy) si los profesores lo piden.
+- [ ] Testing (después de programar): elegir un caso de uso significativo (candidata: `DateSuggestionPolicy.suggest`) para la prueba de caja blanca contra sus criterios de aceptación.
+- [ ] Recalcular las ubicaciones del informe de seguimiento: el documento cambió de tamaño (Seminario 81 páginas, TFI 120).
+
+## Informe de seguimiento (profesor Sartorio): criterios pendientes
+El profesor Sartorio entregó un informe que lista los criterios de la carpeta técnica y la ubicación de cada uno en el documento (se genera a partir del PDF del release). Estado al 2026-11-17: **43/59 criterios con ubicación**. Los 16 pendientes y su plan:
+1. **Recalcular las ubicaciones.** Las páginas, secciones y figuras del informe cambian con cada modificación del documento (revisiones del 18/11, nuevas figuras, anexo). Volver a calcularlas después de cada cambio. Opcional: un script que liste la página de cada sección y figura del PDF, para no contarlas a mano. Las páginas del informe son las impresas (página del PDF menos uno).
+2. **Requisitos: criterio de aceptación por requisito** (1 criterio). Definir al menos un criterio de aceptación por requisito en 10.4.2; decidir el alcance (los 97, o al menos RF y RD). Requiere extender `requirements.md` en MDW y el generador.
+3. **Hito RRR revisado con interesados** (1 criterio). Hacer la revisión de requisitos con los interesados y dejar evidencia en el documento (entrada en el historial de revisión o en la tabla "Revisiones").
+4. **Prototipo** (5 criterios). Pantallas dibujadas a mano y sus estados relevantes (vacío, error, éxito) para cada núcleo; cada pantalla vinculada a su caso de uso y actor; controles y datos coherentes con la tabla de especificación; revisión con usuarios (quién y cuándo); aclarar que el prototipo se usa como especificación y no como producto final.
+5. **Despliegue, nodos y tecnologías** (1 criterio, en Arquitectura). Además del Anexo "Despliegue" (Fase 3), documentar nodos y tecnologías en 10.5.4, o referenciar el anexo desde allí, para que el criterio tenga ubicación en Arquitectura.
+6. **Testing estructural** (8 criterios). Redactar 10.5.7. Requiere código real (ver el PLAN del backend, Fase 1). Unidades candidatas: cálculo de la fecha sugerida, Decorator que aplica overrides, validación del código de invitación y manejo de fallas del cliente de IA. Para cada unidad: especificación y dominio de entrada; grafo de flujo de control; criterio de cobertura declarado; conjunto de pruebas que lo satisface; cobertura medida con evidencia adjunta; casos normales, límites y fallas; pruebas re-ejecutables con su resultado; trazabilidad hasta un identificador TEST.
+7. **Secuencias de los patrones.** Incorporar a 10.5.5 la secuencia existente del RuleSet con overrides (Strategy, Decorator y Factory) y decidir si hace falta una secuencia para el Facade. Hoy el criterio apunta solo a la Figura 16. Al agregarla se corren las páginas posteriores (ver punto 1).
+8. **Consistencia con el código.** Los diagramas de clases son el diseño objetivo y el backend todavía no está alineado (ver Fase 1 del PLAN del backend). Cerrarlo cuando el código esté alineado.
+9. **Revisiones del diagrama** después de la evaluación de los profesores (notación estándar de cada tipo, diagramas muy grandes): ver "Tareas inmediatas".
+
+Referencias ya cargadas en el informe para Robustez, Secuencia, Clases y Patrones (25 criterios), y los hitos PDR y CDR apuntan a la ficha de seguimiento (página 1) y a 10.3 (página 48).
 
 ## Fase 4 – Capítulos 7–9 (solo TFI)
 - [x] Cap. 7 Operaciones (redactado con organigramas; falta tu revisión final → tildar *Revisado*): resolver los `(x)`, organigramas

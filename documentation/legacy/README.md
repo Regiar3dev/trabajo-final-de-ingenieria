@@ -12,6 +12,7 @@ Persistencia: **SQL Server** (relacional). Arquitectura general: 3 capas Cliente
 | Archivo | Descripción |
 |---|---|
 | [`requirements.md`](./requirements.md) | Requisitos funcionales y no funcionales del sistema |
+| [`prototipos.md`](./prototipos.md) | Guía de dibujo de los prototipos: qué pantalla dibujar, con qué elementos y con qué nombre de archivo |
 | [`fichas/`](./fichas) | Fichas de los casos de uso núcleo del DM (CU-002-001, CU-004-001, CU-005-001, CU-006-001, CU-007-001) en el formato de la guía |
 | [`use-case-index.md`](./use-case-index.md) | Índice de casos de uso (código, nombre, tipo, actor, responsable) |
 | [`numbering.md`](./numbering.md) | Numeración `CU-CCC-XXX` de los casos de uso y tabla de equivalencias con los IDs anteriores |
