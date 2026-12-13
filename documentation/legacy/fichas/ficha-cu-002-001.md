@@ -88,23 +88,25 @@ Requisitos relacionados: RF-006 a RF-016, RD-001 a RD-003, RNF-001, RNF-002, RNF
 ## Prototipo de la interfaz de usuario
 Pantallas: P1 Mis campañas; P2 Crear campaña; P3 Detalle de campaña; P4 Editar campaña (diálogo); P5 Confirmar eliminación (diálogo); P6 Confirmar remoción de jugador (diálogo). Cada elemento del prototipo se vincula con su frontera del diagrama de robustez y con su paso de la especificación.
 
-| Pantalla | Elemento | Frontera en el diagrama de robustez | Paso de la especificación |
-|---|---|---|---|
-| P1 Mis campañas | Lista de campañas con su rol | Lista de Mis Campañas | CU-002-003, pasos 1 y 2 |
-| P1 Mis campañas | Botón "Crear campaña" | Lista de Mis Campañas | Paso 1 |
-| P2 Crear campaña | Campos nombre y descripción | Formulario Crear Campaña | Paso 3 |
-| P2 Crear campaña | Selector de sistema de reglas | Formulario Crear Campaña | Paso 3 |
-| P2 Crear campaña | Botón "Crear campaña" | Formulario Crear Campaña | Paso 3 |
-| P2 Crear campaña | Botón "Cancelar" | Formulario Crear Campaña | Alternativo, paso 3 |
-| P3 Detalle de campaña | Nombre, descripción y sistema de reglas | Detalle de Campaña | Paso 9 |
-| P3 Detalle de campaña | Código de invitación y botón "Regenerar" | Panel de Código de Invitación | Paso 4; alternativo, Regenerar código |
-| P3 Detalle de campaña | Lista de jugadores y botón "Remover" | Lista de Jugadores | Alternativo, Remover jugador |
-| P3 Detalle de campaña | Botón "Editar" | Detalle de Campaña | Paso 10 |
-| P3 Detalle de campaña | Botón "Eliminar" | Detalle de Campaña | Alternativo, Eliminar campaña |
-| P4 Editar campaña | Campos nombre y descripción | Formulario Editar Campaña | Paso 10 |
-| P4 Editar campaña | Botones "Guardar" y "Cancelar" | Formulario Editar Campaña | Paso 10; alternativo, paso 10 |
-| P5 Confirmar eliminación | Botones "Eliminar campaña" y "Cancelar" | Confirmar Eliminación | Alternativo, Eliminar campaña |
-| P6 Confirmar remoción | Botones "Remover jugador" y "Cancelar" | Confirmar Remoción | Alternativo, Remover jugador |
+El prototipo es una especificación de la interfaz y no el producto final: muestra qué datos y controles tiene cada pantalla, no su aspecto definitivo.
+
+| N.º | Pantalla | Elemento | Frontera en el diagrama de robustez | Paso de la especificación |
+|---|---|---|---|---|
+| 1 | P1 Mis campañas | Lista de campañas con su rol | Lista de Mis Campañas | CU-002-003, pasos 1 y 2 |
+| 2 | P1 Mis campañas | Botón "Crear campaña" | Lista de Mis Campañas | Paso 1 |
+| 1 | P2 Crear campaña | Campos nombre y descripción | Formulario Crear Campaña | Paso 3 |
+| 2 | P2 Crear campaña | Selector de sistema de reglas | Formulario Crear Campaña | Paso 3 |
+| 3 | P2 Crear campaña | Botón "Crear campaña" | Formulario Crear Campaña | Paso 3 |
+| 4 | P2 Crear campaña | Botón "Cancelar" | Formulario Crear Campaña | Alternativo, paso 3 |
+| 1 | P3 Detalle de campaña | Nombre, descripción y sistema de reglas | Detalle de Campaña | Paso 9 |
+| 2 | P3 Detalle de campaña | Código de invitación y botón "Regenerar" | Panel de Código de Invitación | Paso 4; alternativo, Regenerar código |
+| 3 | P3 Detalle de campaña | Lista de jugadores y botón "Remover" | Lista de Jugadores | Alternativo, Remover jugador |
+| 4 | P3 Detalle de campaña | Botón "Editar" | Detalle de Campaña | Paso 10 |
+| 5 | P3 Detalle de campaña | Botón "Eliminar" | Detalle de Campaña | Alternativo, Eliminar campaña |
+| 1 | P4 Editar campaña | Campos nombre y descripción | Formulario Editar Campaña | Paso 10 |
+| 2 | P4 Editar campaña | Botones "Guardar" y "Cancelar" | Formulario Editar Campaña | Paso 10; alternativo, paso 10 |
+| 1 | P5 Confirmar eliminación | Botones "Eliminar campaña" y "Cancelar" | Confirmar Eliminación | Alternativo, Eliminar campaña |
+| 1 | P6 Confirmar remoción | Botones "Remover jugador" y "Cancelar" | Confirmar Remoción | Alternativo, Remover jugador |
 
 ## Casos de uso incluidos
 CU-002-002, CU-002-003

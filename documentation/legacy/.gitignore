@@ -1,0 +1,8 @@
+# Estado del editor Obsidian (cambia en cada uso)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# Copias de respaldo
+*.tar.gz
+*.bak

@@ -96,28 +96,30 @@ Requisitos relacionados: RF-022 a RF-034, RD-004 a RD-010, RNF-001, RNF-002, RNF
 ## Prototipo de la interfaz de usuario
 Pantallas: P1 Lista de sesiones; P2 Crear sesión; P3 Trasladar notas (diálogo); P4 Planificar fechas; P5 Detalle de sesión; P6 Reprogramar sesión (diálogo). Cada elemento del prototipo se vincula con su frontera del diagrama de robustez y con su paso de la especificación.
 
-| Pantalla | Elemento | Frontera en el diagrama de robustez | Paso de la especificación |
-|---|---|---|---|
-| P1 Lista de sesiones | Lista (título, número, fecha, estado) | Lista de Sesiones | CU-004-003, pasos 1 y 2 |
-| P1 Lista de sesiones | Botón "Nueva sesión" | Lista de Sesiones | Paso 1 |
-| P2 Crear sesión | Campos título, descripción y número | Formulario Crear Sesión | Paso 3 |
-| P2 Crear sesión | Botón "Crear sesión" | Formulario Crear Sesión | Paso 3 |
-| P2 Crear sesión | Botón "Cancelar" | Formulario Crear Sesión | Alternativo, paso 3 |
-| P3 Trasladar notas | Casillas "Notas privadas" y "Notas públicas" | Diálogo Trasladar Notas | Paso 5 |
-| P3 Trasladar notas | Botón "Trasladar" | Diálogo Trasladar Notas | Paso 5 |
-| P3 Trasladar notas | Botón "Omitir" | Diálogo Trasladar Notas | Alternativo, paso 5 |
-| P4 Planificar fechas | Botón "Agregar fecha" y selector de fecha y hora | Pantalla Planificar Fechas | Paso 7 |
-| P4 Planificar fechas | Lista de propuestas con votos por jugador y totales | Pantalla Planificar Fechas | Paso 10 |
-| P4 Planificar fechas | Indicador de fecha sugerida | Pantalla Planificar Fechas | Paso 10 |
-| P4 Planificar fechas | Botón "Quitar" | Pantalla Planificar Fechas | Alternativo, paso 7 |
-| P4 Planificar fechas | Botón "Confirmar fecha" | Pantalla Planificar Fechas | Paso 11 |
-| P5 Detalle de sesión | Estado, fecha de inicio y notas | Pantalla Detalle de Sesión | CU-004-003, paso 3 |
-| P5 Detalle de sesión | Botón "Iniciar sesión" | Pantalla Detalle de Sesión | Paso 13 |
-| P5 Detalle de sesión | Botones "Pausar" y "Reanudar" | Pantalla Detalle de Sesión | Alternativo, después del paso 14 |
-| P5 Detalle de sesión | Botón "Finalizar sesión" | Pantalla Detalle de Sesión | Paso 15 |
-| P5 Detalle de sesión | Botón "Reprogramar" | Pantalla Detalle de Sesión | Alternativo, Reprogramar |
-| P6 Reprogramar sesión | Selector de nueva fecha y hora | Diálogo Reprogramar Sesión | Alternativo, Reprogramar |
-| P6 Reprogramar sesión | Botones "Guardar" y "Cancelar" | Diálogo Reprogramar Sesión | Alternativo, Reprogramar |
+El prototipo es una especificación de la interfaz y no el producto final: muestra qué datos y controles tiene cada pantalla, no su aspecto definitivo.
+
+| N.º | Pantalla | Elemento | Frontera en el diagrama de robustez | Paso de la especificación |
+|---|---|---|---|---|
+| 1 | P1 Lista de sesiones | Lista (título, número, fecha, estado) | Lista de Sesiones | CU-004-003, pasos 1 y 2 |
+| 2 | P1 Lista de sesiones | Botón "Nueva sesión" | Lista de Sesiones | Paso 1 |
+| 1 | P2 Crear sesión | Campos título, descripción y número | Formulario Crear Sesión | Paso 3 |
+| 2 | P2 Crear sesión | Botón "Crear sesión" | Formulario Crear Sesión | Paso 3 |
+| 3 | P2 Crear sesión | Botón "Cancelar" | Formulario Crear Sesión | Alternativo, paso 3 |
+| 1 | P3 Trasladar notas | Casillas "Notas privadas" y "Notas públicas" | Diálogo Trasladar Notas | Paso 5 |
+| 2 | P3 Trasladar notas | Botón "Trasladar" | Diálogo Trasladar Notas | Paso 5 |
+| 3 | P3 Trasladar notas | Botón "Omitir" | Diálogo Trasladar Notas | Alternativo, paso 5 |
+| 1 | P4 Planificar fechas | Botón "Agregar fecha" y selector de fecha y hora | Pantalla Planificar Fechas | Paso 7 |
+| 2 | P4 Planificar fechas | Lista de propuestas con votos por jugador y totales | Pantalla Planificar Fechas | Paso 10 |
+| 3 | P4 Planificar fechas | Indicador de fecha sugerida | Pantalla Planificar Fechas | Paso 10 |
+| 4 | P4 Planificar fechas | Botón "Quitar" | Pantalla Planificar Fechas | Alternativo, paso 7 |
+| 5 | P4 Planificar fechas | Botón "Confirmar fecha" | Pantalla Planificar Fechas | Paso 11 |
+| 1 | P5 Detalle de sesión | Estado, fecha de inicio y notas | Pantalla Detalle de Sesión | CU-004-003, paso 3 |
+| 2 | P5 Detalle de sesión | Botón "Iniciar sesión" | Pantalla Detalle de Sesión | Paso 13 |
+| 3 | P5 Detalle de sesión | Botones "Pausar" y "Reanudar" | Pantalla Detalle de Sesión | Alternativo, después del paso 14 |
+| 4 | P5 Detalle de sesión | Botón "Finalizar sesión" | Pantalla Detalle de Sesión | Paso 15 |
+| 5 | P5 Detalle de sesión | Botón "Reprogramar" | Pantalla Detalle de Sesión | Alternativo, Reprogramar |
+| 1 | P6 Reprogramar sesión | Selector de nueva fecha y hora | Diálogo Reprogramar Sesión | Alternativo, Reprogramar |
+| 2 | P6 Reprogramar sesión | Botones "Guardar" y "Cancelar" | Diálogo Reprogramar Sesión | Alternativo, Reprogramar |
 
 ## Casos de uso incluidos
 CU-004-002, CU-004-003, CU-004-005, CU-004-006, CU-004-007

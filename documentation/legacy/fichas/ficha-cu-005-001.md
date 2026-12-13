@@ -90,21 +90,23 @@ Requisitos relacionados: RF-035 a RF-041, RD-011, RD-012, RD-017 a RD-020, RNF-0
 ## Prototipo de la interfaz de usuario
 Pantallas: P1 Registrar evento (formulario); P2 Historial de la sesión; P3 Nueva entrada de bitácora (diálogo). Cada elemento del prototipo se vincula con su frontera del diagrama de robustez y con su paso de la especificación.
 
-| Pantalla | Elemento | Frontera en el diagrama de robustez | Paso de la especificación |
-|---|---|---|---|
-| P1 Registrar evento | Botón "Registrar evento" (en la sesión en curso) | Formulario Registrar Evento | Paso 1 |
-| P1 Registrar evento | Selector de tipo de evento | Formulario Registrar Evento | Paso 3 |
-| P1 Registrar evento | Campo de valor | Formulario Registrar Evento | Paso 3 |
-| P1 Registrar evento | Selector de personajes o "Todo el grupo" | Formulario Registrar Evento | Paso 3 |
-| P1 Registrar evento | Selector de ítems (botín) y campo de descripción (personalizado) | Formulario Registrar Evento | Alternativo, paso 3 |
-| P1 Registrar evento | Botón "Registrar evento" | Formulario Registrar Evento | Paso 3 |
-| P1 Registrar evento | Botón "Cancelar" | Formulario Registrar Evento | Alternativo, paso 3 |
-| P1 Registrar evento | Mensaje de rechazo | Mensaje de Rechazo | Alternativo, paso 4 |
-| P2 Historial de la sesión | Lista de eventos y entradas de bitácora | Pantalla Historial de Eventos | Pasos 7 y 8 |
-| P2 Historial de la sesión | Filtro por tipo | Pantalla Historial de Eventos | Alternativo, paso 8 |
-| P2 Historial de la sesión | Botón "Nueva entrada" | Pantalla Bitácora de Sesión | Alternativo, Bitácora manual |
-| P3 Nueva entrada de bitácora | Selector combate o general, mensaje y personajes | Diálogo Nueva Entrada | Alternativo, Bitácora manual |
-| P3 Nueva entrada de bitácora | Botones "Guardar" y "Cancelar" | Diálogo Nueva Entrada | Alternativo, Bitácora manual |
+El prototipo es una especificación de la interfaz y no el producto final: muestra qué datos y controles tiene cada pantalla, no su aspecto definitivo.
+
+| N.º | Pantalla | Elemento | Frontera en el diagrama de robustez | Paso de la especificación |
+|---|---|---|---|---|
+| 1 | P1 Registrar evento | Botón "Registrar evento" (en la sesión en curso) | Formulario Registrar Evento | Paso 1 |
+| 2 | P1 Registrar evento | Selector de tipo de evento | Formulario Registrar Evento | Paso 3 |
+| 3 | P1 Registrar evento | Campo de valor | Formulario Registrar Evento | Paso 3 |
+| 4 | P1 Registrar evento | Selector de personajes o "Todo el grupo" | Formulario Registrar Evento | Paso 3 |
+| 5 | P1 Registrar evento | Selector de ítems (botín) y campo de descripción (personalizado) | Formulario Registrar Evento | Alternativo, paso 3 |
+| 6 | P1 Registrar evento | Botón "Registrar evento" | Formulario Registrar Evento | Paso 3 |
+| 7 | P1 Registrar evento | Botón "Cancelar" | Formulario Registrar Evento | Alternativo, paso 3 |
+| 8 | P1 Registrar evento | Mensaje de rechazo | Mensaje de Rechazo | Alternativo, paso 4 |
+| 1 | P2 Historial de la sesión | Lista de eventos y entradas de bitácora | Pantalla Historial de Eventos | Pasos 7 y 8 |
+| 2 | P2 Historial de la sesión | Filtro por tipo | Pantalla Historial de Eventos | Alternativo, paso 8 |
+| 3 | P2 Historial de la sesión | Botón "Nueva entrada" | Pantalla Bitácora de Sesión | Alternativo, Bitácora manual |
+| 1 | P3 Nueva entrada de bitácora | Selector combate o general, mensaje y personajes | Diálogo Nueva Entrada | Alternativo, Bitácora manual |
+| 2 | P3 Nueva entrada de bitácora | Botones "Guardar" y "Cancelar" | Diálogo Nueva Entrada | Alternativo, Bitácora manual |
 
 ## Casos de uso incluidos
 CU-005-002, CU-005-003

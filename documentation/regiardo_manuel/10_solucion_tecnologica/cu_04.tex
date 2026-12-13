@@ -149,25 +149,27 @@ Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \subparagraph{Prototipo de la interfaz de usuario}
 Pantallas: P1 Mis campañas; P2 Crear campaña; P3 Detalle de campaña; P4 Editar campaña (diálogo); P5 Confirmar eliminación (diálogo); P6 Confirmar remoción de jugador (diálogo). Cada elemento del prototipo se vincula con su frontera del diagrama de robustez y con su paso de la especificación.
 
-{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+El prototipo es una especificación de la interfaz y no el producto final: muestra qué datos y controles tiene cada pantalla, no su aspecto definitivo.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.8cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{4.8cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|}
 \hline
-\textbf{Pantalla} & \textbf{Elemento} & \textbf{Frontera en el diagrama de robustez} & \textbf{Paso de la especificación} \\ \hline\endhead
-P1 Mis campañas & Lista de campañas con su rol & Lista de Mis Campañas & CU-002-003, pasos 1 y 2 \\ \hline
-P1 Mis campañas & Botón "Crear campaña" & Lista de Mis Campañas & Paso 1 \\ \hline
-P2 Crear campaña & Campos nombre y descripción & Formulario Crear Campaña & Paso 3 \\ \hline
-P2 Crear campaña & Selector de sistema de reglas & Formulario Crear Campaña & Paso 3 \\ \hline
-P2 Crear campaña & Botón "Crear campaña" & Formulario Crear Campaña & Paso 3 \\ \hline
-P2 Crear campaña & Botón "Cancelar" & Formulario Crear Campaña & Alternativo, paso 3 \\ \hline
-P3 Detalle de campaña & Nombre, descripción y sistema de reglas & Detalle de Campaña & Paso 9 \\ \hline
-P3 Detalle de campaña & Código de invitación y botón "Regenerar" & Panel de Código de Invitación & Paso 4; alternativo, Regenerar código \\ \hline
-P3 Detalle de campaña & Lista de jugadores y botón "Remover" & Lista de Jugadores & Alternativo, Remover jugador \\ \hline
-P3 Detalle de campaña & Botón "Editar" & Detalle de Campaña & Paso 10 \\ \hline
-P3 Detalle de campaña & Botón "Eliminar" & Detalle de Campaña & Alternativo, Eliminar campaña \\ \hline
-P4 Editar campaña & Campos nombre y descripción & Formulario Editar Campaña & Paso 10 \\ \hline
-P4 Editar campaña & Botones "Guardar" y "Cancelar" & Formulario Editar Campaña & Paso 10; alternativo, paso 10 \\ \hline
-P5 Confirmar eliminación & Botones "Eliminar campaña" y "Cancelar" & Confirmar Eliminación & Alternativo, Eliminar campaña \\ \hline
-P6 Confirmar remoción & Botones "Remover jugador" y "Cancelar" & Confirmar Remoción & Alternativo, Remover jugador \\ \hline
+\textbf{N.º} & \textbf{Pantalla} & \textbf{Elemento} & \textbf{Frontera en el diagrama de robustez} & \textbf{Paso de la especificación} \\ \hline\endhead
+1 & P1 Mis campañas & Lista de campañas con su rol & Lista de Mis Campañas & CU-002-003, pasos 1 y 2 \\ \hline
+2 & P1 Mis campañas & Botón "Crear campaña" & Lista de Mis Campañas & Paso 1 \\ \hline
+1 & P2 Crear campaña & Campos nombre y descripción & Formulario Crear Campaña & Paso 3 \\ \hline
+2 & P2 Crear campaña & Selector de sistema de reglas & Formulario Crear Campaña & Paso 3 \\ \hline
+3 & P2 Crear campaña & Botón "Crear campaña" & Formulario Crear Campaña & Paso 3 \\ \hline
+4 & P2 Crear campaña & Botón "Cancelar" & Formulario Crear Campaña & Alternativo, paso 3 \\ \hline
+1 & P3 Detalle de campaña & Nombre, descripción y sistema de reglas & Detalle de Campaña & Paso 9 \\ \hline
+2 & P3 Detalle de campaña & Código de invitación y botón "Regenerar" & Panel de Código de Invitación & Paso 4; alternativo, Regenerar código \\ \hline
+3 & P3 Detalle de campaña & Lista de jugadores y botón "Remover" & Lista de Jugadores & Alternativo, Remover jugador \\ \hline
+4 & P3 Detalle de campaña & Botón "Editar" & Detalle de Campaña & Paso 10 \\ \hline
+5 & P3 Detalle de campaña & Botón "Eliminar" & Detalle de Campaña & Alternativo, Eliminar campaña \\ \hline
+1 & P4 Editar campaña & Campos nombre y descripción & Formulario Editar Campaña & Paso 10 \\ \hline
+2 & P4 Editar campaña & Botones "Guardar" y "Cancelar" & Formulario Editar Campaña & Paso 10; alternativo, paso 10 \\ \hline
+1 & P5 Confirmar eliminación & Botones "Eliminar campaña" y "Cancelar" & Confirmar Eliminación & Alternativo, Eliminar campaña \\ \hline
+1 & P6 Confirmar remoción & Botones "Remover jugador" y "Cancelar" & Confirmar Remoción & Alternativo, Remover jugador \\ \hline
 \end{longtable}}
 \figdiagh{\subparagraph{Diagrama de casos de uso}}{regiardo_manuel/uc-cu-002-001}{Diagrama de casos de uso de CU-002-001.}{0.9}
 \figdiagh{\subparagraph{Diagrama de robustez}}{regiardo_manuel/robustness-cu-002-001}{Diagrama de robustez de CU-002-001.}{0.9}

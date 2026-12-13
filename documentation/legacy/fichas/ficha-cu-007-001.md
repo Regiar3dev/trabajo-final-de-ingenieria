@@ -82,22 +82,24 @@ Requisitos relacionados: RF-048 a RF-052, RD-015, RS-002, RS-008, RNF-006, RNF-0
 ## Prototipo de la interfaz de usuario
 Pantallas: P1 Generar diálogo (formulario); P2 Diálogo generado (con los estados "generando" y "servicio no disponible"); P3 Historial de diálogos. Cada elemento del prototipo se vincula con su frontera del diagrama de robustez y con su paso de la especificación.
 
-| Pantalla | Elemento | Frontera en el diagrama de robustez | Paso de la especificación |
-|---|---|---|---|
-| P1 Generar diálogo | Botón "Generar diálogo de NPC" (en la sesión) | Formulario Parámetros del NPC | Paso 1 |
-| P1 Generar diálogo | Selectores de raza y clase | Formulario Parámetros del NPC | Paso 3 |
-| P1 Generar diálogo | Rasgos de estado | Formulario Parámetros del NPC | Paso 3 |
-| P1 Generar diálogo | Campo "Idea del diálogo" | Formulario Parámetros del NPC | Paso 3 |
-| P1 Generar diálogo | Botón "Generar diálogo" | Formulario Parámetros del NPC | Paso 3 |
-| P1 Generar diálogo | Botón "Cancelar" | Formulario Parámetros del NPC | Alternativo, paso 3 |
-| P2 Diálogo generado | Indicador "Generando…" | Pantalla Diálogo Generado | Paso 4 |
-| P2 Diálogo generado | Texto del diálogo | Pantalla Diálogo Generado | Paso 5 |
-| P2 Diálogo generado | Botón "Guardar en bitácora" | Pantalla Diálogo Generado | Paso 6 |
-| P2 Diálogo generado | Botón "Regenerar" | Pantalla Diálogo Generado | Alternativo, paso 6 |
-| P2 Diálogo generado | Botón "Cambiar parámetros" | Pantalla Diálogo Generado | Alternativo, paso 6 |
-| P2 Diálogo generado | Botón "Descartar" | Pantalla Diálogo Generado | Alternativo, paso 6 |
-| P2 Diálogo generado | Aviso "Servicio no disponible" y botón "Reintentar" | Mensaje de Error del Servicio | Alternativo, paso 5 |
-| P3 Historial de diálogos | Lista de diálogos guardados | Pantalla Historial de Diálogos | Alternativo, después del paso 7 |
+El prototipo es una especificación de la interfaz y no el producto final: muestra qué datos y controles tiene cada pantalla, no su aspecto definitivo.
+
+| N.º | Pantalla | Elemento | Frontera en el diagrama de robustez | Paso de la especificación |
+|---|---|---|---|---|
+| 1 | P1 Generar diálogo | Botón "Generar diálogo de NPC" (en la sesión) | Formulario Parámetros del NPC | Paso 1 |
+| 2 | P1 Generar diálogo | Selectores de raza y clase | Formulario Parámetros del NPC | Paso 3 |
+| 3 | P1 Generar diálogo | Rasgos de estado | Formulario Parámetros del NPC | Paso 3 |
+| 4 | P1 Generar diálogo | Campo "Idea del diálogo" | Formulario Parámetros del NPC | Paso 3 |
+| 5 | P1 Generar diálogo | Botón "Generar diálogo" | Formulario Parámetros del NPC | Paso 3 |
+| 6 | P1 Generar diálogo | Botón "Cancelar" | Formulario Parámetros del NPC | Alternativo, paso 3 |
+| 1 | P2 Diálogo generado | Indicador "Generando…" | Pantalla Diálogo Generado | Paso 4 |
+| 2 | P2 Diálogo generado | Texto del diálogo | Pantalla Diálogo Generado | Paso 5 |
+| 3 | P2 Diálogo generado | Botón "Guardar en bitácora" | Pantalla Diálogo Generado | Paso 6 |
+| 4 | P2 Diálogo generado | Botón "Regenerar" | Pantalla Diálogo Generado | Alternativo, paso 6 |
+| 5 | P2 Diálogo generado | Botón "Cambiar parámetros" | Pantalla Diálogo Generado | Alternativo, paso 6 |
+| 6 | P2 Diálogo generado | Botón "Descartar" | Pantalla Diálogo Generado | Alternativo, paso 6 |
+| 7 | P2 Diálogo generado | Aviso "Servicio no disponible" y botón "Reintentar" | Mensaje de Error del Servicio | Alternativo, paso 5 |
+| 1 | P3 Historial de diálogos | Lista de diálogos guardados | Pantalla Historial de Diálogos | Alternativo, después del paso 7 |
 
 ## Casos de uso incluidos
 CU-007-002, CU-007-003, CU-007-004

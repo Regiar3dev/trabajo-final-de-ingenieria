@@ -85,17 +85,19 @@ Requisitos relacionados: RF-016, RF-043 a RF-047, RD-013, RD-014, RNF-010, RS-00
 ## Prototipo de la interfaz de usuario
 Pantallas: P1 RuleSet de la campaña; P2 Modificar estadísticas (diálogo); P3 Confirmar baneo (diálogo). Cada elemento del prototipo se vincula con su frontera del diagrama de robustez y con su paso de la especificación.
 
-| Pantalla | Elemento | Frontera en el diagrama de robustez | Paso de la especificación |
-|---|---|---|---|
-| P1 RuleSet de la campaña | Lista de reglas con la marca de override | Pantalla RuleSet de Campaña | Paso 2 |
-| P1 RuleSet de la campaña | Campo "Buscar en el catálogo" y filtro por tipo | Pantalla RuleSet de Campaña | Paso 3 |
-| P1 RuleSet de la campaña | Botón "Modificar" | Pantalla RuleSet de Campaña | Paso 3 |
-| P1 RuleSet de la campaña | Botón "Banear" | Pantalla RuleSet de Campaña | Paso 7 |
-| P1 RuleSet de la campaña | Botón "Quitar override" | Pantalla RuleSet de Campaña | Alternativo, Quitar un override |
-| P2 Modificar estadísticas | Estadísticas actuales y campos de valores nuevos | Diálogo Modificar Estadística | Pasos 4 y 5 |
-| P2 Modificar estadísticas | Botones "Guardar" y "Cancelar" | Diálogo Modificar Estadística | Paso 5; alternativo, paso 5 |
-| P3 Confirmar baneo | Texto con el elemento o la categoría a banear | Diálogo Confirmar Baneo | Paso 8 |
-| P3 Confirmar baneo | Botones "Banear" y "Cancelar" | Diálogo Confirmar Baneo | Paso 9; alternativo, paso 9 |
+El prototipo es una especificación de la interfaz y no el producto final: muestra qué datos y controles tiene cada pantalla, no su aspecto definitivo.
+
+| N.º | Pantalla | Elemento | Frontera en el diagrama de robustez | Paso de la especificación |
+|---|---|---|---|---|
+| 1 | P1 RuleSet de la campaña | Lista de reglas con la marca de override | Pantalla RuleSet de Campaña | Paso 2 |
+| 2 | P1 RuleSet de la campaña | Campo "Buscar en el catálogo" y filtro por tipo | Pantalla RuleSet de Campaña | Paso 3 |
+| 3 | P1 RuleSet de la campaña | Botón "Modificar" | Pantalla RuleSet de Campaña | Paso 3 |
+| 4 | P1 RuleSet de la campaña | Botón "Banear" | Pantalla RuleSet de Campaña | Paso 7 |
+| 5 | P1 RuleSet de la campaña | Botón "Quitar override" | Pantalla RuleSet de Campaña | Alternativo, Quitar un override |
+| 1 | P2 Modificar estadísticas | Estadísticas actuales y campos de valores nuevos | Diálogo Modificar Estadística | Pasos 4 y 5 |
+| 2 | P2 Modificar estadísticas | Botones "Guardar" y "Cancelar" | Diálogo Modificar Estadística | Paso 5; alternativo, paso 5 |
+| 1 | P3 Confirmar baneo | Texto con el elemento o la categoría a banear | Diálogo Confirmar Baneo | Paso 8 |
+| 2 | P3 Confirmar baneo | Botones "Banear" y "Cancelar" | Diálogo Confirmar Baneo | Paso 9; alternativo, paso 9 |
 
 ## Casos de uso incluidos
 CU-006-002, CU-006-003

@@ -5,7 +5,7 @@ Regla: cada pantalla, diálogo, formulario y botón del dibujo debe tener (a) un
 ## Cómo dibujar
 - Una hoja por pantalla o diálogo (P1, P2, ...), en orientación horizontal si es posible.
 - Usar **exactamente** el texto de los botones y campos que figura en la tabla de trazabilidad.
-- Numerar cada elemento con una llamada (1, 2, 3...) y escribir, al pie o al margen, el nombre del elemento: así se verifica contra la tabla.
+- Numerar cada elemento con una llamada: usar el número de la columna **N.º** de la tabla de trazabilidad de la ficha (la numeración vuelve a empezar en 1 en cada pantalla). Escribir, al pie o al margen, el nombre del elemento.
 - Dibujar también los estados que la especificación menciona (por ejemplo "Generando…" y "Servicio no disponible").
 
 ## Dónde guardar las imágenes

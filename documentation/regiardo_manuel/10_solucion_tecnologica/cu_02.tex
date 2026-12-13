@@ -174,24 +174,26 @@ Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \subparagraph{Prototipo de la interfaz de usuario}
 Pantallas: P1 Generar diálogo (formulario); P2 Diálogo generado (con los estados "generando" y "servicio no disponible"); P3 Historial de diálogos. Cada elemento del prototipo se vincula con su frontera del diagrama de robustez y con su paso de la especificación.
 
-{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+El prototipo es una especificación de la interfaz y no el producto final: muestra qué datos y controles tiene cada pantalla, no su aspecto definitivo.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.8cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{4.8cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|}
 \hline
-\textbf{Pantalla} & \textbf{Elemento} & \textbf{Frontera en el diagrama de robustez} & \textbf{Paso de la especificación} \\ \hline\endhead
-P1 Generar diálogo & Botón "Generar diálogo de NPC" (en la sesión) & Formulario Parámetros del NPC & Paso 1 \\ \hline
-P1 Generar diálogo & Selectores de raza y clase & Formulario Parámetros del NPC & Paso 3 \\ \hline
-P1 Generar diálogo & Rasgos de estado & Formulario Parámetros del NPC & Paso 3 \\ \hline
-P1 Generar diálogo & Campo "Idea del diálogo" & Formulario Parámetros del NPC & Paso 3 \\ \hline
-P1 Generar diálogo & Botón "Generar diálogo" & Formulario Parámetros del NPC & Paso 3 \\ \hline
-P1 Generar diálogo & Botón "Cancelar" & Formulario Parámetros del NPC & Alternativo, paso 3 \\ \hline
-P2 Diálogo generado & Indicador "Generando…" & Pantalla Diálogo Generado & Paso 4 \\ \hline
-P2 Diálogo generado & Texto del diálogo & Pantalla Diálogo Generado & Paso 5 \\ \hline
-P2 Diálogo generado & Botón "Guardar en bitácora" & Pantalla Diálogo Generado & Paso 6 \\ \hline
-P2 Diálogo generado & Botón "Regenerar" & Pantalla Diálogo Generado & Alternativo, paso 6 \\ \hline
-P2 Diálogo generado & Botón "Cambiar parámetros" & Pantalla Diálogo Generado & Alternativo, paso 6 \\ \hline
-P2 Diálogo generado & Botón "Descartar" & Pantalla Diálogo Generado & Alternativo, paso 6 \\ \hline
-P2 Diálogo generado & Aviso "Servicio no disponible" y botón "Reintentar" & Mensaje de Error del Servicio & Alternativo, paso 5 \\ \hline
-P3 Historial de diálogos & Lista de diálogos guardados & Pantalla Historial de Diálogos & Alternativo, después del paso 7 \\ \hline
+\textbf{N.º} & \textbf{Pantalla} & \textbf{Elemento} & \textbf{Frontera en el diagrama de robustez} & \textbf{Paso de la especificación} \\ \hline\endhead
+1 & P1 Generar diálogo & Botón "Generar diálogo de NPC" (en la sesión) & Formulario Parámetros del NPC & Paso 1 \\ \hline
+2 & P1 Generar diálogo & Selectores de raza y clase & Formulario Parámetros del NPC & Paso 3 \\ \hline
+3 & P1 Generar diálogo & Rasgos de estado & Formulario Parámetros del NPC & Paso 3 \\ \hline
+4 & P1 Generar diálogo & Campo "Idea del diálogo" & Formulario Parámetros del NPC & Paso 3 \\ \hline
+5 & P1 Generar diálogo & Botón "Generar diálogo" & Formulario Parámetros del NPC & Paso 3 \\ \hline
+6 & P1 Generar diálogo & Botón "Cancelar" & Formulario Parámetros del NPC & Alternativo, paso 3 \\ \hline
+1 & P2 Diálogo generado & Indicador "Generando…" & Pantalla Diálogo Generado & Paso 4 \\ \hline
+2 & P2 Diálogo generado & Texto del diálogo & Pantalla Diálogo Generado & Paso 5 \\ \hline
+3 & P2 Diálogo generado & Botón "Guardar en bitácora" & Pantalla Diálogo Generado & Paso 6 \\ \hline
+4 & P2 Diálogo generado & Botón "Regenerar" & Pantalla Diálogo Generado & Alternativo, paso 6 \\ \hline
+5 & P2 Diálogo generado & Botón "Cambiar parámetros" & Pantalla Diálogo Generado & Alternativo, paso 6 \\ \hline
+6 & P2 Diálogo generado & Botón "Descartar" & Pantalla Diálogo Generado & Alternativo, paso 6 \\ \hline
+7 & P2 Diálogo generado & Aviso "Servicio no disponible" y botón "Reintentar" & Mensaje de Error del Servicio & Alternativo, paso 5 \\ \hline
+1 & P3 Historial de diálogos & Lista de diálogos guardados & Pantalla Historial de Diálogos & Alternativo, después del paso 7 \\ \hline
 \end{longtable}}
 \figdiagh{\subparagraph{Diagrama de casos de uso}}{regiardo_manuel/uc-cu-007-001}{Diagrama de casos de uso de CU-007-001.}{0.9}
 \figdiagh{\subparagraph{Diagrama de robustez}}{regiardo_manuel/robustness-cu-007-001}{Diagrama de robustez de CU-007-001.}{0.9}
