@@ -77,6 +77,7 @@ def widths(header):
         ('Título', 'Contenido'): [3.4, 12.0],
         ('Código', 'Nombre', 'Tipo', 'Actor primario', 'Requisitos'): [2.0, 4.6, 1.8, 2.6, 4.2],
         ('Pantalla', 'Elemento', 'Frontera en el diagrama de robustez', 'Paso de la especificación'): [3.0, 4.8, 3.8, 3.8],
+        ('N.º', 'Pantalla', 'Elemento', 'Frontera en el diagrama de robustez', 'Paso de la especificación'): [0.8, 2.5, 5.1, 3.4, 3.5],
         ('Requisito', 'Casos de uso que lo cubren'): [2.4, 13.0],
         ('Término', 'Definición'): [4.2, 11.2],
     }
@@ -102,7 +103,8 @@ def table(rows):
     w = widths(header)
     spec = ''.join(r'p{%.1fcm}' % x for x in w)
     size = r'\footnotesize' if (len(header) >= 5 or header[0] == 'Pantalla') else r'\small'
-    o = [r'{' + size + r'\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}',
+    tight = header[0] == 'N.º'
+    o = [r'{' + size + (r'\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.0}' if tight else r'\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}'),
          r'\begin{longtable}{|' + '|'.join(r'>{\raggedright\arraybackslash}p{%.1fcm}' % x for x in w) + '|}', r'\hline']
     o.append(' & '.join(r'\textbf{' + inline(c) + '}' for c in header) + r' \\ \hline\endhead')
     for r in body:
