@@ -5,7 +5,7 @@
 - **Alumno/a o equipo:** Manuel Regiardo
 - **Comisión:** SAP-TFI-2026 - Comision A
 - **Documento borrador:** [Abrir borrador](https://github.com/Regiar3dev/trabajo-final-de-ingenieria/releases/download/entrega-2026-11-17-pr4/TFI_Regiardo_Manuel.pdf) (actualizar el enlace con el release nuevo)
-- **Fecha de generación:** 11/12/2026
+- **Fecha de generación:** 13/12/2026
 - **Avance referenciado:** 44/59 criterios
 
 ## Requerimientos
