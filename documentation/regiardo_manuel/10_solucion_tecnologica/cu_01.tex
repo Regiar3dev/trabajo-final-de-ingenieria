@@ -30,29 +30,31 @@ Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \end{itemize}
 Requisitos relacionados: RF-022 a RF-034, RD-004 a RD-010, RNF-001, RNF-002, RNF-004, RNF-012 (ver HU-05 a HU-09). \\ \hline
 Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
-\item \textbf{DM:} abre la lista de sesiones de la campaña y pulsa "Nueva sesión".
-\item \textbf{Sistema:} muestra el formulario de creación de sesión.
-\item \textbf{DM:} ingresa título, descripción y número de sesión, y pulsa "Crear sesión".
-\item \textbf{Sistema:} crea la sesión en estado "planificada", sin fecha de inicio, y ofrece trasladar las notas de la sesión anterior.
-\item \textbf{DM:} elige qué notas trasladar (privadas, públicas o ambas) y pulsa "Trasladar".
-\item \textbf{Sistema:} agrega las notas elegidas a la sesión nueva y abre la planificación de fechas.
-\item \textbf{DM:} pulsa "Agregar fecha" e indica una o más fechas y horarios candidatos.
+\item \textbf{DM:} abre el detalle de la campaña, donde ve el panel "Sesiones", y pulsa "Nueva Sesión".
+\item \textbf{Sistema:} muestra el diálogo "Crear nueva sesión".
+\item \textbf{DM:} ingresa título y descripción, y pulsa "Crear sesión".
+\item \textbf{Sistema:} crea la sesión en estado "planificada", sin fecha de inicio y con el número siguiente de la campaña, y ofrece trasladar las notas de la sesión anterior.
+\item \textbf{DM:} elige qué notas trasladar ("Notas del DM", "Notas para Jugadores" o ambas) y pulsa "Trasladar".
+\item \textbf{Sistema:} agrega las notas elegidas a la sesión nueva y muestra su detalle.
+\item \textbf{DM:} pulsa "Planificar fechas", que abre el diálogo "Propuesta de Fechas", pulsa "Agregar fecha" e indica una o más fechas y horarios candidatos.
 \item \textbf{Sistema:} registra las propuestas y las muestra a los jugadores.
 \item \textbf{Jugador:} responde sí, no o tal vez para cada fecha propuesta.
 \item \textbf{Sistema:} muestra a todos los miembros los votos individuales y los totales por fecha, e indica la fecha sugerida.
-\item \textbf{DM:} pulsa "Confirmar fecha" sobre una de las fechas propuestas.
+\item \textbf{DM:} selecciona una de las fechas propuestas y pulsa "Confirmar fecha".
 \item \textbf{Sistema:} fija la fecha de inicio de la sesión y cierra la votación.
-\item \textbf{DM:} abre el detalle de la sesión el día acordado y pulsa "Iniciar sesión".
+\item \textbf{DM:} abre el detalle de la sesión el día acordado y pulsa "Iniciar".
 \item \textbf{Sistema:} marca la sesión como "en curso" y conserva la fecha de inicio.
-\item \textbf{DM:} pulsa "Finalizar sesión".
+\item \textbf{DM:} pulsa "Finalizar".
 \item \textbf{Sistema:} marca la sesión como "completada".
 \end{enumerate} \\ \hline
 Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \item \textbf{Paso 3 — datos incompletos:} el sistema indica los campos faltantes y no crea la sesión.
-\item \textbf{Paso 3 — cancelar:} el DM pulsa "Cancelar" y vuelve a la lista de sesiones sin crear nada.
-\item \textbf{Paso 4 — es la primera sesión:} no hay sesión anterior; el sistema no ofrece el traslado y abre la planificación de fechas.
-\item \textbf{Paso 5 — omitir el traslado:} el DM pulsa "Omitir"; el sistema abre la planificación de fechas sin copiar notas.
+\item \textbf{Paso 1 — menú lateral y volver:} el menú lateral (Home, Campañas, Nueva Campaña, Personajes, Unirse a Campaña y Cerrar Sesión) y "Volver" navegan a otros casos de uso y no forman parte de este.
+\item \textbf{Paso 3 — cancelar:} el DM pulsa "Cancelar" y vuelve al detalle de la campaña sin crear nada.
+\item \textbf{Paso 4 — es la primera sesión:} no hay sesión anterior; el sistema no ofrece el traslado y muestra el detalle de la sesión.
+\item \textbf{Paso 5 — omitir el traslado:} el DM pulsa "Omitir"; el sistema muestra el detalle de la sesión sin copiar notas.
 \item \textbf{Paso 5 — traslado parcial:} el sistema copia solo los campos elegidos, agregándolos al final de las notas de la sesión nueva, sin vínculo posterior.
+\item \textbf{Paso 7 — cerrar el diálogo:} el DM pulsa la "X" y vuelve al detalle de la sesión; las propuestas se conservan.
 \item \textbf{Paso 7 — quitar propuesta:} el DM pulsa "Quitar" sobre una propuesta; el sistema la elimina junto con sus votos.
 \item \textbf{Paso 7 — sin fechas previstas:} el DM no propone fechas; la sesión queda planificada sin fecha hasta que confirme o reprograme una.
 \item \textbf{Paso 9 — cambio de voto:} el jugador cambia su respuesta mientras no haya fecha confirmada.
@@ -64,7 +66,7 @@ Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \item \textbf{Usuario sin permiso:} si el usuario no es DM de la campaña, el sistema rechaza la operación.
 \end{itemize} \\ \hline
 Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
-\item \textbf{Dado} un DM de la campaña, \textbf{cuando} crea una sesión con título y número, \textbf{entonces} la sesión queda "planificada" y sin fecha de inicio.
+\item \textbf{Dado} un DM de la campaña, \textbf{cuando} crea una sesión con título, \textbf{entonces} la sesión queda "planificada" y sin fecha de inicio.
 \item \textbf{Dado} una sesión con varias propuestas y votos, \textbf{cuando} se consultan los resultados, \textbf{entonces} se sugiere la fecha con más votos "sí" y, ante empate, la de menos votos "no".
 \item \textbf{Dado} una sesión con fecha confirmada, \textbf{cuando} un jugador intenta votar, \textbf{entonces} el sistema rechaza el voto.
 \item \textbf{Dado} una sesión planificada con fecha confirmada, \textbf{cuando} el DM la inicia el mismo día, \textbf{entonces} pasa a "en curso" y la fecha de inicio no cambia; si la inicia otro día, la fecha de inicio pasa a ser el momento real.
@@ -79,7 +81,7 @@ Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
 Objetivo & Registrar una nueva sesión dentro de la campaña, en estado planificada, y dejarla lista para acordar su fecha. \\ \hline
 Identificación & CU-004-002 \\ \hline
 Nombre & Crear Sesión \\ \hline
-Descripción & El DM completa el título, la descripción y el número de la sesión. El sistema la crea en estado "planificada", sin fecha de inicio, y la agrega a la lista de sesiones de la campaña. Si existe una sesión inmediatamente anterior, ofrece trasladar sus notas a la nueva. \\ \hline
+Descripción & El DM completa el título y la descripción de la sesión; el número lo asigna el sistema. El sistema la crea en estado "planificada", sin fecha de inicio, y la agrega a la lista de sesiones de la campaña. Si existe una sesión inmediatamente anterior, ofrece trasladar sus notas a la nueva. \\ \hline
 Precondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \item El usuario está autenticado y es DM de la campaña.
 \end{itemize} \\ \hline
@@ -98,7 +100,7 @@ Requisitos relacionados: RF-022, RF-027, RD-004, RD-009, RD-010. \\ \hline
 Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
 \item \textbf{DM:} pulsa "Nueva sesión" en la lista de sesiones.
 \item \textbf{Sistema:} muestra el formulario de creación.
-\item \textbf{DM:} ingresa título, descripción y número de sesión, y pulsa "Crear sesión".
+\item \textbf{DM:} ingresa título y descripción, y pulsa "Crear sesión".
 \item \textbf{Sistema:} crea la sesión en estado "planificada", sin fecha de inicio, y la muestra en la lista.
 \end{enumerate} \\ \hline
 Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
@@ -108,7 +110,7 @@ Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \item \textbf{Usuario sin permiso:} si el usuario no es DM de la campaña, el sistema rechaza la operación.
 \end{itemize} \\ \hline
 Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
-\item \textbf{Dado} un DM de la campaña, \textbf{cuando} completa título y número y pulsa "Crear sesión", \textbf{entonces} la sesión aparece en la lista como "planificada" y sin fecha de inicio.
+\item \textbf{Dado} un DM de la campaña, \textbf{cuando} completa el título y pulsa "Crear sesión", \textbf{entonces} la sesión aparece en la lista como "planificada" y sin fecha de inicio.
 \item \textbf{Dado} que falta el título, \textbf{cuando} el DM pulsa "Crear sesión", \textbf{entonces} el sistema no crea la sesión e indica el campo faltante.
 \item \textbf{Dado} una sesión anterior con notas, \textbf{cuando} el DM elige trasladar las notas públicas, \textbf{entonces} la sesión nueva recibe solo ese texto al final de sus notas públicas.
 \item \textbf{Dado} un usuario que no es DM, \textbf{cuando} intenta crear una sesión, \textbf{entonces} el sistema rechaza la operación.
@@ -139,7 +141,7 @@ Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
 Requisitos relacionados: RF-028, RF-029, RNF-004, RD-009. \\ \hline
 Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
 \item \textbf{Usuario:} abre la campaña.
-\item \textbf{Sistema:} muestra la lista de sesiones con título, número, fecha y estado.
+\item \textbf{Sistema:} muestra la lista de sesiones con número, estado, título, descripción y fechas.
 \item \textbf{Usuario:} selecciona una sesión.
 \item \textbf{Sistema:} muestra el detalle de la sesión: estado, fecha de inicio y notas.
 \end{enumerate} \\ \hline
@@ -149,7 +151,7 @@ Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \item \textbf{Usuario que no pertenece a la campaña:} el sistema rechaza la consulta.
 \end{itemize} \\ \hline
 Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
-\item \textbf{Dado} una campaña con sesiones, \textbf{cuando} un miembro abre la campaña, \textbf{entonces} ve cada sesión con título, número, fecha y estado.
+\item \textbf{Dado} una campaña con sesiones, \textbf{cuando} un miembro abre la campaña, \textbf{entonces} ve cada sesión con número, estado, título, descripción y fechas.
 \item \textbf{Dado} una sesión con notas privadas y públicas, \textbf{cuando} un jugador abre el detalle, \textbf{entonces} recibe solo las notas públicas.
 \item \textbf{Dado} una sesión con notas privadas y públicas, \textbf{cuando} el DM abre el detalle, \textbf{entonces} ve ambas.
 \item \textbf{Dado} un usuario que no es miembro de la campaña, \textbf{cuando} intenta consultar sus sesiones, \textbf{entonces} el sistema rechaza la consulta.
@@ -276,7 +278,7 @@ Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \end{itemize} \\ \hline
 \end{longtable}}
 \subparagraph{Prototipo de la interfaz de usuario}
-Pantallas: P1 Lista de sesiones; P2 Crear sesión; P3 Trasladar notas (diálogo); P4 Planificar fechas; P5 Detalle de sesión; P6 Reprogramar sesión (diálogo). Cada elemento del prototipo se vincula con su frontera del diagrama de robustez y con su paso de la especificación.
+Pantallas: P1 Detalle de campaña con el panel de sesiones; P2 Crear sesión (diálogo); P3 Trasladar notas (diálogo); P4 Planificar fechas (diálogo sobre el detalle de sesión); P5 Detalle de sesión; P6 Reprogramar sesión (diálogo). Cada elemento del prototipo se vincula con su frontera del diagrama de robustez y con su paso de la especificación.
 
 El prototipo es una especificación de la interfaz y no el producto final: muestra qué datos y controles tiene cada pantalla, no su aspecto definitivo.
 
@@ -284,27 +286,37 @@ El prototipo es una especificación de la interfaz y no el producto final: muest
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.8cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{4.8cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|}
 \hline
 \textbf{N.º} & \textbf{Pantalla} & \textbf{Elemento} & \textbf{Frontera en el diagrama de robustez} & \textbf{Paso de la especificación} \\ \hline\endhead
-1 & P1 Lista de sesiones & Lista (título, número, fecha, estado) & Lista de Sesiones & CU-004-003, pasos 1 y 2 \\ \hline
-2 & P1 Lista de sesiones & Botón "Nueva sesión" & Lista de Sesiones & Paso 1 \\ \hline
-1 & P2 Crear sesión & Campos título, descripción y número & Formulario Crear Sesión & Paso 3 \\ \hline
-2 & P2 Crear sesión & Botón "Crear sesión" & Formulario Crear Sesión & Paso 3 \\ \hline
-3 & P2 Crear sesión & Botón "Cancelar" & Formulario Crear Sesión & Alternativo, paso 3 \\ \hline
-1 & P3 Trasladar notas & Casillas "Notas privadas" y "Notas públicas" & Diálogo Trasladar Notas & Paso 5 \\ \hline
+1 & P1 Detalle de campaña & Menú lateral (Home, Campañas, Nueva Campaña, Personajes, Unirse a Campaña, Cerrar Sesión) y "Volver" & Detalle de Campaña & Alternativo, paso 1; abren otros casos de uso \\ \hline
+2 & P1 Detalle de campaña & Panel "Sesiones" con una tarjeta por sesión (número, estado, título, descripción, inicio y fin) & Panel de Sesiones & CU-004-003, pasos 1 y 2 \\ \hline
+3 & P1 Detalle de campaña & Tarjeta "Nueva Sesión" & Panel de Sesiones & Paso 1 \\ \hline
+1 & P2 Crear sesión & Campos "Título" y "Descripción" & Diálogo Crear Sesión & Paso 3 \\ \hline
+2 & P2 Crear sesión & Botón "Crear sesión" & Diálogo Crear Sesión & Paso 3 \\ \hline
+3 & P2 Crear sesión & Botón "Cancelar" & Diálogo Crear Sesión & Alternativo, paso 3 \\ \hline
+1 & P3 Trasladar notas & Casillas "Notas del DM" y "Notas para Jugadores" & Diálogo Trasladar Notas & Paso 5 \\ \hline
 2 & P3 Trasladar notas & Botón "Trasladar" & Diálogo Trasladar Notas & Paso 5 \\ \hline
 3 & P3 Trasladar notas & Botón "Omitir" & Diálogo Trasladar Notas & Alternativo, paso 5 \\ \hline
-1 & P4 Planificar fechas & Botón "Agregar fecha" y selector de fecha y hora & Pantalla Planificar Fechas & Paso 7 \\ \hline
-2 & P4 Planificar fechas & Lista de propuestas con votos por jugador y totales & Pantalla Planificar Fechas & Paso 10 \\ \hline
-3 & P4 Planificar fechas & Indicador de fecha sugerida & Pantalla Planificar Fechas & Paso 10 \\ \hline
-4 & P4 Planificar fechas & Botón "Quitar" & Pantalla Planificar Fechas & Alternativo, paso 7 \\ \hline
-5 & P4 Planificar fechas & Botón "Confirmar fecha" & Pantalla Planificar Fechas & Paso 11 \\ \hline
-1 & P5 Detalle de sesión & Estado, fecha de inicio y notas & Pantalla Detalle de Sesión & CU-004-003, paso 3 \\ \hline
-2 & P5 Detalle de sesión & Botón "Iniciar sesión" & Pantalla Detalle de Sesión & Paso 13 \\ \hline
-3 & P5 Detalle de sesión & Botones "Pausar" y "Reanudar" & Pantalla Detalle de Sesión & Alternativo, después del paso 14 \\ \hline
-4 & P5 Detalle de sesión & Botón "Finalizar sesión" & Pantalla Detalle de Sesión & Paso 15 \\ \hline
-5 & P5 Detalle de sesión & Botón "Reprogramar" & Pantalla Detalle de Sesión & Alternativo, Reprogramar \\ \hline
+1 & P4 Planificar fechas & Lista de propuestas (fecha y hora) con los votos de cada jugador y los totales; la propuesta se selecciona & Diálogo Planificar Fechas & Pasos 10 y 11 \\ \hline
+2 & P4 Planificar fechas & Botón "Agregar fecha" y selector de fecha y hora & Diálogo Planificar Fechas & Paso 7 \\ \hline
+3 & P4 Planificar fechas & Botón "Quitar" de cada propuesta & Diálogo Planificar Fechas & Alternativo, paso 7 \\ \hline
+4 & P4 Planificar fechas & Indicador "Fecha sugerida" & Diálogo Planificar Fechas & Paso 10 \\ \hline
+5 & P4 Planificar fechas & Botón "Confirmar fecha" & Diálogo Planificar Fechas & Paso 11 \\ \hline
+6 & P4 Planificar fechas & Botón "X" (cerrar) & Diálogo Planificar Fechas & Alternativo, paso 7 \\ \hline
+1 & P5 Detalle de sesión & "Volver a campaña" y menú lateral & Pantalla Detalle de Sesión & Alternativo, paso 1 \\ \hline
+2 & P5 Detalle de sesión & Título, estado, fecha de inicio, descripción y paneles "Notas del DM" y "Notas para Jugadores" & Pantalla Detalle de Sesión & CU-004-003, paso 3 \\ \hline
+3 & P5 Detalle de sesión & Botón "Planificar fechas" & Pantalla Detalle de Sesión & Paso 7 \\ \hline
+4 & P5 Detalle de sesión & Botón "Iniciar" & Pantalla Detalle de Sesión & Paso 13 \\ \hline
+5 & P5 Detalle de sesión & Botones "Pausar" y "Reanudar" & Pantalla Detalle de Sesión & Alternativo, después del paso 14 \\ \hline
+6 & P5 Detalle de sesión & Botón "Finalizar" & Pantalla Detalle de Sesión & Paso 15 \\ \hline
+7 & P5 Detalle de sesión & Botón "Reprogramar" & Pantalla Detalle de Sesión & Alternativo, Reprogramar \\ \hline
 1 & P6 Reprogramar sesión & Selector de nueva fecha y hora & Diálogo Reprogramar Sesión & Alternativo, Reprogramar \\ \hline
 2 & P6 Reprogramar sesión & Botones "Guardar" y "Cancelar" & Diálogo Reprogramar Sesión & Alternativo, Reprogramar \\ \hline
 \end{longtable}}
+\figdiagh{}{regiardo_manuel/prototipos/cu-004-001-P1.png}{Prototipo P1 de CU-004-001.}{0.8}
+\figdiagh{}{regiardo_manuel/prototipos/cu-004-001-P2.png}{Prototipo P2 de CU-004-001.}{0.8}
+\figdiagh{}{regiardo_manuel/prototipos/cu-004-001-P3.png}{Prototipo P3 de CU-004-001.}{0.8}
+\figdiagh{}{regiardo_manuel/prototipos/cu-004-001-P4.png}{Prototipo P4 de CU-004-001.}{0.8}
+\figdiagh{}{regiardo_manuel/prototipos/cu-004-001-P5.png}{Prototipo P5 de CU-004-001.}{0.8}
+\figdiagh{}{regiardo_manuel/prototipos/cu-004-001-P6.png}{Prototipo P6 de CU-004-001.}{0.8}
 \figdiagh{\subparagraph{Diagrama de casos de uso}}{regiardo_manuel/uc-cu-004-001}{Diagrama de casos de uso de CU-004-001.}{0.9}
 \figdiagh{\subparagraph{Diagrama de robustez}}{regiardo_manuel/robustness-cu-004-001}{Diagrama de robustez de CU-004-001.}{0.9}
 \figdiagh{\subparagraph{Diagrama de secuencia}}{regiardo_manuel/sequence-cu-004-001}{Diagrama de secuencia de CU-004-001.}{0.9}

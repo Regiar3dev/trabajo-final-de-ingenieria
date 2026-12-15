@@ -31,33 +31,37 @@ Reglas: cada campaña tiene un único DM, su creador, que no puede removerse a s
 
 Requisitos relacionados: RF-006 a RF-016, RD-001 a RD-003, RNF-001, RNF-002, RNF-004 (ver HU-01, HU-02, HU-04). \\ \hline
 Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
-\item \textbf{DM:} pulsa "Crear campaña" en la lista de sus campañas.
+\item \textbf{DM:} pulsa "Nueva Campaña" en la lista de sus campañas.
 \item \textbf{Sistema:} muestra el formulario de creación de campaña.
-\item \textbf{DM:} ingresa nombre y descripción, elige el sistema de reglas y pulsa "Crear campaña".
+\item \textbf{DM:} ingresa nombre y descripción, elige el "RuleSet" (sistema de reglas) y pulsa "Crear Campaña".
 \item \textbf{Sistema:} crea la campaña, designa al usuario como DM, asigna el sistema de reglas base y muestra el detalle con el código de invitación.
 \item \textbf{DM:} comparte el código con sus jugadores.
 \item \textbf{Jugador:} ingresa el código de invitación.
 \item \textbf{Sistema:} agrega al jugador a la campaña.
-\item \textbf{DM:} abre el detalle de la campaña.
-\item \textbf{Sistema:} muestra el detalle completo: datos, jugadores y código de invitación.
+\item \textbf{DM:} selecciona una campaña de la lista.
+\item \textbf{Sistema:} muestra el detalle completo: datos, sistema de reglas, jugadores, código de invitación, personajes y sesiones de la campaña.
 \item \textbf{DM:} pulsa "Editar", modifica el nombre o la descripción y pulsa "Guardar".
 \item \textbf{Sistema:} guarda los cambios y los muestra.
 \end{enumerate} \\ \hline
 Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \item \textbf{Paso 3 — datos incompletos:} el sistema indica los campos faltantes y no crea la campaña.
+\item \textbf{Paso 1 — menú lateral:} el DM pulsa "Nueva Campaña" en el menú lateral y el sistema muestra el mismo formulario. Las demás opciones del menú (Home, Campañas, Personajes, Unirse a Campaña y Cerrar Sesión) abren otros casos de uso y no forman parte de este.
 \item \textbf{Paso 3 — cancelar:} el DM pulsa "Cancelar" y vuelve a la lista sin crear nada.
 \item \textbf{Paso 6 — código inválido:} el sistema informa que el código no existe y no agrega al jugador.
 \item \textbf{Paso 6 — el jugador ya pertenece a la campaña:} el sistema informa que ya forma parte.
+\item \textbf{Paso 2 — sin campañas como jugador:} el sistema muestra el mensaje "No tenés campañas como Jugador" en esa sección.
+\item \textbf{Paso 8 — eliminar desde la lista:} el DM pulsa el ícono de papelera de una campaña y el sistema muestra la confirmación de eliminación (ver Eliminar campaña).
+\item \textbf{Paso 9 — volver:} el DM pulsa "Volver" y regresa a la lista de campañas.
 \item \textbf{Paso 9 — consulta de un Jugador:} el sistema muestra una vista reducida, sin datos exclusivos del DM.
 \item \textbf{Paso 10 — cancelar:} el DM pulsa "Cancelar" y el sistema descarta los cambios.
-\item \textbf{Regenerar código:} el DM pulsa "Regenerar"; el sistema invalida el código anterior, muestra el nuevo y conserva a los jugadores ya unidos.
-\item \textbf{Remover jugador:} el DM pulsa "Remover" sobre un jugador y confirma con "Remover jugador"; el sistema lo saca de la campaña. Si el DM intenta removerse a sí mismo, el sistema lo rechaza.
+\item \textbf{Regenerar código:} el DM pulsa el ícono de regenerar junto al código; el sistema invalida el código anterior, muestra el nuevo y conserva a los jugadores ya unidos.
+\item \textbf{Remover jugador:} el DM pulsa el ícono de papelera de un jugador y confirma con "Remover jugador"; el sistema lo saca de la campaña. Si el DM intenta removerse a sí mismo, el sistema lo rechaza.
 \item \textbf{Abandonar:} un Jugador abandona la campaña y el sistema lo saca de la lista.
-\item \textbf{Eliminar campaña:} el DM pulsa "Eliminar" y confirma con "Eliminar campaña"; el sistema elimina la campaña con sus sesiones, personajes, RuleSet y bitácoras. Con "Cancelar" no se elimina nada.
+\item \textbf{Eliminar campaña:} el DM pulsa "Eliminar" (o el ícono de papelera de la lista) y confirma con "Eliminar campaña"; el sistema elimina la campaña con sus sesiones, personajes, RuleSet y bitácoras. Con "Cancelar" no se elimina nada.
 \item \textbf{Usuario sin permiso:} si el usuario no es DM de la campaña, el sistema rechaza editar, eliminar, regenerar el código o remover jugadores.
 \end{itemize} \\ \hline
 Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
-\item \textbf{Dado} un usuario autenticado, \textbf{cuando} completa nombre y sistema de reglas y pulsa "Crear campaña", \textbf{entonces} la campaña existe, el usuario es su DM y tiene un código de invitación.
+\item \textbf{Dado} un usuario autenticado, \textbf{cuando} completa nombre y sistema de reglas y pulsa "Crear Campaña", \textbf{entonces} la campaña existe, el usuario es su DM y tiene un código de invitación.
 \item \textbf{Dado} una campaña con un código vigente, \textbf{cuando} un usuario ingresa ese código, \textbf{entonces} pasa a ser jugador de la campaña.
 \item \textbf{Dado} que el DM regenera el código, \textbf{cuando} un usuario ingresa el código anterior, \textbf{entonces} el sistema lo rechaza y los jugadores ya unidos siguen en la campaña.
 \item \textbf{Dado} el DM de una campaña, \textbf{cuando} intenta removerse a sí mismo, \textbf{entonces} el sistema lo rechaza.
@@ -88,9 +92,9 @@ Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \end{itemize}
 Requisitos relacionados: RF-006, RF-007, RF-016, RD-002, RD-003. \\ \hline
 Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
-\item \textbf{Usuario:} pulsa "Crear campaña".
+\item \textbf{Usuario:} pulsa "Nueva Campaña".
 \item \textbf{Sistema:} muestra el formulario con nombre, descripción y los sistemas de reglas disponibles.
-\item \textbf{Usuario:} ingresa nombre y descripción, elige el sistema de reglas y pulsa "Crear campaña".
+\item \textbf{Usuario:} ingresa nombre y descripción, elige el "RuleSet" (sistema de reglas) y pulsa "Crear Campaña".
 \item \textbf{Sistema:} crea la campaña, designa al usuario como DM y genera su código de invitación.
 \item \textbf{Sistema:} asigna el sistema de reglas elegido y muestra el detalle de la campaña con el código.
 \end{enumerate} \\ \hline
@@ -99,10 +103,10 @@ Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \item \textbf{Paso 3 — cancelar:} el usuario pulsa "Cancelar"; el sistema vuelve a la lista de campañas sin crear nada.
 \end{itemize} \\ \hline
 Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
-\item \textbf{Dado} un usuario autenticado, \textbf{cuando} completa nombre y sistema de reglas y pulsa "Crear campaña", \textbf{entonces} la campaña existe y el usuario es su DM.
+\item \textbf{Dado} un usuario autenticado, \textbf{cuando} completa nombre y sistema de reglas y pulsa "Crear Campaña", \textbf{entonces} la campaña existe y el usuario es su DM.
 \item \textbf{Dado} dos campañas creadas, \textbf{entonces} sus códigos de invitación son distintos.
 \item \textbf{Dado} una campaña recién creada, \textbf{entonces} su sistema de reglas es el elegido y no tiene personalizaciones.
-\item \textbf{Dado} que falta el nombre, \textbf{cuando} el usuario pulsa "Crear campaña", \textbf{entonces} el sistema no la crea e indica el campo faltante.
+\item \textbf{Dado} que falta el nombre, \textbf{cuando} el usuario pulsa "Crear Campaña", \textbf{entonces} el sistema no la crea e indica el campo faltante.
 \end{itemize} \\ \hline
 \end{longtable}}
 \subparagraph{CU-002-003 -- Consultar Campañas y Detalle (caso de uso incluido)}
@@ -130,12 +134,13 @@ Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
 Requisitos relacionados: RF-012, RF-013, RNF-004. \\ \hline
 Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
 \item \textbf{Usuario:} abre la lista de campañas.
-\item \textbf{Sistema:} muestra las campañas en las que participa, con su rol en cada una.
+\item \textbf{Sistema:} muestra las campañas en dos secciones, "Campañas como DM" y "Campañas como Jugador", con el nombre, la descripción y la cantidad de jugadores y sesiones de cada una.
 \item \textbf{Usuario:} selecciona una campaña.
-\item \textbf{Sistema:} muestra el detalle de la campaña según su rol.
+\item \textbf{Sistema:} muestra el detalle de la campaña según su rol: datos, sistema de reglas, jugadores, código de invitación (solo el DM), personajes y sesiones.
 \end{enumerate} \\ \hline
 Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
-\item \textbf{Paso 2 — el usuario no participa en ninguna campaña:} el sistema informa que todavía no tiene campañas y ofrece crear una.
+\item \textbf{Paso 2 — el usuario no participa en ninguna campaña como jugador:} el sistema muestra "No tenés campañas como Jugador" en esa sección.
+\item \textbf{Paso 2 — el usuario no tiene ninguna campaña:} el sistema informa que todavía no tiene campañas y ofrece crear una con "Nueva Campaña".
 \item \textbf{Paso 4 — consulta de un jugador:} el sistema muestra una vista reducida, sin datos exclusivos del DM.
 \item \textbf{Usuario que no pertenece a la campaña:} el sistema rechaza la consulta.
 \end{itemize} \\ \hline
@@ -155,22 +160,37 @@ El prototipo es una especificación de la interfaz y no el producto final: muest
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.8cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{4.8cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|}
 \hline
 \textbf{N.º} & \textbf{Pantalla} & \textbf{Elemento} & \textbf{Frontera en el diagrama de robustez} & \textbf{Paso de la especificación} \\ \hline\endhead
-1 & P1 Mis campañas & Lista de campañas con su rol & Lista de Mis Campañas & CU-002-003, pasos 1 y 2 \\ \hline
-2 & P1 Mis campañas & Botón "Crear campaña" & Lista de Mis Campañas & Paso 1 \\ \hline
-1 & P2 Crear campaña & Campos nombre y descripción & Formulario Crear Campaña & Paso 3 \\ \hline
-2 & P2 Crear campaña & Selector de sistema de reglas & Formulario Crear Campaña & Paso 3 \\ \hline
-3 & P2 Crear campaña & Botón "Crear campaña" & Formulario Crear Campaña & Paso 3 \\ \hline
+1 & P1 Mis campañas & Menú lateral (Home, Campañas, Nueva Campaña, Personajes, Unirse a Campaña, Cerrar Sesión) & Menú Lateral & Alternativo, paso 1; las demás opciones abren otros casos de uso \\ \hline
+2 & P1 Mis campañas & Secciones "Campañas como DM" y "Campañas como Jugador" con sus tarjetas (nombre, descripción, jugadores y sesiones) & Lista de Mis Campañas & CU-002-003, pasos 1 y 2 \\ \hline
+3 & P1 Mis campañas & Mensaje "No tenés campañas como Jugador" & Lista de Mis Campañas & Alternativo, paso 2 \\ \hline
+4 & P1 Mis campañas & Botón "Nueva Campaña" & Lista de Mis Campañas & Paso 1 \\ \hline
+5 & P1 Mis campañas & Tarjeta de campaña (selección) & Lista de Mis Campañas & Paso 8 \\ \hline
+6 & P1 Mis campañas & Ícono de papelera de la tarjeta & Lista de Mis Campañas & Alternativo, paso 8 \\ \hline
+1 & P2 Crear campaña & Campos "Nombre" y "Descripción" & Formulario Crear Campaña & Paso 3 \\ \hline
+2 & P2 Crear campaña & Selector "RuleSet" (sistema de reglas) & Formulario Crear Campaña & Paso 3 \\ \hline
+3 & P2 Crear campaña & Botón "Crear Campaña" & Formulario Crear Campaña & Paso 3 \\ \hline
 4 & P2 Crear campaña & Botón "Cancelar" & Formulario Crear Campaña & Alternativo, paso 3 \\ \hline
-1 & P3 Detalle de campaña & Nombre, descripción y sistema de reglas & Detalle de Campaña & Paso 9 \\ \hline
-2 & P3 Detalle de campaña & Código de invitación y botón "Regenerar" & Panel de Código de Invitación & Paso 4; alternativo, Regenerar código \\ \hline
-3 & P3 Detalle de campaña & Lista de jugadores y botón "Remover" & Lista de Jugadores & Alternativo, Remover jugador \\ \hline
+1 & P3 Detalle de campaña & Botón "Volver" & Detalle de Campaña & Alternativo, paso 9 \\ \hline
+2 & P3 Detalle de campaña & Nombre, descripción y sistema de reglas & Detalle de Campaña & Paso 9 \\ \hline
+3 & P3 Detalle de campaña & Código de invitación e ícono de regenerar & Panel de Código de Invitación & Paso 4; alternativo, Regenerar código \\ \hline
 4 & P3 Detalle de campaña & Botón "Editar" & Detalle de Campaña & Paso 10 \\ \hline
 5 & P3 Detalle de campaña & Botón "Eliminar" & Detalle de Campaña & Alternativo, Eliminar campaña \\ \hline
-1 & P4 Editar campaña & Campos nombre y descripción & Formulario Editar Campaña & Paso 10 \\ \hline
+6 & P3 Detalle de campaña & Lista de jugadores con el ícono de papelera de cada uno & Lista de Jugadores & Alternativo, Remover jugador \\ \hline
+7 & P3 Detalle de campaña & Panel "Personajes" & Panel de Personajes & Paso 9 \\ \hline
+8 & P3 Detalle de campaña & Panel "Sesiones" & Panel de Sesiones & Paso 9 \\ \hline
+1 & P4 Editar campaña & Campos "Nombre" y "Descripción" & Formulario Editar Campaña & Paso 10 \\ \hline
 2 & P4 Editar campaña & Botones "Guardar" y "Cancelar" & Formulario Editar Campaña & Paso 10; alternativo, paso 10 \\ \hline
-1 & P5 Confirmar eliminación & Botones "Eliminar campaña" y "Cancelar" & Confirmar Eliminación & Alternativo, Eliminar campaña \\ \hline
-1 & P6 Confirmar remoción & Botones "Remover jugador" y "Cancelar" & Confirmar Remoción & Alternativo, Remover jugador \\ \hline
+1 & P5 Confirmar eliminación & Mensaje de confirmación & Confirmar Eliminación & Alternativo, Eliminar campaña \\ \hline
+2 & P5 Confirmar eliminación & Botones "Eliminar campaña" y "Cancelar" & Confirmar Eliminación & Alternativo, Eliminar campaña \\ \hline
+1 & P6 Confirmar remoción & Mensaje de confirmación con el nombre del jugador & Confirmar Remoción & Alternativo, Remover jugador \\ \hline
+2 & P6 Confirmar remoción & Botones "Remover jugador" y "Cancelar" & Confirmar Remoción & Alternativo, Remover jugador \\ \hline
 \end{longtable}}
+\figdiagh{}{regiardo_manuel/prototipos/cu-002-001-P1.png}{Prototipo P1 de CU-002-001.}{0.8}
+\figdiagh{}{regiardo_manuel/prototipos/cu-002-001-P2.png}{Prototipo P2 de CU-002-001.}{0.8}
+\figdiagh{}{regiardo_manuel/prototipos/cu-002-001-P3.png}{Prototipo P3 de CU-002-001.}{0.8}
+\figdiagh{}{regiardo_manuel/prototipos/cu-002-001-P4.png}{Prototipo P4 de CU-002-001.}{0.8}
+\figdiagh{}{regiardo_manuel/prototipos/cu-002-001-P5.png}{Prototipo P5 de CU-002-001.}{0.8}
+\figdiagh{}{regiardo_manuel/prototipos/cu-002-001-P6.png}{Prototipo P6 de CU-002-001.}{0.8}
 \figdiagh{\subparagraph{Diagrama de casos de uso}}{regiardo_manuel/uc-cu-002-001}{Diagrama de casos de uso de CU-002-001.}{0.9}
 \figdiagh{\subparagraph{Diagrama de robustez}}{regiardo_manuel/robustness-cu-002-001}{Diagrama de robustez de CU-002-001.}{0.9}
 \figdiagh{\subparagraph{Diagrama de secuencia}}{regiardo_manuel/sequence-cu-002-001}{Diagrama de secuencia de CU-002-001.}{0.9}

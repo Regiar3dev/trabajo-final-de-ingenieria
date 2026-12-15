@@ -6,7 +6,7 @@
 Objetivo & Permitir al DM obtener, durante una sesión en curso, un diálogo para un NPC no planificado a partir de pocos datos, sin frenar la partida y sin que una falla del servicio de IA afecte al resto de la aplicación. \\ \hline
 Identificación & CU-007-001 \\ \hline
 Nombre & Generar Diálogo de NPC \\ \hline
-Descripción & Durante una sesión en curso, el DM indica la raza y la clase del NPC que habla, algunos rasgos de su estado y una idea aproximada de lo que debe decir. El sistema envía esos datos, junto con el contexto de la campaña, a un servicio de generación de diálogo, que arma el contexto completo (mundo, emociones, rasgos de habla) y devuelve el texto. El DM lo lee y decide: regenerarlo, descartarlo o guardarlo como entrada general de la bitácora de la sesión. El diálogo no se guarda automáticamente. Si el servicio no responde, el sistema lo informa y el DM sigue usando la aplicación. \\ \hline
+Descripción & Durante una sesión en curso, el DM indica la raza y la clase del NPC que habla, su estado y una idea aproximada de lo que debe decir. El sistema envía esos datos, junto con el contexto de la campaña, a un servicio de generación de diálogo, que arma el contexto completo (mundo, emociones, rasgos de habla) y devuelve el texto. El DM lo lee y decide: regenerarlo, descartarlo o guardarlo como entrada general de la bitácora de la sesión. El diálogo no se guarda automáticamente. Si el servicio no responde, el sistema lo informa y el DM sigue usando la aplicación. \\ \hline
 Precondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \item El usuario está autenticado y es DM de la campaña.
 \item La sesión está en curso.
@@ -30,23 +30,23 @@ Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \end{itemize}
 Requisitos relacionados: RF-048 a RF-052, RD-015, RS-002, RS-008, RNF-006, RNF-001, RNF-002 (ver HU-12 a HU-14). \\ \hline
 Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
-\item \textbf{DM:} pulsa "Generar diálogo de NPC" desde la sesión en curso.
-\item \textbf{Sistema:} muestra el formulario de parámetros del NPC.
-\item \textbf{DM:} elige la raza y la clase del NPC, los rasgos de estado, escribe una idea aproximada del diálogo y pulsa "Generar diálogo".
+\item \textbf{DM:} pulsa el ícono de generar diálogo de NPC en el tablero de la sesión en curso.
+\item \textbf{Sistema:} muestra el diálogo de parámetros del NPC sobre el tablero.
+\item \textbf{DM:} elige la raza (mediante su imagen) y la clase del NPC, elige su estado, escribe una idea aproximada del diálogo y pulsa "Generar diálogo".
 \item \textbf{Sistema:} valida los datos y que la sesión esté en curso, y muestra que la generación está en proceso.
 \item \textbf{Sistema:} muestra el diálogo generado.
 \item \textbf{DM:} pulsa "Guardar en bitácora".
 \item \textbf{Sistema:} guarda el diálogo como entrada general de la bitácora de la sesión y lo confirma.
 \end{enumerate} \\ \hline
 Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
-\item \textbf{Paso 3 — cancelar:} el DM pulsa "Cancelar"; el sistema cierra el formulario sin generar nada.
+\item \textbf{Paso 3 — cancelar:} el DM pulsa "Cancelar"; el sistema cierra el diálogo sin generar nada.
 \item \textbf{Paso 4 — datos incompletos:} el sistema indica los campos faltantes y no solicita la generación.
 \item \textbf{Paso 4 — sesión no en curso:} el sistema informa que la sesión debe estar en curso y no genera el diálogo.
 \item \textbf{Paso 5 — el servicio de IA no responde o falla:} el sistema muestra "Servicio no disponible"; el DM puede pulsar "Reintentar" y el resto de la aplicación sigue funcionando.
 \item \textbf{Paso 6 — regenerar:} el DM pulsa "Regenerar"; el sistema genera un diálogo nuevo con los mismos parámetros y descarta el anterior.
 \item \textbf{Paso 6 — cambiar parámetros:} el DM pulsa "Cambiar parámetros", vuelve al formulario, modifica los datos y solicita una nueva generación.
 \item \textbf{Paso 6 — descartar:} el DM pulsa "Descartar"; el sistema no persiste nada.
-\item \textbf{Después del paso 7 — historial:} el DM abre el historial de diálogos y el sistema lista los diálogos guardados en la bitácora general de la sesión.
+\item \textbf{Después del paso 7 — historial:} el DM pulsa el ícono de la bitácora en el tablero y el sistema muestra "Diálogos guardados", con la lista de los diálogos guardados en la bitácora general de la sesión (raza, clase, estado, hora y texto). El DM lo cierra con la "X".
 \item \textbf{Usuario sin permiso:} si el usuario no es DM de la campaña, el sistema rechaza la operación.
 \end{itemize} \\ \hline
 Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
@@ -65,7 +65,7 @@ Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
 Objetivo & Reunir los datos mínimos que el servicio necesita para generar el diálogo de un NPC. \\ \hline
 Identificación & CU-007-002 \\ \hline
 Nombre & Definir Parámetros del NPC \\ \hline
-Descripción & El DM elige la raza y la clase del NPC que habla, indica algunos rasgos de su estado y escribe una idea aproximada de lo que debe decir. El sistema valida que los datos estén completos y que la sesión esté en curso antes de solicitar la generación. \\ \hline
+Descripción & El DM elige la raza y la clase del NPC que habla, elige su estado y escribe una idea aproximada de lo que debe decir. El sistema valida que los datos estén completos y que la sesión esté en curso antes de solicitar la generación. \\ \hline
 Precondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \item El usuario está autenticado y es DM de la campaña.
 \item La sesión está en curso.
@@ -82,8 +82,8 @@ Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
 Requisitos relacionados: RF-048, RD-015. \\ \hline
 Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
 \item \textbf{DM:} abre el formulario de parámetros del NPC.
-\item \textbf{Sistema:} muestra las opciones de raza y clase, los rasgos de estado y el campo para la idea del diálogo.
-\item \textbf{DM:} elige raza y clase, indica los rasgos de estado, escribe la idea y pulsa "Generar diálogo".
+\item \textbf{Sistema:} muestra las opciones de raza y clase, el estado y el campo para la idea del diálogo.
+\item \textbf{DM:} elige raza y clase, elige el estado, escribe la idea y pulsa "Generar diálogo".
 \item \textbf{Sistema:} valida los datos y habilita la generación.
 \end{enumerate} \\ \hline
 Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
@@ -172,7 +172,7 @@ Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \end{itemize} \\ \hline
 \end{longtable}}
 \subparagraph{Prototipo de la interfaz de usuario}
-Pantallas: P1 Generar diálogo (formulario); P2 Diálogo generado (con los estados "generando" y "servicio no disponible"); P3 Historial de diálogos. Cada elemento del prototipo se vincula con su frontera del diagrama de robustez y con su paso de la especificación.
+Pantallas: P1 Generar diálogo (diálogo sobre el tablero de la sesión en curso); P2 Diálogo generado, con los avisos "Generando…" y "Servicio no disponible"; P3 Historial de diálogos (diálogo). Los tres se muestran sobre el tablero de la sesión en curso, la pantalla "en vivo" en la que participan el DM y los jugadores, distinta del detalle de sesión. Cada elemento del prototipo se vincula con su frontera del diagrama de robustez y con su paso de la especificación.
 
 El prototipo es una especificación de la interfaz y no el producto final: muestra qué datos y controles tiene cada pantalla, no su aspecto definitivo.
 
@@ -180,21 +180,27 @@ El prototipo es una especificación de la interfaz y no el producto final: muest
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.8cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{4.8cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|}
 \hline
 \textbf{N.º} & \textbf{Pantalla} & \textbf{Elemento} & \textbf{Frontera en el diagrama de robustez} & \textbf{Paso de la especificación} \\ \hline\endhead
-1 & P1 Generar diálogo & Botón "Generar diálogo de NPC" (en la sesión) & Formulario Parámetros del NPC & Paso 1 \\ \hline
-2 & P1 Generar diálogo & Selectores de raza y clase & Formulario Parámetros del NPC & Paso 3 \\ \hline
-3 & P1 Generar diálogo & Rasgos de estado & Formulario Parámetros del NPC & Paso 3 \\ \hline
-4 & P1 Generar diálogo & Campo "Idea del diálogo" & Formulario Parámetros del NPC & Paso 3 \\ \hline
-5 & P1 Generar diálogo & Botón "Generar diálogo" & Formulario Parámetros del NPC & Paso 3 \\ \hline
-6 & P1 Generar diálogo & Botón "Cancelar" & Formulario Parámetros del NPC & Alternativo, paso 3 \\ \hline
-1 & P2 Diálogo generado & Indicador "Generando…" & Pantalla Diálogo Generado & Paso 4 \\ \hline
-2 & P2 Diálogo generado & Texto del diálogo & Pantalla Diálogo Generado & Paso 5 \\ \hline
-3 & P2 Diálogo generado & Botón "Guardar en bitácora" & Pantalla Diálogo Generado & Paso 6 \\ \hline
-4 & P2 Diálogo generado & Botón "Regenerar" & Pantalla Diálogo Generado & Alternativo, paso 6 \\ \hline
-5 & P2 Diálogo generado & Botón "Cambiar parámetros" & Pantalla Diálogo Generado & Alternativo, paso 6 \\ \hline
-6 & P2 Diálogo generado & Botón "Descartar" & Pantalla Diálogo Generado & Alternativo, paso 6 \\ \hline
-7 & P2 Diálogo generado & Aviso "Servicio no disponible" y botón "Reintentar" & Mensaje de Error del Servicio & Alternativo, paso 5 \\ \hline
-1 & P3 Historial de diálogos & Lista de diálogos guardados & Pantalla Historial de Diálogos & Alternativo, después del paso 7 \\ \hline
+1 & P1 Generar diálogo & Ícono de generar diálogo de NPC (en el tablero de la sesión) & Diálogo Parámetros del NPC & Paso 1 \\ \hline
+2 & P1 Generar diálogo & Imagen de la raza (selector de raza) & Diálogo Parámetros del NPC & Paso 3 \\ \hline
+3 & P1 Generar diálogo & Selector "Clase" & Diálogo Parámetros del NPC & Paso 3 \\ \hline
+4 & P1 Generar diálogo & Selector "Estado" & Diálogo Parámetros del NPC & Paso 3 \\ \hline
+5 & P1 Generar diálogo & Campo "Idea del diálogo" & Diálogo Parámetros del NPC & Paso 3 \\ \hline
+6 & P1 Generar diálogo & Botón "Generar diálogo" & Diálogo Parámetros del NPC & Paso 3 \\ \hline
+7 & P1 Generar diálogo & Botón "Cancelar" & Diálogo Parámetros del NPC & Alternativo, paso 3 \\ \hline
+1 & P2 Diálogo generado & Aviso "Generando…" & Diálogo Generado & Paso 4 \\ \hline
+2 & P2 Diálogo generado & Texto del diálogo generado & Diálogo Generado & Paso 5 \\ \hline
+3 & P2 Diálogo generado & Botón "Guardar en bitácora" & Diálogo Generado & Paso 6 \\ \hline
+4 & P2 Diálogo generado & Botón "Descartar" & Diálogo Generado & Alternativo, paso 6 \\ \hline
+5 & P2 Diálogo generado & Botón "Regenerar" & Diálogo Generado & Alternativo, paso 6 \\ \hline
+6 & P2 Diálogo generado & Botón "Cambiar parámetros" & Diálogo Generado & Alternativo, paso 6 \\ \hline
+7 & P2 Diálogo generado & Aviso "Servicio no disponible" y vínculo "Reintentar" & Aviso de Error del Servicio & Alternativo, paso 5 \\ \hline
+1 & P3 Historial de diálogos & Ícono de la bitácora (en el tablero) & Diálogo Historial de Diálogos & Alternativo, después del paso 7 \\ \hline
+2 & P3 Historial de diálogos & Lista de diálogos guardados (raza, clase, estado, hora y texto) & Diálogo Historial de Diálogos & Alternativo, después del paso 7 \\ \hline
+3 & P3 Historial de diálogos & Botón "X" (cerrar) & Diálogo Historial de Diálogos & Alternativo, después del paso 7 \\ \hline
 \end{longtable}}
+\figdiagh{}{regiardo_manuel/prototipos/cu-007-001-P1.png}{Prototipo P1 de CU-007-001.}{0.8}
+\figdiagh{}{regiardo_manuel/prototipos/cu-007-001-P2.png}{Prototipo P2 de CU-007-001.}{0.8}
+\figdiagh{}{regiardo_manuel/prototipos/cu-007-001-P3.png}{Prototipo P3 de CU-007-001.}{0.8}
 \figdiagh{\subparagraph{Diagrama de casos de uso}}{regiardo_manuel/uc-cu-007-001}{Diagrama de casos de uso de CU-007-001.}{0.9}
 \figdiagh{\subparagraph{Diagrama de robustez}}{regiardo_manuel/robustness-cu-007-001}{Diagrama de robustez de CU-007-001.}{0.9}
 \figdiagh{\subparagraph{Diagrama de secuencia}}{regiardo_manuel/sequence-cu-007-001}{Diagrama de secuencia de CU-007-001.}{0.9}
