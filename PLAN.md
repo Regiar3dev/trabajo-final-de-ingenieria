@@ -60,6 +60,8 @@ Objetivo: mostrar la funcionalidad prevista **sin que sea literal**: lo que no a
 - Scripts: `scripts/sync_cap10.sh` (todo el flujo), `scripts/render_diagrams.sh` y `scripts/cap10_gen.py`.
 - Cambios en archivos compartidos: `master/cuerpo.tex` incluye el Cap. 10 relativo a cada carpeta de alumno; `master/preambulo.tex` carga `longtable`, `enumitem` y `float`; Bassi tiene en su carpeta una copia de la plantilla `texto.tex` para armar su propia estructura.
 
+**Compilación local:** `scripts/build_release.sh /tmp/opencode/dist` requiere `pdflatex` y `biber` (la versión de `biber` debe coincidir con la de `biblatex`; en esta máquina, `biblatex` 3.22a y el binario `biber` 2.22 de SourceForge). El 15/12 los seis documentos compilaron sin errores.
+
 **Cómo retomar**
 1. Ver "Retomar desde otra máquina" más arriba: instalación del servidor PlantUML y flujo de trabajo actual.
 2. Editar la documentación en `documentation/legacy/` (fuente de verdad desde el 15/12/2026).
@@ -143,7 +145,8 @@ Flujo de trabajo: la documentación se edita en `documentation/legacy/` (fuente 
 - [ ] Pendiente del TFI: prototipos de RuleSets y Eventos (a mano, Manuel) y casos de prueba estructurales (10.5.7)
 - [ ] Revisión del diagrama de clases general (ilegible impreso a tamaño A4; la versión PDF es vectorial y se amplía) y de las secuencias (texto pequeño)
 - [ ] Tomás: copia de `texto.tex` en su carpeta lista para que arme su estructura con sus CU de Jugador
-- [ ] **Despliegue (nueva tarea):** el manual de despliegue es un PDF aparte que se enlaza desde el Anexo. Además, 10.5.4 debe mencionar los nodos y tecnologías y remitir a ese manual, para que el criterio "Despliegue, nodos y tecnologías documentados" tenga ubicación en Arquitectura. Contenido previsto del manual (a confirmar con Manuel, que aporta los datos reales; no inventar): Dockerfile y Makefile, contenedores LXC en Proxmox VE (backend y base de datos), NGINX como proxy inverso con reenvío de cabeceras de WebSocket, Cloudflare como DNS, variables de entorno, requisitos (SQL Server con al menos 2 GB de RAM), respaldos y continuidad (Cap. 9, 9.1), diagrama de despliegue. Fuentes ya redactadas: RE-001 a RE-005 y 10.4.5.
+- [x] 15/12: 10.5.4.6 "Nodos y Tecnologías de Despliegue" (tabla con cliente web y móvil, Cloudflare, NGINX, backend en LXC/Proxmox VE, SQL Server y servicio de diálogo), redactada solo con RE-001 a RE-005 y la arquitectura; fuente en `legacy/architecture.md` (sección 8). El criterio "Despliegue, nodos y tecnologías documentados" del informe quedó tildado (49/59).
+- [ ] **Manual de despliegue (opcional):** PDF aparte que se enlaza desde el Anexo. Contenido previsto del manual (a confirmar con Manuel, que aporta los datos reales; no inventar): Dockerfile y Makefile, contenedores LXC en Proxmox VE (backend y base de datos), NGINX como proxy inverso con reenvío de cabeceras de WebSocket, Cloudflare como DNS, variables de entorno, requisitos (SQL Server con al menos 2 GB de RAM), respaldos y continuidad (Cap. 9, 9.1), diagrama de despliegue. Fuentes ya redactadas: RE-001 a RE-005 y 10.4.5.
 
 ## Devolución de los profesores (2026-12-11) y examen del Seminario (martes 15/12)
 El examen del Seminario incluye solo los dos primeros casos de uso (Sesiones, cu_01, y Diálogo de NPC, cu_02); el testing no entra y se hace después de programar. Prioridades: (1) especificar los casos de uso incluidos, (2) diagramas de clases, (3) prototipos; los criterios de aceptación se agregan en el mismo paso que las especificaciones.
@@ -191,11 +194,13 @@ Referencias ya cargadas en el informe para Robustez, Secuencia, Clases y Patrone
 ## Fase 5 – Cap. 11, Anexos y Resumen Ejecutivo
 - [x] 15/12: Normas de calidad (11.1) redactadas en `master/11_contenido/texto.tex`, compartido por todos los documentos: modelo ISO/IEC 25010 y correspondencia con los RNF-001 a RNF-012; la referencia a las normas legales del Cap. 9 solo aparece en el TFI. Falta tu revisión.
 - [ ] **Anexos** (se presentan solo como enlaces, sin incrustar archivos; el texto del Anexo de Manuel está en `documentation/regiardo_manuel/anexos.tex`). Ya incluido: enlace al repositorio de GitHub con los archivos y los diagramas (reemplaza la frase "se adjuntan los archivos individuales"). Falta cargar los enlaces, una línea de descripción cada uno: CV de Manuel, CV de Tomás (en su `anexos.tex`), manual de despliegue (PDF aparte), manuales adicionales y copias de las normas citadas en el Cap. 9 (solo TFI). No dejar marcadores en el texto: agregar cada entrada cuando se tenga el enlace. En los `anexos.tex` no usar `\subsection*`: el modo borrador lo redefine y imprime "11.4. *"; usar un título en negrita en línea (`\noindent\textbf{...}`).
-- [ ] Bibliografía real en APA 7 (`referencias.bib`): hoy la sección Referencias tiene solo 2 entradas (Kotler y Keller; Porter). Cargar las fuentes realmente citadas (el SRD 5.1, la norma ISO/IEC 25010, las leyes del Cap. 9, etc.).
+- [x] 15/12: Bibliografía: se agregaron ISO/IEC 25010:2011 (citada en 11.1) y el SRD 5.1 (citado en el Cap. 9, solo TFI); el Seminario lista ISO, Kotler y Porter. Verificar los datos de edición (año y enlace del SRD 5.1).
+- [ ] Bibliografía: cargar las leyes del Cap. 9 (TFI) si se citan con `\parencite`.
 - [x] Resumen Ejecutivo (carpeta `master/00_resumen_ejecutivo/`, incluido en `preliminares.tex`; falta tu revisión; ver puntos a conciliar abajo)
 
 ## Fase 6 – Compilación final
-- [ ] `\borradorfalse`, sin marcadores "Pendiente de redacción"
+- [x] 15/12: Seminario de Manuel en modo final: `regiardo_manuel/main.tex` define `\newcommand{\borradorfinal}{}` antes de cargar `master/preambulo.tex` (sin ese comando el documento sigue en modo borrador, como el de Tomás). Sin marcadores "Pendiente de redacción" en el PDF.
+- [ ] Pasar el TFI de Manuel y los documentos de Tomás a modo final cuando estén completos.
 - [ ] Compilar PDFs finales: Seminario y TFI de cada alumno (la entrega parcial de Regiardo ya está en `Entrega_Parcial_Regiardo_Manuel.pdf`)
 - [ ] Revisar índice, numeración, encabezado, logos, figuras y referencias
 

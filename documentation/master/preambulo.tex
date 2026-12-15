@@ -52,10 +52,11 @@
 
 % ---------- Modo borrador ----------
 % Inserta un marcador bajo cada encabezado para que las secciones vacías
-% puedan paginarse. Poner \borradorfalse al terminar la redacción.
+% puedan paginarse. Un documento terminado define \newcommand{\borradorfinal}{} antes de cargar este archivo.
 \newif\ifborrador
 \newif\ifcapredactado
-\borradortrue
+% Un documento con \borradorfinal definido antes de cargar este archivo compila en modo final.
+\ifdefined\borradorfinal\borradorfalse\else\borradortrue\fi
 
 % ---------- Entregable ----------
 % \tfifalse: Seminario (Cap. 1-5, 2 CU). \tfitrue: Trabajo Final (Cap. 1-9, 4 CU).
