@@ -36,9 +36,9 @@ El usuario quiere iniciar una campaña nueva.
 Requisitos relacionados: RF-006, RF-007, RF-016, RD-002, RD-003.
 
 ## Escenario principal de éxito
-1. **Usuario:** pulsa "Crear campaña".
+1. **Usuario:** pulsa "Nueva Campaña".
 2. **Sistema:** muestra el formulario con nombre, descripción y los sistemas de reglas disponibles.
-3. **Usuario:** ingresa nombre y descripción, elige el sistema de reglas y pulsa "Crear campaña".
+3. **Usuario:** ingresa nombre y descripción, elige el "RuleSet" (sistema de reglas) y pulsa "Crear Campaña".
 4. **Sistema:** crea la campaña, designa al usuario como DM y genera su código de invitación.
 5. **Sistema:** asigna el sistema de reglas elegido y muestra el detalle de la campaña con el código.
 
@@ -47,7 +47,7 @@ Requisitos relacionados: RF-006, RF-007, RF-016, RD-002, RD-003.
 - **Paso 3 — cancelar:** el usuario pulsa "Cancelar"; el sistema vuelve a la lista de campañas sin crear nada.
 
 ## Criterios de aceptación
-- **Dado** un usuario autenticado, **cuando** completa nombre y sistema de reglas y pulsa "Crear campaña", **entonces** la campaña existe y el usuario es su DM.
+- **Dado** un usuario autenticado, **cuando** completa nombre y sistema de reglas y pulsa "Crear Campaña", **entonces** la campaña existe y el usuario es su DM.
 - **Dado** dos campañas creadas, **entonces** sus códigos de invitación son distintos.
 - **Dado** una campaña recién creada, **entonces** su sistema de reglas es el elegido y no tiene personalizaciones.
-- **Dado** que falta el nombre, **cuando** el usuario pulsa "Crear campaña", **entonces** el sistema no la crea e indica el campo faltante.
+- **Dado** que falta el nombre, **cuando** el usuario pulsa "Crear Campaña", **entonces** el sistema no la crea e indica el campo faltante.

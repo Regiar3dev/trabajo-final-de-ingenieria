@@ -11,12 +11,12 @@ participant "SessionRepository" as SR
 database "SQL Server" as DB
 
 == Crear sesión (CU-004-002) ==
-DM -> FE : Completa título, descripción y número de sesión
+DM -> FE : Completa título y descripción en el diálogo "Crear nueva sesión"
 FE -> SC : POST /campaigns/:campaignId/sessions
 SC -> RoleMW : valida rol DM
 RoleMW --> SC : autorizado
 SC -> SS : createSession(campaignId, data)
-SS -> SR : create(data, status = "planned")
+SS -> SR : create(data, sessionNumber = último + 1, status = "planned")
 SR -> DB : INSERT INTO Session (start_date = NULL)
 DB --> SR : sesión creada
 SS -> SR : findPrevious(campaignId, sessionNumber)
@@ -27,6 +27,7 @@ SC --> FE : 201 Created
 FE --> DM : Sesión creada; ofrece trasladar las notas anteriores
 
 == Proponer fechas (CU-004-005) ==
+DM -> FE : Pulsa "Planificar fechas" en el detalle de la sesión (diálogo "Propuesta de Fechas")
 DM -> FE : Indica fechas candidatas
 FE -> SC : POST /sessions/:id/date-proposals {proposedAt[]}
 SC -> RoleMW : valida rol DM

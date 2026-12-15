@@ -38,7 +38,7 @@ Requisitos relacionados: RF-028, RF-029, RNF-004, RD-009.
 
 ## Escenario principal de éxito
 1. **Usuario:** abre la campaña.
-2. **Sistema:** muestra la lista de sesiones con título, número, fecha y estado.
+2. **Sistema:** muestra la lista de sesiones con número, estado, título, descripción y fechas.
 3. **Usuario:** selecciona una sesión.
 4. **Sistema:** muestra el detalle de la sesión: estado, fecha de inicio y notas.
 
@@ -48,7 +48,7 @@ Requisitos relacionados: RF-028, RF-029, RNF-004, RD-009.
 - **Usuario que no pertenece a la campaña:** el sistema rechaza la consulta.
 
 ## Criterios de aceptación
-- **Dado** una campaña con sesiones, **cuando** un miembro abre la campaña, **entonces** ve cada sesión con título, número, fecha y estado.
+- **Dado** una campaña con sesiones, **cuando** un miembro abre la campaña, **entonces** ve cada sesión con número, estado, título, descripción y fechas.
 - **Dado** una sesión con notas privadas y públicas, **cuando** un jugador abre el detalle, **entonces** recibe solo las notas públicas.
 - **Dado** una sesión con notas privadas y públicas, **cuando** el DM abre el detalle, **entonces** ve ambas.
 - **Dado** un usuario que no es miembro de la campaña, **cuando** intenta consultar sus sesiones, **entonces** el sistema rechaza la consulta.

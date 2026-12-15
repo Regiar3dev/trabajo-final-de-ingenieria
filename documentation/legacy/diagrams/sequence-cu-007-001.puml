@@ -14,7 +14,7 @@ participant "SessionLogRepository" as SLR
 database "SQL Server" as DB
 
 == Definir parámetros y generar (CU-007-002, CU-007-004) ==
-DM -> FE : Indica raza, clase, rasgos de estado\ny una idea del diálogo
+DM -> FE : Indica raza, clase, estado\ny una idea del diálogo
 FE -> NDC : POST /sessions/:sessionId/npc-dialogue\n{race, class, statusPrompts[], idea}
 NDC -> RoleMW : valida rol DM en la campaña
 RoleMW --> NDC : autorizado

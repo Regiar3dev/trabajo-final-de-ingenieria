@@ -22,7 +22,7 @@ FE --> DM : Notas guardadas
 
 == Ofrecer traslado al crear una sesión (CU-004-002 + CU-008-003) ==
 DM -> FE : Crea una nueva sesión
-FE -> SC : POST /campaigns/:campaignId/sessions\n{title, sessionNumber, startDate, ...}
+FE -> SC : POST /campaigns/:campaignId/sessions\n{title, description, ...}
 SC -> SS : createSession(campaignId, data)
 SS -> DB : INSERT INTO Session (...)
 DB --> SS : Session creada

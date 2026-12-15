@@ -10,7 +10,7 @@ CU-007-002
 Definir Parámetros del NPC
 
 ## Descripción del caso de uso
-El DM elige la raza y la clase del NPC que habla, indica algunos rasgos de su estado y escribe una idea aproximada de lo que debe decir. El sistema valida que los datos estén completos y que la sesión esté en curso antes de solicitar la generación.
+El DM elige la raza y la clase del NPC que habla, elige su estado y escribe una idea aproximada de lo que debe decir. El sistema valida que los datos estén completos y que la sesión esté en curso antes de solicitar la generación.
 
 ## Precondición
 - El usuario está autenticado y es DM de la campaña.
@@ -37,8 +37,8 @@ Requisitos relacionados: RF-048, RD-015.
 
 ## Escenario principal de éxito
 1. **DM:** abre el formulario de parámetros del NPC.
-2. **Sistema:** muestra las opciones de raza y clase, los rasgos de estado y el campo para la idea del diálogo.
-3. **DM:** elige raza y clase, indica los rasgos de estado, escribe la idea y pulsa "Generar diálogo".
+2. **Sistema:** muestra las opciones de raza y clase, el estado y el campo para la idea del diálogo.
+3. **DM:** elige raza y clase, elige el estado, escribe la idea y pulsa "Generar diálogo".
 4. **Sistema:** valida los datos y habilita la generación.
 
 ## Caminos alternativos

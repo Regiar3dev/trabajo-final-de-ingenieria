@@ -2,37 +2,35 @@
 title Robustez — CU-005-001 Gestionar Eventos de Sesión
 
 skinparam shadowing false
-skinparam classAttributeIconSize 0
 skinparam linetype polyline
 left to right direction
-hide members
 
-class "DM" as DM << (A,#FFFFFF) actor >>
-class "Jugador" as Jugador << (A,#FFFFFF) actor >>
+actor "DM" as DM
+actor "Jugador" as Jugador
 
-class "P1 Formulario\nRegistrar Evento" as BReg << (B,#AEDFF7) boundary >>
-class "P1 Mensaje\nde Rechazo" as BErr << (B,#AEDFF7) boundary >>
-class "P2 Pantalla\nHistorial de Eventos" as BHist << (B,#AEDFF7) boundary >>
-class "P2 Pantalla\nBitácora de Sesión" as BBit << (B,#AEDFF7) boundary >>
-class "P3 Diálogo\nNueva Entrada" as BNueva << (B,#AEDFF7) boundary >>
-class "Ficha del Personaje\n(actualización en vivo)" as BFicha << (B,#AEDFF7) boundary >>
-class "Cliente\nreconectado" as BRec << (B,#AEDFF7) boundary >>
+boundary "P1 Formulario\nRegistrar Evento" as BReg
+boundary "P1 Mensaje\nde Rechazo" as BErr
+boundary "P2 Pantalla\nHistorial de Eventos" as BHist
+boundary "P2 Pantalla\nBitácora de Sesión" as BBit
+boundary "P3 Diálogo\nNueva Entrada" as BNueva
+boundary "Ficha del Personaje\n(actualización en vivo)" as BFicha
+boundary "Cliente\nreconectado" as BRec
 
-class "Validar Sesión\nen Curso" as CVal << (C,#FFE0A3) control >>
-class "Validar Loot\ncontra RuleSet" as CLoot << (C,#FFE0A3) control >>
-class "Aplicar Efecto\ndel Evento" as CEf << (C,#FFE0A3) control >>
-class "Registrar Evento" as CReg << (C,#FFE0A3) control >>
-class "Difundir Evento" as CDif << (C,#FFE0A3) control >>
-class "Registrar Entrada\nde Acción" as CAcc << (C,#FFE0A3) control >>
-class "Consultar Historial" as CHist << (C,#FFE0A3) control >>
-class "Gestionar Bitácora" as CBit << (C,#FFE0A3) control >>
-class "Reconstruir Estado" as CRec << (C,#FFE0A3) control >>
+control "Validar Sesión\nen Curso" as CVal
+control "Validar Loot\ncontra RuleSet" as CLoot
+control "Aplicar Efecto\ndel Evento" as CEf
+control "Registrar Evento" as CReg
+control "Difundir Evento" as CDif
+control "Registrar Entrada\nde Acción" as CAcc
+control "Consultar Historial" as CHist
+control "Gestionar Bitácora" as CBit
+control "Reconstruir Estado" as CRec
 
-class "Sesión" as ESes << (E,#C8F0C8) entity >>
-class "Evento\nde Sesión" as EEv << (E,#C8F0C8) entity >>
-class "Personaje" as EPj << (E,#C8F0C8) entity >>
-class "Entrada de\nBitácora" as ELog << (E,#C8F0C8) entity >>
-class "RuleSet\nde Campaña" as ERs << (E,#C8F0C8) entity >>
+entity "Sesión" as ESes
+entity "Evento\nde Sesión" as EEv
+entity "Personaje" as EPj
+entity "Entrada de\nBitácora" as ELog
+entity "RuleSet\nde Campaña" as ERs
 
 DM -- BReg
 DM -- BErr

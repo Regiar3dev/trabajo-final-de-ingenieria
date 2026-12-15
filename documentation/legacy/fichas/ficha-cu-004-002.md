@@ -10,7 +10,7 @@ CU-004-002
 Crear Sesión
 
 ## Descripción del caso de uso
-El DM completa el título, la descripción y el número de la sesión. El sistema la crea en estado "planificada", sin fecha de inicio, y la agrega a la lista de sesiones de la campaña. Si existe una sesión inmediatamente anterior, ofrece trasladar sus notas a la nueva.
+El DM completa el título y la descripción de la sesión; el número lo asigna el sistema. El sistema la crea en estado "planificada", sin fecha de inicio, y la agrega a la lista de sesiones de la campaña. Si existe una sesión inmediatamente anterior, ofrece trasladar sus notas a la nueva.
 
 ## Precondición
 - El usuario está autenticado y es DM de la campaña.
@@ -39,7 +39,7 @@ Requisitos relacionados: RF-022, RF-027, RD-004, RD-009, RD-010.
 ## Escenario principal de éxito
 1. **DM:** pulsa "Nueva sesión" en la lista de sesiones.
 2. **Sistema:** muestra el formulario de creación.
-3. **DM:** ingresa título, descripción y número de sesión, y pulsa "Crear sesión".
+3. **DM:** ingresa título y descripción, y pulsa "Crear sesión".
 4. **Sistema:** crea la sesión en estado "planificada", sin fecha de inicio, y la muestra en la lista.
 
 ## Caminos alternativos
@@ -49,7 +49,7 @@ Requisitos relacionados: RF-022, RF-027, RD-004, RD-009, RD-010.
 - **Usuario sin permiso:** si el usuario no es DM de la campaña, el sistema rechaza la operación.
 
 ## Criterios de aceptación
-- **Dado** un DM de la campaña, **cuando** completa título y número y pulsa "Crear sesión", **entonces** la sesión aparece en la lista como "planificada" y sin fecha de inicio.
+- **Dado** un DM de la campaña, **cuando** completa el título y pulsa "Crear sesión", **entonces** la sesión aparece en la lista como "planificada" y sin fecha de inicio.
 - **Dado** que falta el título, **cuando** el DM pulsa "Crear sesión", **entonces** el sistema no crea la sesión e indica el campo faltante.
 - **Dado** una sesión anterior con notas, **cuando** el DM elige trasladar las notas públicas, **entonces** la sesión nueva recibe solo ese texto al final de sus notas públicas.
 - **Dado** un usuario que no es DM, **cuando** intenta crear una sesión, **entonces** el sistema rechaza la operación.

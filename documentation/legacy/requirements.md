@@ -37,7 +37,7 @@ DnDManager es una aplicación web que permite a grupos de jugadores de rol de me
 - RF-021: Al crear o editar un personaje, el sistema ofrece el catálogo de razas, clases, estadísticas, traits, habilidades e ítems. Criterio de aceptación: Dada la creación de un personaje, entonces el formulario ofrece las razas, clases, habilidades e ítems del catálogo vigente.
 
 ### 2.4 Sesiones
-- RF-022: El DM crea sesiones en una campaña (título, descripción, número de sesión). La fecha de inicio es opcional al crear. Criterio de aceptación: Dado el DM, cuando crea una sesión con título y número, entonces queda en estado planificada y sin fecha de inicio.
+- RF-022: El DM crea sesiones en una campaña (título y descripción; el número lo asigna el sistema). La fecha de inicio es opcional al crear. Criterio de aceptación: Dado el DM, cuando crea una sesión con título, entonces queda en estado planificada y sin fecha de inicio.
 - RF-023: Un jugador se une o abandona una sesión como participante. Criterio de aceptación: Dado un jugador de la campaña, cuando se une a una sesión o la abandona, entonces la lista de participantes se actualiza.
 - RF-024: El DM inicia, reanuda, pausa y finaliza una sesión (`planned → ongoing → paused/completed`). Criterio de aceptación: Dada una sesión planificada, cuando el DM la inicia, la pausa, la reanuda y la finaliza, entonces el estado sigue la secuencia permitida.
 - RF-025: Al iniciar o reanudar, el sistema compara el día de la acción con `start_date`: mismo día, no modifica la fecha; día distinto, prevalece el momento real de inicio. Criterio de aceptación: Dada una sesión con fecha de inicio, cuando se inicia el mismo día, entonces la fecha no cambia; si se inicia otro día, la fecha pasa a ser el momento real.

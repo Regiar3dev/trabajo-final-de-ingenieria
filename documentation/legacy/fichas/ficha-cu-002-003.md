@@ -38,12 +38,13 @@ Requisitos relacionados: RF-012, RF-013, RNF-004.
 
 ## Escenario principal de éxito
 1. **Usuario:** abre la lista de campañas.
-2. **Sistema:** muestra las campañas en las que participa, con su rol en cada una.
+2. **Sistema:** muestra las campañas en dos secciones, "Campañas como DM" y "Campañas como Jugador", con el nombre, la descripción y la cantidad de jugadores y sesiones de cada una.
 3. **Usuario:** selecciona una campaña.
-4. **Sistema:** muestra el detalle de la campaña según su rol.
+4. **Sistema:** muestra el detalle de la campaña según su rol: datos, sistema de reglas, jugadores, código de invitación (solo el DM), personajes y sesiones.
 
 ## Caminos alternativos
-- **Paso 2 — el usuario no participa en ninguna campaña:** el sistema informa que todavía no tiene campañas y ofrece crear una.
+- **Paso 2 — el usuario no participa en ninguna campaña como jugador:** el sistema muestra "No tenés campañas como Jugador" en esa sección.
+- **Paso 2 — el usuario no tiene ninguna campaña:** el sistema informa que todavía no tiene campañas y ofrece crear una con "Nueva Campaña".
 - **Paso 4 — consulta de un jugador:** el sistema muestra una vista reducida, sin datos exclusivos del DM.
 - **Usuario que no pertenece a la campaña:** el sistema rechaza la consulta.
 
