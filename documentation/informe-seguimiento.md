@@ -1,12 +1,12 @@
 # Informe de seguimiento del Trabajo Práctico
 
-> Ubicaciones calculadas con `scripts/cap10_locations.py` sobre el PDF del TFI (146 páginas). Las páginas son las impresas (las que muestra el pie de página). Este archivo se genera desde `documentation/informe-seguimiento.tpl.md`: para cambiar un criterio o su estado, editar la plantilla y volver a generarlo.
+> Ubicaciones calculadas con `scripts/cap10_locations.py` sobre el PDF del TFI (149 páginas). Las páginas son las impresas (las que muestra el pie de página). Este archivo se genera desde `documentation/informe-seguimiento.tpl.md`: para cambiar un criterio o su estado, editar la plantilla y volver a generarlo.
 
 - **Alumno/a o equipo:** Manuel Regiardo
 - **Comisión:** SAP-TFI-2026 - Comision A
 - **Documento borrador:** [Abrir borrador](https://github.com/Regiar3dev/trabajo-final-de-ingenieria/releases/download/entrega-2026-11-17-pr4/TFI_Regiardo_Manuel.pdf) (actualizar el enlace con el release nuevo)
 - **Fecha de generación:** 15/12/2026
-- **Avance referenciado:** 48/59 criterios
+- **Avance referenciado:** 49/59 criterios
 
 ## Requerimientos
 
@@ -55,7 +55,7 @@
 |---|---|---|---|
 | ✅ Cumple | Vistas funcional, de datos y del sistema separadas | Sección | Páginas 130 a 134, sección 10.5.4. |
 | ✅ Cumple | Componentes, capas, responsabilidades e interfaces visibles | Sección | Páginas 130 a 134, sección 10.5.4. |
-| ⬜ Pendiente | Despliegue, nodos y tecnologías documentados | — | — |
+| ✅ Cumple | Despliegue, nodos y tecnologías documentados | Sección | Página 132, sección 10.5.4.6. |
 | ✅ Cumple | Decisiones justificadas por requerimientos | Sección | Páginas 130 a 132. Secciones 10.5.4.2, 10.5.4.3, 10.5.4.3.1, 10.5.4.4 y 10.5.4.5. |
 | ✅ Cumple | Calidad y testing considerados | Sección | Páginas 130 a 132. Secciones 10.5.4.2, 10.5.4.3, 10.5.4.3.1, 10.5.4.4 y 10.5.4.5. |
 

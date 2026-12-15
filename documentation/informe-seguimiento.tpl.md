@@ -55,7 +55,7 @@
 |---|---|---|---|
 | ✅ Cumple | Vistas funcional, de datos y del sistema separadas | Sección | Páginas {{P:10.5.4}} a {{PB:10.5.5}}, sección 10.5.4. |
 | ✅ Cumple | Componentes, capas, responsabilidades e interfaces visibles | Sección | Páginas {{P:10.5.4}} a {{PB:10.5.5}}, sección 10.5.4. |
-| ⬜ Pendiente | Despliegue, nodos y tecnologías documentados | — | — |
+| ✅ Cumple | Despliegue, nodos y tecnologías documentados | Sección | Página {{P:10.5.4.6}}, sección 10.5.4.6. |
 | ✅ Cumple | Decisiones justificadas por requerimientos | Sección | Páginas {{PL:10.5.4.2,10.5.4.3,10.5.4.4,10.5.4.5}}. Secciones 10.5.4.2, 10.5.4.3, 10.5.4.3.1, 10.5.4.4 y 10.5.4.5. |
 | ✅ Cumple | Calidad y testing considerados | Sección | Páginas {{PL:10.5.4.2,10.5.4.3,10.5.4.4,10.5.4.5}}. Secciones 10.5.4.2, 10.5.4.3, 10.5.4.3.1, 10.5.4.4 y 10.5.4.5. |
 

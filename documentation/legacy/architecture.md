@@ -91,3 +91,19 @@ Ver [`design-patterns.md`](./design-patterns.md) para el detalle de:
 - **Persistencia**: **SQL Server** con **Prisma** como ORM y sistema de migraciones; el acceso a datos queda encapsulado en la capa `Repository` de cada módulo.
 - **Servicio de diálogo de NPC**: servicio externo contactado por **HTTP/JSON** desde el módulo `npc-dialogue`.
 - **Tiempo real**: **WebSocket** (canal `session:{id}`) como mecanismo de entrega.
+
+## 8. Nodos y Tecnologías de Despliegue
+
+Los nodos del sistema y las tecnologías de cada uno se corresponden con los requisitos de entorno RE-001 a RE-005.
+
+| Nodo | Tecnología | Función |
+|---|---|---|
+| Cliente web (DM) | Navegador web; aplicación React | Interfaz del Director de Juego (RE-004). |
+| Cliente móvil (Jugadores) | Aplicación móvil | Interfaz de los jugadores (RE-004). |
+| Cloudflare | Proveedor de DNS | Resuelve el dominio del despliegue (RE-002). |
+| Proxy inverso | NGINX | Recibe las conexiones del dominio y las reenvía al backend, incluidas las cabeceras de actualización a WebSocket (RE-002). |
+| Backend | Contenedor LXC sobre Proxmox VE; artefacto construido con Dockerfile y Makefile | Aplicación estratificada y modularizada, con el WebSocket Gateway del módulo de sesión (RE-001). |
+| Base de datos | SQL Server en un contenedor LXC sobre Proxmox VE; al menos 2 GB de memoria | Única fuente de verdad del sistema (RE-001, RE-003). |
+| Servicio de diálogo de NPC | Servicio externo independiente; HTTP/JSON | Genera el texto del diálogo para el backend (sección 4). |
+
+El despliegue de demostración se realiza en un servidor propio con Proxmox VE. La configuración se entrega por variables de entorno y no se versionan secretos (RE-005).
