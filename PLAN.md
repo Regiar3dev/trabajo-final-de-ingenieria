@@ -1,5 +1,54 @@
 # PLAN – DNDManager: Seminario de Trabajo Final y Trabajo Final de Ingeniería
 
+## Retomar desde otra máquina (estado al 2026-12-15)
+**Rama:** `docs/revision-profesores` (publicada, todavía sin fusionar en `main`). `git clone` y `git checkout docs/revision-profesores`.
+
+**Instalación (una vez)**
+1. TeX Live con `pdflatex` y `biber` (los paquetes que carga `documentation/master/preambulo.tex`), `rsvg-convert`, `rsync`, Python 3 con Pillow (`pip install pillow`) y Docker.
+2. Servidor PlantUML: `docker run -d --name plantuml -p 8080:8080 plantuml/plantuml-server:jetty` (la próxima vez, `docker start plantuml`). Si el puerto 8080 está ocupado, usar otro puerto y definir `export PLANTUML_URL=http://localhost:8081`.
+
+**Flujo de trabajo**
+- **`documentation/legacy/` es la fuente de verdad** de la documentación (fichas, diagramas `.puml`, requisitos, arquitectura, patrones, guía de prototipos). Desde el 15/12/2026 se edita ahí y ya no se sincroniza desde `MDW/documentation` (ese repositorio es solo local y quedó congelado en su commit `c0d4884`; el contenido coincide con `legacy/`; su carpeta `drafts/` no se copió). Para traer algo de otra carpeta: `DOCS_SRC=<carpeta> scripts/sync_cap10.sh ...`.
+- `scripts/sync_cap10.sh regiardo_manuel main_tfi`: renderiza los diagramas, regenera los `.tex` generados (`cu_01..05`, `requisitos`, `indice_cu`, `glosario`, `arquitectura`, `patrones`: no editar a mano), compila el TFI y recalcula el informe de seguimiento. `scripts/build.sh regiardo_manuel main` compila el Seminario.
+- Prototipos: originales en `documentation/assets/regiardo_manuel/prototipos-sin-numerar/`; `python3 scripts/number_prototypes.py` genera los numerados de `prototipos/`, que son los que usa el PDF (los marcadores están en el script, según la columna N.º de cada ficha).
+- Los PDF (`main.pdf`, `main_tfi.pdf`) no se versionan: se compilan o se bajan del release.
+- Después de cada cambio, recalcular el informe (`python3 scripts/cap10_locations.py`).
+
+**Pendiente de mover:** el `AGENTS.md` y el `PLAN.md` del backend todavía nombran `MDW/documentation` como original; actualizarlos para que apunten a `legacy/` de este repositorio (el backend tiene cambios sin commitear: hacerlo con ellos).
+
+## Video publicitario (opcional)
+- [ ] **Guion** del video corto que promociona el proyecto (30 a 90 segundos). Manuel lo graba y lo edita antes del examen, con el formato que prefiera; no es parte del documento. Estructura sugerida: gancho (el problema de llevar la campaña en planillas y mensajes), la solución en una frase, tres funciones (campañas y sesiones con fecha votada por el grupo, diálogo de NPC generado con IA, bitácora de la sesión), cierre con llamada a la acción. Sin datos que no estén en el documento (precios, plazos, cifras).
+
+## Demo de la aplicación (código a partir del Seminario y los prototipos)
+Objetivo: mostrar la funcionalidad prevista **sin que sea literal**: lo que no aporta a la demostración se puede fijar o simular. Alcance: lo que dibujan los prototipos (Sesiones P1 a P6, Diálogo de NPC P1 a P3, sobre la base de Campañas P1 a P6).
+
+**Punto de partida (revisado el 15/12)**
+- Backend `MDW/DnDManager-backend` (rama `feat/foundation`): Express y TypeScript con **MongoDB (Mongoose) y Firebase Auth**; la documentación describe SQL Server, Prisma y JWT propio. Módulos: `auth`, `campaign`, `character`, `session`, `enemy` (solo modelo) y `event` (modelo y servicio). Sin tests, sin WebSocket y sin servicio de IA.
+- Frontend `MDW/dnd_front` (React 19, Vite, Redux Toolkit, Tailwind, react-hook-form y zod): login, registro, campañas (lista, nueva, detalle, unirse), personajes y sesiones (lista, nueva, detalle).
+- `MDW/docker-compose.yml`: MongoDB, migración, backend y frontend.
+- **Decisión a confirmar:** para la demo mantener MongoDB y Firebase. Migrar a SQL Server, Prisma y JWT propio es mucho trabajo y no se ve en la demostración. Las normas del proyecto (`AGENTS.md`) piden confirmar cambios de esquema, dependencias y desvíos respecto de la documentación.
+
+**Brechas respecto de los prototipos**
+- *Campañas (P1 a P6):*
+  - Backend: regenerar el código de invitación, remover jugador, devolver en el detalle jugadores, personajes, sesiones y sistema de reglas (fijo "D&D 5e").
+  - Frontend: lista con "Campañas como DM" y "Campañas como Jugador" con mensaje vacío, tarjeta con papelera y confirmación, detalle con los paneles Jugadores, Personajes y Sesiones, diálogos Editar, Eliminar y Remover jugador.
+- *Sesiones (P1 a P6):*
+  - Backend: trasladar notas de la sesión anterior al crear, propuestas de fechas, voto sí/no/tal vez, fecha sugerida (más "sí"; en empate, menos "no"), confirmar fecha, reanudar, reprogramar sin cambiar el estado. La creación ya asigna el número automáticamente.
+  - Frontend: panel Sesiones con la tarjeta "Nueva Sesión"; diálogos Crear sesión, Trasladar notas, Propuesta de Fechas y Reprogramar; detalle de sesión con los botones Iniciar, Pausar, Reanudar, Finalizar, Reprogramar y Planificar fechas según el estado, y los paneles de notas.
+- *Diálogo de NPC (P1 a P3):*
+  - Backend (módulo nuevo): generar (solo con la sesión en curso), guardar en la bitácora como entrada general, historial. Para la demo, respuesta fija o un prompt simple a un modelo, **sin Blackboard ni Pipes & Filters por ahora**, detrás de una interfaz para reemplazarlo después; poder simular "Servicio no disponible".
+  - Frontend: tablero de sesión (pantalla "en vivo", distinta del detalle), ícono de generar, diálogo con imagen de raza, Clase, Estado e Idea, avisos "Generando…" y de error, diálogo del texto generado con sus cuatro botones y "Diálogos guardados" con la X.
+
+**Lo que puede fijarse en la demo:** respuestas de la IA, imágenes de raza, listas cortas de razas, clases y estados, jugadores y fichas del tablero. Sin tiempo real. Se mantiene el filtrado básico por rol (un Jugador no ve lo exclusivo del DM).
+
+**Orden sugerido**
+1. Levantar el stack actual y comprobar login, campañas y sesiones.
+2. Completar Sesiones en el backend.
+3. Módulo de diálogo de NPC (versión simple).
+4. Frontend: panel, tablero y diálogos.
+5. Guion de la demostración para la defensa.
+- Normas: `AGENTS.md` del backend (commits solo si se piden; confirmar esquema, API y dependencias; pruebas por módulo; elegir Vitest o Jest al agregar la primera). Este trabajo también alimenta el testing estructural (10.5.7).
+
 ## Retomar desde aquí (estado al 2026-11-17)
 **Rama de trabajo:** `docs/cap-10-carpeta-tecnica` (creada desde `docs/capitulos-1-9`); su último commit documenta este estado.
 
@@ -12,9 +61,9 @@
 - Cambios en archivos compartidos: `master/cuerpo.tex` incluye el Cap. 10 relativo a cada carpeta de alumno; `master/preambulo.tex` carga `longtable`, `enumitem` y `float`; Bassi tiene en su carpeta una copia de la plantilla `texto.tex` para armar su propia estructura.
 
 **Cómo retomar**
-1. `docker start plantuml` (los diagramas se renderizan con el contenedor en `localhost:8080`).
-2. Editar la documentación **original** en `/mnt/almacenamiento/Repositorios/MDW/documentation` (fuera de este repositorio; desde el 11/12/2026 tiene un repositorio git **solo local**, sin remoto: commitear ahí cada cambio, y copiar la carpeta a otro disco de vez en cuando porque no hay copia en la nube); `documentation/legacy/` es solo una copia que `sync_cap10.sh` sobrescribe. Si MDW no estuviera disponible, hay que decidir si se mueve la fuente de verdad dentro de este repo antes de editar.
-3. `scripts/sync_cap10.sh regiardo_manuel main_tfi` copia MDW a `legacy/`, renderiza los diagramas, regenera los `.tex` (`cu_01..05`, `requisitos`, `indice_cu`, `glosario`, `arquitectura`, `patrones`: no editar a mano) y compila. El texto escrito a mano del Cap. 10 está en `documentation/regiardo_manuel/10_solucion_tecnologica/texto.tex` (y `anexos.tex` en la carpeta del alumno).
+1. Ver "Retomar desde otra máquina" más arriba: instalación del servidor PlantUML y flujo de trabajo actual.
+2. Editar la documentación en `documentation/legacy/` (fuente de verdad desde el 15/12/2026).
+3. `scripts/sync_cap10.sh regiardo_manuel main_tfi` renderiza los diagramas, regenera los `.tex` (`cu_01..05`, `requisitos`, `indice_cu`, `glosario`, `arquitectura`, `patrones`: no editar a mano) y compila. El texto escrito a mano del Cap. 10 está en `documentation/regiardo_manuel/10_solucion_tecnologica/texto.tex` (y `anexos.tex` en la carpeta del alumno).
 4. Antes de publicar: `scripts/build_release.sh /tmp/opencode/dist` compila los seis documentos; si alguno falla, el release no se genera.
 
 **Ficha de seguimiento y revisión:** las filas de "Cambios del autor" y la fecha de creación de cada alumno están en `documentation/<alumno>/ficha_revision.tex` (`master/preliminares.tex` lo incluye si existe; si no, las tablas quedan vacías). Para Manuel: iteraciones 0.1 (19/05/2026), 0.2 (09/06/2026), 0.5 (04/08/2026), 0.7 (13/10/2026), 0.8 (27/10/2026) y 1.0 (17/11/2026, carpeta técnica). Revisiones: Sartorio, Alejandro aprobó la 0.5 el 04/08/2026; Banega, Matias aprobó la 0.8 el 10/11/2026. Agregar una fila por cada nueva iteración o revisión.
@@ -38,7 +87,7 @@
 - Código fuente (aún incompleto):
   - Backend: `/mnt/almacenamiento/Repositorios/MDW/DnDManager-backend` (`src/modules`, `docs/architecture.puml`)
   - Frontend: `/mnt/almacenamiento/Repositorios/MDW/dnd_front` (`src/pages`, `src/api`, `src/components`)
-  - Documentación original: `/mnt/almacenamiento/Repositorios/MDW/documentation` (`documentation/legacy/` es una copia que se refresca con `scripts/sync_cap10.sh`; a 2026-11-17 coincide con la original).
+  - Documentación: `documentation/legacy/` de este repositorio es la fuente de verdad desde el 15/12/2026 (la carpeta `MDW/documentation`, solo local, quedó congelada).
 - Los diagramas de `legacy/` son de Análisis y Diseño, no derivados del código: se contrastan con el código antes de incluirlos y se marca lo no implementado.
 - Datos financieros del capítulo 8: el usuario los pegará al llegar a esa fase.
 - Herramientas: `pdflatex` y `biber` instalados. PlantUML: contenedor Docker `plantuml` (`plantuml/plantuml-server:jetty`, puerto 8080), hoy detenido; se inicia con `docker start plantuml` solo cuando se necesite.
@@ -84,7 +133,7 @@ Cap. 10 individual por alumno: `documentation/<alumno>/10_solucion_tecnologica/t
 Estructura de Manuel (según la lista de la cátedra): carátula, índice, historial, documento visión; descripción global: diagrama de dominio, índice de CU (con trazabilidad a requisitos), casos de uso (ficha + prototipo + casos de uso + robustez + secuencia), arquitectura (incluye Pipes & Filters + Blackboard como decisión arquitectónica), patrones de diseño, diagramas de clases, pruebas. No se incluyen DER, paquetes, componentes ni despliegue (despliegue = anexo opcional).
 Reglas de redacción del Cap. 10 (indicadas por Manuel el 2026-11-17; aplican a todo texto de la tesis): (1) no mencionar qué le corresponde a otra persona o a otro integrante; (2) no mencionar qué está pendiente, diferido, "TBD", ni diferencias con el código actual (es documentación, no un informe de avance); (3) el alcance (10.4.3) no menciona diagramas ni reglas de negocio: se da por sentado; (4) no aclarar que el sistema aún no está en operación. Excepción indicada por Manuel (2026-11-17): las secciones que faltan (p. ej. casos de prueba) se dejan visibles con el marcador "[Pendiente de redacción]" para que quede claro que faltan; no se mencionan los diagramas descartados. No suponer ni mencionar que se está suponiendo: ante la duda, preguntar; las referencias a otros capítulos se nombran y se establecen sin comentarios. Las fuentes (MDW) se limpiaron en ese sentido; `cap10_gen.py` quita de las tablas las filas "Diagrama" y las referencias cruzadas.
 Formato: cada caso de uso se especifica con una tabla (Objetivo, Identificación, Nombre, Descripción, Precondición, Postcondición, Actores primarios y secundarios, Eventos disparadores, Extensiones y condiciones, Escenario principal, Escenarios alternativos) seguida del prototipo y los diagramas de casos de uso, robustez y secuencia. Los diagramas más anchos que altos (relación > 1,2) se colocan en página apaisada con los márgenes normales (encabezado y numeración intactos) (macro `\figdiag` en `texto.tex`). Cada encabezado de diagrama viaja con su figura (macro `\figdiagh`) para que no queden títulos solos en una página. Los patrones de diseño se documentan uno por uno (Strategy, Decorator, Facade) con Problema, Solución, Por qué X y no Y y Comparación canónica, cada uno con su diagrama. En 10.5 hay una nota breve de que los diagramas se ajustarán a la notación estándar de cada tipo; el Anexo indica que se adjuntan los archivos individuales de cada diagrama (`regiardo_manuel/anexos.tex`). Entorno: el backend y la base de datos corren en contenedores LXC sobre Proxmox VE; solo el artefacto se construye con Dockerfile y Makefile.
-Flujo de trabajo: la documentación original está en `/mnt/almacenamiento/Repositorios/MDW/documentation`; `scripts/sync_cap10.sh [alumno] [main|main_tfi]` copia a `documentation/legacy/`, renderiza los `.puml` a PDF vectorial en `documentation/assets/<alumno>/` (`scripts/render_diagrams.sh`, requiere el contenedor `plantuml`), regenera `cu_01..04`, `requisitos`, `indice_cu`, `arquitectura` y `patrones` con `scripts/cap10_gen.py` y compila. Esos `.tex` son generados: no editar a mano.
+Flujo de trabajo: la documentación se edita en `documentation/legacy/` (fuente de verdad); `scripts/sync_cap10.sh [alumno] [main|main_tfi]` renderiza los `.puml` a PDF vectorial en `documentation/assets/<alumno>/` (`scripts/render_diagrams.sh`, requiere el servidor PlantUML), regenera `cu_01..05`, `requisitos`, `indice_cu`, `arquitectura` y `patrones` con `scripts/cap10_gen.py` y compila. Esos `.tex` son generados: no editar a mano.
 - [x] Refrescar `legacy/` desde MDW (rama `docs/cap-10-carpeta-tecnica`)
 - [x] Renderizar diagramas `.puml` a `assets/regiardo_manuel/` (PDF)
 - [x] CU de Manuel (DM): CU-004-001 Sesiones (cu_01), CU-007-001 Diálogo de NPC (cu_02), CU-006-001 RuleSets (cu_03), CU-002-001 Campañas (cu_04), CU-005-001 Gestionar Eventos de Sesión (cu_05, solo TFI); fichas, casos de uso, robustez, secuencia y clases generados
