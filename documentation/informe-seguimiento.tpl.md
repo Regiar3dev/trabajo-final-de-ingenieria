@@ -43,11 +43,11 @@
 
 | Estado | Criterio | Tipo de referencia | Ubicación en el documento |
 |---|---|---|---|
-| ⬜ Pendiente | Pantallas y estados relevantes representados | — | — |
-| ⬜ Pendiente | Cada pantalla se vincula con casos y actores | — | — |
-| ⬜ Pendiente | Controles y datos coinciden con las especificaciones | — | — |
+| ✅ Cumple | Pantallas y estados relevantes representados | Figura o diagrama | Páginas {{FP:Prototipo P}}. Figuras {{FL:Prototipo P}}. Cada pantalla y cada diálogo con sus estados (por ejemplo, "Generando…" y "Servicio no disponible") tiene su dibujo. |
+| ✅ Cumple | Cada pantalla se vincula con casos y actores | Figura o diagrama | Páginas {{FP:Prototipo P}}. Figuras {{FL:Prototipo P}}. Tabla de trazabilidad en la sección "Prototipo de la interfaz de usuario" de cada caso de uso (10.5.3.1 a 10.5.3.5). |
+| ✅ Cumple | Controles y datos coinciden con las especificaciones | Figura o diagrama | Páginas {{FP:Prototipo P}}. Figuras {{FL:Prototipo P}}. Los números del dibujo coinciden con la columna N.º de la tabla, que indica el paso de la especificación y la frontera del diagrama de robustez. |
 | ⬜ Pendiente | Prototipo revisado con usuarios | — | — |
-| ⬜ Pendiente | Se usa como especificación, no como producto final | — | — |
+| ✅ Cumple | Se usa como especificación, no como producto final | Figura o diagrama | Páginas {{FP:Prototipo P}}. Figuras {{FL:Prototipo P}}. Aclarado en el texto de la sección "Prototipo de la interfaz de usuario" de cada caso de uso. |
 
 ## Arquitectura
 

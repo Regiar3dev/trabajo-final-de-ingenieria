@@ -33,7 +33,7 @@
 \end{description}
 \subparagraph{Sesiones}
 \begin{description}[leftmargin=2.2cm,labelwidth=2cm,itemsep=2pt]
-\item[RF-022] El DM crea sesiones en una campaña (título, descripción, número de sesión). La fecha de inicio es opcional al crear. \par\textit{Criterio de aceptación:} Dado el DM, cuando crea una sesión con título y número, entonces queda en estado planificada y sin fecha de inicio.
+\item[RF-022] El DM crea sesiones en una campaña (título y descripción; el número lo asigna el sistema). La fecha de inicio es opcional al crear. \par\textit{Criterio de aceptación:} Dado el DM, cuando crea una sesión con título, entonces queda en estado planificada y sin fecha de inicio.
 \item[RF-023] Un jugador se une o abandona una sesión como participante. \par\textit{Criterio de aceptación:} Dado un jugador de la campaña, cuando se une a una sesión o la abandona, entonces la lista de participantes se actualiza.
 \item[RF-024] El DM inicia, reanuda, pausa y finaliza una sesión (\texttt{planned $\rightarrow$ ongoing $\rightarrow$ paused/\allowbreak{}completed}). \par\textit{Criterio de aceptación:} Dada una sesión planificada, cuando el DM la inicia, la pausa, la reanuda y la finaliza, entonces el estado sigue la secuencia permitida.
 \item[RF-025] Al iniciar o reanudar, el sistema compara el día de la acción con \texttt{start\_\allowbreak{}date}: mismo día, no modifica la fecha; día distinto, prevalece el momento real de inicio. \par\textit{Criterio de aceptación:} Dada una sesión con fecha de inicio, cuando se inicia el mismo día, entonces la fecha no cambia; si se inicia otro día, la fecha pasa a ser el momento real.
