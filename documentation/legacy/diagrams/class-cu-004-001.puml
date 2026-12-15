@@ -3,13 +3,20 @@ title Diagrama de Clases — CU-004-001 Gestionar Sesiones de Campaña
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 40
 hide circle
 skinparam class {
-  BackgroundColor<<Controller>> #AEDFF7
-  BackgroundColor<<Service>> #FFE0A3
-  BackgroundColor<<Repository>> #E6D5F5
   BackgroundColor<<Entity>> #C8F0C8
-  BackgroundColor<<Middleware>> #EEEEEE
+  BackgroundColor<<Service>> #FFE0A3
+  BackgroundColor<<Strategy>> #AEDFF7
+  BackgroundColor<<Decorator>> #AEDFF7
+  BackgroundColor<<Factory>> #AEDFF7
+  BackgroundColor<<Facade>> #AEDFF7
+  BackgroundColor<<Cliente>> #FFD6D6
+}
+skinparam interface {
+  BackgroundColor #E6D5F5
 }
 
 enum SessionStatus {
@@ -24,115 +31,87 @@ enum VoteAnswer {
   maybe
 }
 
-class RequireCampaignRole <<Middleware>> {
-  + handle(role: "DM" | "Player"): RequestHandler
+class Campaign <<Entity>> {
+  - id: number
+  - name: string
 }
-
-class SessionController <<Controller>> {
-  + createSession(req, res): void
-  + getSessions(req, res): void
-  + getSessionById(req, res): void
-  + joinSession(req, res): void
-  + leaveSession(req, res): void
-  + startSession(req, res): void
-  + pauseSession(req, res): void
-  + endSession(req, res): void
-  + addDateProposals(req, res): void
-  + removeDateProposal(req, res): void
-  + voteDateProposal(req, res): void
-  + getDateProposals(req, res): void
-  + confirmDate(req, res): void
-  + rescheduleSession(req, res): void
+class Session <<Entity>> {
+  - id: number
+  - sessionNumber: number
+  - title: string
+  - description: string
+  - status: SessionStatus
+  - startDate: Date [0..1]
+  - endDate: Date [0..1]
+  - notesDM: string
+  - notesPlayers: string
+}
+class DateProposal <<Entity>> {
+  - id: number
+  - proposedAt: Date
+}
+class DateVote <<Entity>> {
+  - userId: number
+  - answer: VoteAnswer
+  - votedAt: Date
+}
+class SessionParticipant <<Entity>> {
+  - userId: number
 }
 
 class SessionService <<Service>> {
-  + createSession(campaignId: number, data: CreateSessionDto): SessionCreated
-  + getSessionsByCampaign(campaignId: number): Session[]
+  + createSession(campaignId: number, data: CreateSessionDto): Session
   + getSessionById(sessionId: number, role: string): SessionView
-  + joinSession(sessionId: number, userId: number): Session
-  + leaveSession(sessionId: number, userId: number): Session
   + startSession(sessionId: number): Session
   + pauseSession(sessionId: number): Session
   + endSession(sessionId: number): Session
+  + rescheduleSession(sessionId: number, startDate: Date): Session
+  + transferNotes(targetId: number, fromId: number, fields: string[]): Session
   + addDateProposals(sessionId: number, dates: Date[]): DateProposal[]
   + removeDateProposal(sessionId: number, proposalId: number): void
   + voteDateProposal(proposalId: number, userId: number, answer: VoteAnswer): DateVote
   + getDateProposals(sessionId: number): ProposalsResult
   + confirmDate(sessionId: number, proposalId: number): Session
-  + rescheduleSession(sessionId: number, startDate: Date): Session
   - isSameDay(a: Date, b: Date): boolean
 }
-
 class DateSuggestionPolicy <<Service>> {
   + suggest(proposals: ProposalWithVotes[]): number | null
 }
-note bottom of DateSuggestionPolicy
-  Más votos "sí"; desempate por menos "no";
-  si persiste, no sugiere (null). Función pura:
-  base del caso de prueba estructural.
-end note
-
-class SessionRepository <<Repository>> {
-  + create(data, status: SessionStatus): Session
+interface ISessionRepository {
   + findById(id: number): Session
-  + findByCampaign(campaignId: number): Session[]
   + findPrevious(campaignId: number, sessionNumber: number): Session
-  + updateStatus(id: number, status: SessionStatus, startDate?: Date): Session
-  + setStartDate(id: number, date: Date): Session
-  + addParticipant(sessionId: number, userId: number): void
-  + removeParticipant(sessionId: number, userId: number): void
-  + createProposals(sessionId: number, dates: Date[]): DateProposal[]
+  + save(session: Session): Session
+  + saveProposal(proposal: DateProposal): DateProposal
   + deleteProposal(proposalId: number): void
+  + upsertVote(proposalId: number, vote: DateVote): void
   + findProposalsWithVotes(sessionId: number): ProposalWithVotes[]
-  + upsertVote(proposalId: number, userId: number, answer: VoteAnswer): DateVote
 }
 
-class Session <<Entity>> {
-  id: number
-  campaignId: number
-  sessionNumber: number
-  title: string
-  description: string
-  status: SessionStatus
-  startDate: Date [0..1]
-  endDate: Date [0..1]
-  notesDM: string
-  notesPlayers: string
-}
-class DateProposal <<Entity>> {
-  id: number
-  sessionId: number
-  proposedAt: Date
-}
-class DateVote <<Entity>> {
-  proposalId: number
-  userId: number
-  answer: VoteAnswer
-  votedAt: Date
-}
-class SessionParticipant <<Entity>> {
-  sessionId: number
-  userId: number
-}
-
-SessionController ..> RequireCampaignRole : protegido por
-SessionController --> SessionService
-SessionService --> SessionRepository
-SessionService ..> DateSuggestionPolicy : usa
-SessionRepository ..> Session
-SessionRepository ..> DateProposal
-SessionRepository ..> DateVote
+Campaign "1" *-- "0..*" Session
 Session "1" *-- "0..*" DateProposal
 DateProposal "1" *-- "0..*" DateVote
 Session "1" *-- "0..*" SessionParticipant
 Session ..> SessionStatus
 DateVote ..> VoteAnswer
+SessionService --> ISessionRepository
+SessionService ..> DateSuggestionPolicy : usa
+SessionService ..> Session : gestiona
+
+note bottom of ISessionRepository
+  Interfaz: oculta el motor y la estructura de
+  persistencia (su secreto); el servicio solo
+  conoce las operaciones del dominio.
+end note
+
+note bottom of DateSuggestionPolicy
+  Más votos "sí"; desempate por menos "no";
+  si persiste el empate no sugiere (null).
+end note
 
 note bottom of SessionService
-  startSession / pauseSession: al iniciar o reanudar compara el día con
-  startDate (zona horaria del servidor); si difiere, prevalece el momento
-  real. voteDateProposal rechaza el voto si la fecha ya fue confirmada.
-  getSessionById oculta notesDM al Jugador.
+  Iniciar o reanudar compara el día con la fecha de inicio
+  (zona horaria del servidor); si difiere, prevalece el
+  momento real. Votar se rechaza si la fecha está confirmada.
 end note
 
 @enduml

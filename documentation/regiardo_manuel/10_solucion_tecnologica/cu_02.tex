@@ -6,10 +6,10 @@
 Objetivo & Permitir al DM obtener, durante una sesión en curso, un diálogo para un NPC no planificado a partir de pocos datos, sin frenar la partida y sin que una falla del servicio de IA afecte al resto de la aplicación. \\ \hline
 Identificación & CU-007-001 \\ \hline
 Nombre & Generar Diálogo de NPC \\ \hline
-Descripción & Durante una sesión en curso, el DM indica la raza y la clase del NPC que habla, algunos rasgos de su estado y una idea aproximada de lo que debe decir. El sistema envía esos datos, junto con el contexto de la campaña, a un servicio de generación de diálogo, que arma el contexto completo (mundo, emociones, rasgos de habla) y devuelve el texto. El DM lo lee y decide: regenerarlo, descartarlo o guardarlo como entrada general de la bitácora de la sesión. El diálogo no se guarda automáticamente. Si el servicio no responde, el sistema lo informa y el DM sigue usando la aplicación. \\ \hline
+Descripción & Durante una sesión en curso, el DM indica la raza y la clase del NPC que habla, su estado y una idea aproximada de lo que debe decir. El sistema envía esos datos, junto con el contexto de la campaña, a un servicio de generación de diálogo, que arma el contexto completo (mundo, emociones, rasgos de habla) y devuelve el texto. El DM lo lee y decide: regenerarlo, descartarlo o guardarlo como entrada general de la bitácora de la sesión. El diálogo no se guarda automáticamente. Si el servicio no responde, el sistema lo informa y el DM sigue usando la aplicación. \\ \hline
 Precondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \item El usuario está autenticado y es DM de la campaña.
-\item La sesión está en curso (\texttt{ongoing}).
+\item La sesión está en curso.
 \end{itemize} \\ \hline
 Postcondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \item El DM tiene el diálogo generado en pantalla, o un aviso de que el servicio no está disponible.
@@ -30,28 +30,177 @@ Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
 \end{itemize}
 Requisitos relacionados: RF-048 a RF-052, RD-015, RS-002, RS-008, RNF-006, RNF-001, RNF-002 (ver HU-12 a HU-14). \\ \hline
 Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
-\item \textbf{DM:} solicita generar un diálogo de NPC.
-\item \textbf{Sistema:} muestra el formulario de parámetros.
-\item \textbf{DM:} ingresa la raza y la clase del NPC, los rasgos de estado y una idea aproximada del diálogo.
+\item \textbf{DM:} pulsa el ícono de generar diálogo de NPC en el tablero de la sesión en curso.
+\item \textbf{Sistema:} muestra el diálogo de parámetros del NPC sobre el tablero.
+\item \textbf{DM:} elige la raza (mediante su imagen) y la clase del NPC, elige su estado, escribe una idea aproximada del diálogo y pulsa "Generar diálogo".
 \item \textbf{Sistema:} valida los datos y que la sesión esté en curso, y muestra que la generación está en proceso.
 \item \textbf{Sistema:} muestra el diálogo generado.
-\item \textbf{DM:} lee el diálogo y elige guardarlo en la bitácora.
+\item \textbf{DM:} pulsa "Guardar en bitácora".
 \item \textbf{Sistema:} guarda el diálogo como entrada general de la bitácora de la sesión y lo confirma.
 \end{enumerate} \\ \hline
 Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Paso 3 — cancelar:} el DM pulsa "Cancelar"; el sistema cierra el diálogo sin generar nada.
 \item \textbf{Paso 4 — datos incompletos:} el sistema indica los campos faltantes y no solicita la generación.
 \item \textbf{Paso 4 — sesión no en curso:} el sistema informa que la sesión debe estar en curso y no genera el diálogo.
-\item \textbf{Paso 5 — el servicio de IA no responde o falla:} el sistema informa que la generación no está disponible; el DM puede reintentar y el resto de la aplicación sigue funcionando.
-\item \textbf{Paso 6 — regenerar:} el DM pide otro diálogo; el sistema genera uno nuevo con los mismos parámetros y descarta el anterior.
-\item \textbf{Paso 6 — descartar:} el DM no guarda el diálogo; el sistema no persiste nada.
-\item \textbf{Paso 6 — cambiar parámetros:} el DM vuelve al formulario, modifica los datos y solicita una nueva generación.
-\item \textbf{Después del paso 7 — historial:} el DM abre el historial y el sistema lista los diálogos guardados en la bitácora general de la sesión.
+\item \textbf{Paso 5 — el servicio de IA no responde o falla:} el sistema muestra "Servicio no disponible"; el DM puede pulsar "Reintentar" y el resto de la aplicación sigue funcionando.
+\item \textbf{Paso 6 — regenerar:} el DM pulsa "Regenerar"; el sistema genera un diálogo nuevo con los mismos parámetros y descarta el anterior.
+\item \textbf{Paso 6 — cambiar parámetros:} el DM pulsa "Cambiar parámetros", vuelve al formulario, modifica los datos y solicita una nueva generación.
+\item \textbf{Paso 6 — descartar:} el DM pulsa "Descartar"; el sistema no persiste nada.
+\item \textbf{Después del paso 7 — historial:} el DM pulsa el ícono de la bitácora en el tablero y el sistema muestra "Diálogos guardados", con la lista de los diálogos guardados en la bitácora general de la sesión (raza, clase, estado, hora y texto). El DM lo cierra con la "X".
 \item \textbf{Usuario sin permiso:} si el usuario no es DM de la campaña, el sistema rechaza la operación.
+\end{itemize} \\ \hline
+Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Dado} una sesión en curso, \textbf{cuando} el DM completa raza, clase e idea y pulsa "Generar diálogo", \textbf{entonces} ve un texto de diálogo generado.
+\item \textbf{Dado} una sesión que no está en curso, \textbf{cuando} el DM solicita un diálogo, \textbf{entonces} el sistema lo rechaza e informa el motivo.
+\item \textbf{Dado} que el servicio de IA no responde, \textbf{cuando} el DM solicita un diálogo, \textbf{entonces} ve el aviso "Servicio no disponible" y puede seguir usando la aplicación.
+\item \textbf{Dado} un diálogo generado, \textbf{cuando} el DM pulsa "Descartar", \textbf{entonces} no queda ninguna entrada en la bitácora.
+\item \textbf{Dado} un diálogo generado, \textbf{cuando} el DM pulsa "Guardar en bitácora", \textbf{entonces} existe una entrada general nueva con ese texto.
+\item \textbf{Dado} un usuario que no es DM, \textbf{cuando} intenta generar un diálogo, \textbf{entonces} el sistema rechaza la operación.
+\end{itemize} \\ \hline
+\end{longtable}}
+\subparagraph{CU-007-002 -- Definir Parámetros del NPC (caso de uso incluido)}
+{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|>{\raggedright\arraybackslash\bfseries}p{3.2cm}|>{\raggedright\arraybackslash}p{11.9cm}|}
+\hline
+Objetivo & Reunir los datos mínimos que el servicio necesita para generar el diálogo de un NPC. \\ \hline
+Identificación & CU-007-002 \\ \hline
+Nombre & Definir Parámetros del NPC \\ \hline
+Descripción & El DM elige la raza y la clase del NPC que habla, elige su estado y escribe una idea aproximada de lo que debe decir. El sistema valida que los datos estén completos y que la sesión esté en curso antes de solicitar la generación. \\ \hline
+Precondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item El usuario está autenticado y es DM de la campaña.
+\item La sesión está en curso.
+\end{itemize} \\ \hline
+Postcondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item Los parámetros del NPC quedan validados y listos para solicitar la generación.
+\end{itemize} \\ \hline
+Actores primarios & DM \\ \hline
+Actores secundarios & Ninguno. \\ \hline
+Eventos disparadores & El DM necesita diálogo para un NPC no planificado. \\ \hline
+Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{incluido por}: CU-007-001 Generar Diálogo de NPC. Siempre, antes de generar
+\end{itemize}
+Requisitos relacionados: RF-048, RD-015. \\ \hline
+Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item \textbf{DM:} abre el formulario de parámetros del NPC.
+\item \textbf{Sistema:} muestra las opciones de raza y clase, el estado y el campo para la idea del diálogo.
+\item \textbf{DM:} elige raza y clase, elige el estado, escribe la idea y pulsa "Generar diálogo".
+\item \textbf{Sistema:} valida los datos y habilita la generación.
+\end{enumerate} \\ \hline
+Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Paso 4 — datos incompletos:} el sistema indica los campos faltantes y no continúa.
+\item \textbf{Paso 4 — sesión no en curso:} el sistema informa que la sesión debe estar en curso y no continúa.
+\item \textbf{Paso 3 — cancelar:} el DM pulsa "Cancelar"; el sistema cierra el formulario.
+\end{itemize} \\ \hline
+Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Dado} un formulario con raza, clase e idea completos, \textbf{cuando} el DM pulsa "Generar diálogo", \textbf{entonces} el sistema acepta los parámetros.
+\item \textbf{Dado} un formulario sin la idea del diálogo, \textbf{cuando} el DM pulsa "Generar diálogo", \textbf{entonces} el sistema indica el campo faltante.
+\item \textbf{Dado} una sesión que no está en curso, \textbf{cuando} el DM intenta generar, \textbf{entonces} el sistema lo rechaza e informa el motivo.
+\end{itemize} \\ \hline
+\end{longtable}}
+\subparagraph{CU-007-003 -- Construir Prompt (Blackboard) (caso de uso incluido)}
+{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|>{\raggedright\arraybackslash\bfseries}p{3.2cm}|>{\raggedright\arraybackslash}p{11.9cm}|}
+\hline
+Objetivo & Armar un prompt completo a partir de información de distintas fuentes antes de consultar al modelo de IA. \\ \hline
+Identificación & CU-007-003 \\ \hline
+Nombre & Construir Prompt (Blackboard) \\ \hline
+Descripción & El servicio de diálogo recibe los parámetros del NPC y el contexto de la campaña. Varias fuentes de conocimiento (tono de la campaña, datos del NPC, escena de la sesión y reglas activas) aportan su información a una pizarra compartida. Un controlador decide cuándo la información reunida alcanza y ensambla el prompt final. \\ \hline
+Precondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item El servicio recibió una solicitud con los parámetros del NPC y el contexto de la campaña.
+\end{itemize} \\ \hline
+Postcondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item Existe un prompt completo listo para enviarse al modelo de IA.
+\end{itemize} \\ \hline
+Actores primarios & Servicio de Generación de Diálogo \\ \hline
+Actores secundarios & Ninguno. \\ \hline
+Eventos disparadores & El servicio recibe una solicitud de generación. \\ \hline
+Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{incluido por}: CU-007-001 Generar Diálogo de NPC. Lo realiza el servicio externo
+\end{itemize}
+Requisitos relacionados: RS-002, RS-008. \\ \hline
+Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item \textbf{Servicio:} recibe los parámetros del NPC y el contexto de la campaña.
+\item \textbf{Servicio:} cada fuente de conocimiento aporta su información a la pizarra compartida.
+\item \textbf{Servicio:} el controlador verifica que la información reunida alcance y ensambla el prompt.
+\item \textbf{Servicio:} entrega el prompt para la siguiente etapa.
+\end{enumerate} \\ \hline
+Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Paso 2 — una fuente no aporta información:} el controlador ensambla el prompt con la información de las fuentes restantes.
+\item \textbf{Paso 3 — información insuficiente:} el controlador solicita más aportes a las fuentes antes de ensamblar el prompt.
+\end{itemize} \\ \hline
+Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Dado} los parámetros de un NPC y el contexto de la campaña, \textbf{cuando} el servicio construye el prompt, \textbf{entonces} el prompt incluye los datos del NPC, el tono de la campaña y la escena de la sesión.
+\item \textbf{Dado} que una fuente no aporta información, \textbf{cuando} el servicio construye el prompt, \textbf{entonces} igualmente entrega un prompt con las demás fuentes.
+\end{itemize} \\ \hline
+\end{longtable}}
+\subparagraph{CU-007-004 -- Solicitar Generación al Servicio de IA (caso de uso incluido)}
+{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|>{\raggedright\arraybackslash\bfseries}p{3.2cm}|>{\raggedright\arraybackslash}p{11.9cm}|}
+\hline
+Objetivo & Obtener el texto del diálogo a partir del prompt ya construido, ocultando qué proveedor de IA se utiliza. \\ \hline
+Identificación & CU-007-004 \\ \hline
+Nombre & Solicitar Generación al Servicio de IA \\ \hline
+Descripción & Con el prompt ya armado, el servicio invoca al proveedor de IA activo a través de una interfaz única, recibe el texto generado, lo valida y lo formatea, y lo devuelve al backend. El backend no conoce qué proveedor respondió. \\ \hline
+Precondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item Existe un prompt completo.
+\end{itemize} \\ \hline
+Postcondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item El backend recibe el texto del diálogo, o un aviso de que la generación no está disponible.
+\end{itemize} \\ \hline
+Actores primarios & Servicio de Generación de Diálogo \\ \hline
+Actores secundarios & Proveedor de IA. \\ \hline
+Eventos disparadores & El servicio dispone del prompt ya construido. \\ \hline
+Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{incluido por}: CU-007-001 Generar Diálogo de NPC. Siempre
+\item \textbf{extend}: CU-007-008 Manejar Falla del Servicio de IA. El proveedor no responde o falla
+\end{itemize}
+Requisitos relacionados: RS-002, RS-008, RNF-006. \\ \hline
+Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item \textbf{Servicio:} envía el prompt al proveedor de IA activo.
+\item \textbf{Proveedor de IA:} devuelve el texto generado.
+\item \textbf{Servicio:} valida y da formato al texto.
+\item \textbf{Servicio:} devuelve el diálogo al backend.
+\end{enumerate} \\ \hline
+Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Paso 2 — el proveedor no responde o falla:} el servicio informa la falla al backend, que la maneja según CU-007-008.
+\item \textbf{Paso 3 — respuesta inválida:} el servicio la descarta e informa la falla al backend.
+\end{itemize} \\ \hline
+Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Dado} un prompt completo y un proveedor disponible, \textbf{cuando} el servicio solicita la generación, \textbf{entonces} el backend recibe un texto de diálogo.
+\item \textbf{Dado} que el proveedor no responde dentro del tiempo de espera, \textbf{cuando} el servicio solicita la generación, \textbf{entonces} el backend recibe un aviso de falla en lugar del texto.
+\item \textbf{Dado} que cambia el proveedor activo, \textbf{cuando} el servicio solicita la generación, \textbf{entonces} el backend no necesita ninguna modificación.
 \end{itemize} \\ \hline
 \end{longtable}}
 \subparagraph{Prototipo de la interfaz de usuario}
-Pantallas: Formulario de parámetros (raza, clase, rasgos de estado, idea); Resultado (texto generado y botones Guardar, Regenerar, Descartar); Historial de diálogos; mensaje de servicio no disponible.
+Pantallas: P1 Generar diálogo (diálogo sobre el tablero de la sesión en curso); P2 Diálogo generado, con los avisos "Generando…" y "Servicio no disponible"; P3 Historial de diálogos (diálogo). Los tres se muestran sobre el tablero de la sesión en curso, la pantalla "en vivo" en la que participan el DM y los jugadores, distinta del detalle de sesión. Cada elemento del prototipo se vincula con su frontera del diagrama de robustez y con su paso de la especificación.
 
+El prototipo es una especificación de la interfaz y no el producto final: muestra qué datos y controles tiene cada pantalla, no su aspecto definitivo.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.8cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{4.8cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|}
+\hline
+\textbf{N.º} & \textbf{Pantalla} & \textbf{Elemento} & \textbf{Frontera en el diagrama de robustez} & \textbf{Paso de la especificación} \\ \hline\endhead
+1 & P1 Generar diálogo & Ícono de generar diálogo de NPC (en el tablero de la sesión) & Diálogo Parámetros del NPC & Paso 1 \\ \hline
+2 & P1 Generar diálogo & Imagen de la raza (selector de raza) & Diálogo Parámetros del NPC & Paso 3 \\ \hline
+3 & P1 Generar diálogo & Selector "Clase" & Diálogo Parámetros del NPC & Paso 3 \\ \hline
+4 & P1 Generar diálogo & Selector "Estado" & Diálogo Parámetros del NPC & Paso 3 \\ \hline
+5 & P1 Generar diálogo & Campo "Idea del diálogo" & Diálogo Parámetros del NPC & Paso 3 \\ \hline
+6 & P1 Generar diálogo & Botón "Generar diálogo" & Diálogo Parámetros del NPC & Paso 3 \\ \hline
+7 & P1 Generar diálogo & Botón "Cancelar" & Diálogo Parámetros del NPC & Alternativo, paso 3 \\ \hline
+1 & P2 Diálogo generado & Aviso "Generando…" & Diálogo Generado & Paso 4 \\ \hline
+2 & P2 Diálogo generado & Texto del diálogo generado & Diálogo Generado & Paso 5 \\ \hline
+3 & P2 Diálogo generado & Botón "Guardar en bitácora" & Diálogo Generado & Paso 6 \\ \hline
+4 & P2 Diálogo generado & Botón "Descartar" & Diálogo Generado & Alternativo, paso 6 \\ \hline
+5 & P2 Diálogo generado & Botón "Regenerar" & Diálogo Generado & Alternativo, paso 6 \\ \hline
+6 & P2 Diálogo generado & Botón "Cambiar parámetros" & Diálogo Generado & Alternativo, paso 6 \\ \hline
+7 & P2 Diálogo generado & Aviso "Servicio no disponible" y vínculo "Reintentar" & Aviso de Error del Servicio & Alternativo, paso 5 \\ \hline
+1 & P3 Historial de diálogos & Ícono de la bitácora (en el tablero) & Diálogo Historial de Diálogos & Alternativo, después del paso 7 \\ \hline
+2 & P3 Historial de diálogos & Lista de diálogos guardados (raza, clase, estado, hora y texto) & Diálogo Historial de Diálogos & Alternativo, después del paso 7 \\ \hline
+3 & P3 Historial de diálogos & Botón "X" (cerrar) & Diálogo Historial de Diálogos & Alternativo, después del paso 7 \\ \hline
+\end{longtable}}
+\figdiagh{}{regiardo_manuel/prototipos/cu-007-001-P1.png}{Prototipo P1 de CU-007-001.}{0.8}
+\figdiagh{}{regiardo_manuel/prototipos/cu-007-001-P2.png}{Prototipo P2 de CU-007-001.}{0.8}
+\figdiagh{}{regiardo_manuel/prototipos/cu-007-001-P3.png}{Prototipo P3 de CU-007-001.}{0.8}
 \figdiagh{\subparagraph{Diagrama de casos de uso}}{regiardo_manuel/uc-cu-007-001}{Diagrama de casos de uso de CU-007-001.}{0.9}
 \figdiagh{\subparagraph{Diagrama de robustez}}{regiardo_manuel/robustness-cu-007-001}{Diagrama de robustez de CU-007-001.}{0.9}
 \figdiagh{\subparagraph{Diagrama de secuencia}}{regiardo_manuel/sequence-cu-007-001}{Diagrama de secuencia de CU-007-001.}{0.9}

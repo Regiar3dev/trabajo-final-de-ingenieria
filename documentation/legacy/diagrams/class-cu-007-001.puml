@@ -3,94 +3,122 @@ title Diagrama de Clases — CU-007-001 Generar Diálogo de NPC
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 40
 hide circle
 skinparam class {
-  BackgroundColor<<Controller>> #AEDFF7
-  BackgroundColor<<Service>> #FFE0A3
-  BackgroundColor<<Repository>> #E6D5F5
   BackgroundColor<<Entity>> #C8F0C8
-  BackgroundColor<<Middleware>> #EEEEEE
+  BackgroundColor<<Service>> #FFE0A3
+  BackgroundColor<<Strategy>> #AEDFF7
+  BackgroundColor<<Decorator>> #AEDFF7
+  BackgroundColor<<Factory>> #AEDFF7
+  BackgroundColor<<Facade>> #AEDFF7
+  BackgroundColor<<Cliente>> #FFD6D6
+}
+skinparam interface {
+  BackgroundColor #E6D5F5
 }
 
-class RequireCampaignRole <<Middleware>> {
-  + handle(role: "DM" | "Player"): RequestHandler
+class Session <<Entity>> {
+  - id: number
+  - status: SessionStatus
 }
-class NpcDialogueController <<Controller>> {
-  + generateDialogue(req, res): void
+abstract class SessionLogEntry <<Entity>> {
+  - id: number
+  - message: string
+  - createdAt: Date
 }
+class GeneralEntry <<Entity>> {
+}
+class CombatEntry <<Entity>> {
+}
+class ActionEntry <<Entity>> {
+  - sourceEventId: number
+}
+
+class NpcParams {
+  - race: string
+  - class: string
+  - statusPrompts: string[]
+  - idea: string
+}
+class DialogueContext {
+  - campaignName: string
+  - ruleSystem: string
+  - sessionSummary: string
+}
+
 class NpcDialogueService <<Service>> {
   + generateDialogue(sessionId: number, params: NpcParams): string
+  + saveToLog(sessionId: number, text: string): GeneralEntry
+  + getSavedDialogues(sessionId: number): GeneralEntry[]
   - buildContext(session: Session): DialogueContext
 }
-class AiDialogueClient {
+interface IDialogueGenerator {
+  + generate(context: DialogueContext, params: NpcParams): string
+}
+class HttpDialogueClient <<Cliente>> {
   - baseUrl: string
   - timeoutMs: number
   + generate(context: DialogueContext, params: NpcParams): string
 }
-note bottom of AiDialogueClient
-  Cliente HTTP/JSON del servicio externo.
-  Traduce errores y tiempos de espera a
-  AiServiceUnavailable.
-end note
-class AiServiceUnavailable <<Exception>> {
+class AiServiceUnavailable {
   + message: string
 }
-
-class SessionLogService <<Service>> {
-  + addSessionLog(sessionId: number, type: string, message: string): SessionLog
-  + getSessionLogs(sessionId: number, type?: string): SessionLog[]
-}
-class SessionLogRepository <<Repository>> {
-  + create(sessionId: number, type: string, message: string): SessionLog
-  + findBySession(sessionId: number, type?: string): SessionLog[]
-}
-class SessionRepository <<Repository>> {
-  + findById(id: number): Session
+interface ISessionLogRepository {
+  + save(entry: SessionLogEntry): SessionLogEntry
+  + findBySession(sessionId: number, type?: string): SessionLogEntry[]
 }
 
-class NpcParams {
-  race: string
-  class: string
-  statusPrompts: string[]
-  idea: string
+class AiProviderFacade <<Facade>> {
+  + generateCompletion(prompt: string, options: GenerationOptions): string
 }
-class DialogueContext {
-  campaignName: string
-  ruleSystem: string
-  sessionSummary: string
+interface ILlmClient {
+  + complete(prompt: string, options: GenerationOptions): string
 }
-class Session <<Entity>> {
-  id: number
-  status: string
-  campaignId: number
+class OpenAiClient {
+  - apiKey: string
+  - model: string
 }
-class SessionLog <<Entity>> {
-  id: number
-  sessionId: number
-  type: "combat" | "general" | "action"
-  message: string
-  createdAt: Date
+class LocalLlmClient {
+  - endpoint: string
+}
+class AiProviderConfig {
+  + activeProvider: string
 }
 
-class "Servicio de Diálogo (externo)\nPipes & Filters + Blackboard" as Ext <<Sistema externo>>
+Session "1" *-- "0..*" SessionLogEntry
+SessionLogEntry <|-- GeneralEntry
+SessionLogEntry <|-- CombatEntry
+SessionLogEntry <|-- ActionEntry
 
-NpcDialogueController ..> RequireCampaignRole : protegido por
-NpcDialogueController --> NpcDialogueService
-NpcDialogueController --> SessionLogService : guardar / historial
-NpcDialogueService --> AiDialogueClient
-NpcDialogueService --> SessionRepository : sesión y campaña
+NpcDialogueService --> IDialogueGenerator
+NpcDialogueService --> ISessionLogRepository
 NpcDialogueService ..> NpcParams
 NpcDialogueService ..> DialogueContext
-AiDialogueClient ..> Ext : HTTP/JSON
-AiDialogueClient ..> AiServiceUnavailable : lanza
-SessionLogService --> SessionLogRepository
-SessionLogRepository ..> SessionLog
-Session "1" *-- "0..*" SessionLog
+IDialogueGenerator <|.. HttpDialogueClient
+HttpDialogueClient ..> AiServiceUnavailable : lanza
+HttpDialogueClient ..> AiProviderFacade : HTTP/JSON (servicio externo)
+
+AiProviderFacade --> ILlmClient : proveedor activo
+AiProviderFacade ..> AiProviderConfig : consulta
+ILlmClient <|.. OpenAiClient
+ILlmClient <|.. LocalLlmClient
+
+note bottom of IDialogueGenerator
+  Interfaz: oculta el protocolo y la ubicación del servicio
+  de diálogo (su secreto); el backend solo pide un texto.
+end note
+
+note bottom of ILlmClient
+  Interfaz: oculta el proveedor de IA concreto
+  (autenticación, formato y límites de cada uno).
+end note
 
 note bottom of NpcDialogueService
-  Solo genera si la sesión está en curso. El diálogo
-  generado no se persiste: se guarda únicamente si
-  el DM lo registra como entrada "general".
+  Solo genera con la sesión en curso. El diálogo no se
+  persiste: se guarda únicamente si el DM lo registra
+  como entrada general de la bitácora.
 end note
 
 @enduml

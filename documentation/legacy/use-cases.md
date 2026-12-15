@@ -157,7 +157,7 @@ Cada grupo tiene su propio diagrama en `diagrams/`, y los grupos con casos de us
 
 ### CU-004-002: Crear Sesión
 - **Actor primario**: DM
-- **Flujo principal**: El DM define título, descripción y número de sesión; el sistema persiste la sesión en estado `planned`.
+- **Flujo principal**: El DM define título y descripción; el sistema asigna el número siguiente de la campaña y persiste la sesión en estado `planned`.
 - **Fecha de inicio**: es **opcional** al crear; se completa cuando el DM confirma una fecha (CU-004-007) o la reprograma (CU-004-008).
 - **Variante**: al crear la sesión, el sistema ofrece trasladar las notas de la sesión inmediatamente anterior de la campaña (CU-008-003).
 

@@ -35,7 +35,9 @@ Reglas: los puntos de vida del personaje se mantienen entre 0 y su máximo; un e
 
 Requisitos relacionados: RF-035 a RF-041, RD-011, RD-012, RD-017 a RD-020, RNF-007, RS-004, RNF-001, RNF-002 (ver HU-10, HU-11). \\ \hline
 Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
-\item \textbf{DM:} elige el tipo de evento "daño", el personaje afectado e ingresa el valor 12.
+\item \textbf{DM:} pulsa "Registrar evento" desde la sesión en curso.
+\item \textbf{Sistema:} muestra el formulario del evento.
+\item \textbf{DM:} elige el tipo de evento "daño", el personaje afectado, ingresa el valor 12 y pulsa "Registrar evento".
 \item \textbf{Sistema:} valida que la sesión esté en curso, aplica el daño al personaje y registra el evento.
 \item \textbf{Sistema:} confirma al DM que el evento fue registrado.
 \item \textbf{Jugador:} ve su ficha de personaje actualizada al instante, sin recargar.
@@ -43,20 +45,130 @@ Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
 \item \textbf{Sistema:} muestra los eventos y las entradas de la bitácora en orden cronológico, incluida la entrada del daño recién registrado.
 \end{enumerate} \\ \hline
 Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
-\item \textbf{Paso 1 — varios personajes o todo el grupo:} el DM elige a más de un personaje o a todo el grupo; el sistema aplica el evento a cada uno.
-\item \textbf{Paso 1 — otros tipos de evento:} curación, experiencia, botín o personalizado; el sistema aplica el efecto propio de cada tipo. El evento personalizado no modifica estadísticas y solo deja constancia.
-\item \textbf{Paso 2 — la sesión no está en curso:} el sistema rechaza el evento e informa que la sesión debe estar en curso.
-\item \textbf{Paso 2 — el daño supera los puntos de vida:} el sistema deja los puntos de vida del personaje en 0.
-\item \textbf{Paso 2 — la curación supera el máximo:} el sistema deja los puntos de vida en el máximo del personaje.
-\item \textbf{Paso 2 — loot con un ítem baneado:} el sistema rechaza el evento e informa qué ítem está baneado en la campaña.
-\item \textbf{Paso 4 — el jugador no está conectado:} no recibe el evento en vivo; al reconectarse, el cliente consulta la bitácora, el historial y su ficha y recupera el estado.
-\item \textbf{Después del paso 3 — bitácora manual:} el DM registra una entrada de combate o general, opcionalmente asociada a personajes, y el sistema la agrega a la bitácora.
+\item \textbf{Paso 3 — varios personajes o todo el grupo:} el DM elige a más de un personaje o "Todo el grupo"; el sistema aplica el evento a cada uno.
+\item \textbf{Paso 3 — otros tipos de evento:} curación, experiencia, botín o personalizado; el sistema aplica el efecto propio de cada tipo. En el botín el DM elige los ítems; el evento personalizado no modifica estadísticas y solo deja constancia con su descripción.
+\item \textbf{Paso 3 — cancelar:} el DM pulsa "Cancelar"; el sistema cierra el formulario sin registrar nada.
+\item \textbf{Paso 4 — la sesión no está en curso:} el sistema rechaza el evento e informa que la sesión debe estar en curso.
+\item \textbf{Paso 4 — el daño supera los puntos de vida:} el sistema deja los puntos de vida del personaje en 0.
+\item \textbf{Paso 4 — la curación supera el máximo:} el sistema deja los puntos de vida en el máximo del personaje.
+\item \textbf{Paso 4 — loot con un ítem baneado:} el sistema rechaza el evento e informa qué ítem está baneado en la campaña.
+\item \textbf{Paso 6 — el jugador no está conectado:} no recibe el evento en vivo; al reconectarse, el cliente consulta la bitácora, el historial y su ficha y recupera el estado.
+\item \textbf{Paso 8 — filtrar:} el DM elige un tipo en el filtro del historial y el sistema muestra solo esos eventos.
+\item \textbf{Bitácora manual:} el DM pulsa "Nueva entrada", elige combate o general, escribe el mensaje, opcionalmente elige personajes y pulsa "Guardar"; con "Cancelar" no se agrega nada.
 \item \textbf{Usuario sin permiso:} si el usuario no es DM de la campaña, el sistema rechaza el registro de eventos y de entradas de bitácora; la consulta del historial y de la bitácora está permitida a todos los miembros.
+\end{itemize} \\ \hline
+Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Dado} una sesión en curso, \textbf{cuando} el DM registra 12 de daño sobre un personaje, \textbf{entonces} sus puntos de vida se reducen en 12 y los jugadores conectados ven el cambio.
+\item \textbf{Dado} un personaje con 5 puntos de vida, \textbf{cuando} recibe 12 de daño, \textbf{entonces} sus puntos de vida quedan en 0.
+\item \textbf{Dado} un personaje con la vida casi completa, \textbf{cuando} recibe una curación que supera el máximo, \textbf{entonces} sus puntos de vida quedan en el máximo.
+\item \textbf{Dado} una sesión que no está en curso, \textbf{cuando} el DM intenta registrar un evento, \textbf{entonces} el sistema lo rechaza.
+\item \textbf{Dado} un evento de loot con un ítem baneado, \textbf{cuando} el DM lo registra, \textbf{entonces} el sistema lo rechaza y el personaje no cambia.
+\item \textbf{Dado} un evento registrado, \textbf{cuando} un jugador abre el historial, \textbf{entonces} lo ve junto con una entrada de acción en la bitácora.
+\item \textbf{Dado} un usuario que no es DM, \textbf{cuando} intenta registrar un evento, \textbf{entonces} el sistema rechaza la operación.
+\end{itemize} \\ \hline
+\end{longtable}}
+\subparagraph{CU-005-002 -- Difundir Evento en Tiempo Real (caso de uso incluido)}
+{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|>{\raggedright\arraybackslash\bfseries}p{3.2cm}|>{\raggedright\arraybackslash}p{11.9cm}|}
+\hline
+Objetivo & Hacer que los jugadores conectados vean el cambio sobre su personaje en el momento en que el DM registra un evento. \\ \hline
+Identificación & CU-005-002 \\ \hline
+Nombre & Difundir Evento en Tiempo Real \\ \hline
+Descripción & Una vez guardado el evento, el sistema lo envía por el canal de la sesión a los jugadores conectados, cuyos clientes actualizan la ficha del personaje afectado sin recargar la página. La entrega en tiempo real no es la fuente de verdad: lo que cuenta es lo que está guardado. \\ \hline
+Precondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item El evento fue registrado y guardado.
+\end{itemize} \\ \hline
+Postcondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item Los jugadores conectados a la sesión recibieron el evento.
+\end{itemize} \\ \hline
+Actores primarios & Sistema \\ \hline
+Actores secundarios & Jugador (recibe el evento). \\ \hline
+Eventos disparadores & El sistema termina de guardar un evento de sesión. \\ \hline
+Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{incluido por}: CU-005-001 Gestionar Eventos de Sesión. Siempre, al registrar el evento
+\item \textbf{extend}: CU-005-010 Reconstruir Estado tras Reconexión. El jugador no estaba conectado
+\end{itemize}
+Esta función no tiene interfaz propia del DM; el jugador la percibe como la actualización de su ficha.
+
+Requisitos relacionados: RF-036, RNF-007, RS-004. \\ \hline
+Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item \textbf{Sistema:} guarda el evento.
+\item \textbf{Sistema:} envía el evento por el canal de la sesión.
+\item \textbf{Jugador:} su cliente recibe el evento y actualiza la ficha del personaje afectado.
+\end{enumerate} \\ \hline
+Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Paso 2 — no hay jugadores conectados:} el sistema no envía nada; el estado queda guardado.
+\item \textbf{Paso 3 — un cliente no recibe el evento:} al reconectarse, recupera el estado por consulta (CU-005-010).
+\item \textbf{Cliente que no pertenece a la campaña:} el sistema no admite su conexión al canal de la sesión.
+\end{itemize} \\ \hline
+Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Dado} un jugador conectado a la sesión, \textbf{cuando} el DM registra un evento sobre su personaje, \textbf{entonces} su ficha se actualiza sin recargar la página.
+\item \textbf{Dado} un jugador desconectado, \textbf{cuando} se registra un evento, \textbf{entonces} al reconectarse encuentra el estado actualizado consultando.
+\item \textbf{Dado} un usuario que no pertenece a la campaña, \textbf{cuando} intenta conectarse al canal de la sesión, \textbf{entonces} el sistema lo rechaza.
+\end{itemize} \\ \hline
+\end{longtable}}
+\subparagraph{CU-005-003 -- Registrar Entrada de Acción en Bitácora (caso de uso incluido)}
+{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|>{\raggedright\arraybackslash\bfseries}p{3.2cm}|>{\raggedright\arraybackslash}p{11.9cm}|}
+\hline
+Objetivo & Dejar en la bitácora un registro automático de cada evento, para conservar el orden de lo ocurrido. \\ \hline
+Identificación & CU-005-003 \\ \hline
+Nombre & Registrar Entrada de Acción en Bitácora \\ \hline
+Descripción & Cada vez que se registra un evento, el sistema agrega a la bitácora de la sesión una entrada de tipo "acción" que describe el evento y queda vinculada a él, sin que el DM tenga que hacer nada más. \\ \hline
+Precondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item El evento fue registrado.
+\end{itemize} \\ \hline
+Postcondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item La bitácora de la sesión tiene una entrada de acción vinculada al evento.
+\end{itemize} \\ \hline
+Actores primarios & Sistema \\ \hline
+Actores secundarios & Ninguno. \\ \hline
+Eventos disparadores & El sistema registra un evento de sesión. \\ \hline
+Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{incluido por}: CU-005-001 Gestionar Eventos de Sesión. Siempre, al registrar el evento
+\item \textbf{extend}: CU-005-011 Gestionar Bitácora de Sesión. El DM agrega entradas de combate o generales
+\end{itemize}
+Esta función no tiene interfaz propia; sus resultados se ven en el historial de la sesión.
+
+Requisitos relacionados: RF-039, RD-012. \\ \hline
+Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item \textbf{Sistema:} registra el evento.
+\item \textbf{Sistema:} crea una entrada de acción que describe el evento y lo referencia.
+\item \textbf{Sistema:} la agrega a la bitácora de la sesión en orden cronológico.
+\end{enumerate} \\ \hline
+Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Evento sobre varios personajes:} la entrada de acción menciona a todos los personajes afectados.
+\item \textbf{Evento rechazado:} si el evento no se registra, no se crea ninguna entrada.
+\end{itemize} \\ \hline
+Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Dado} un evento registrado, \textbf{cuando} se consulta la bitácora, \textbf{entonces} existe una entrada de acción vinculada a ese evento.
+\item \textbf{Dado} un evento rechazado por una regla, \textbf{cuando} se consulta la bitácora, \textbf{entonces} no hay entrada de acción para él.
+\item \textbf{Dado} dos eventos registrados en orden, \textbf{cuando} se consulta la bitácora, \textbf{entonces} sus entradas figuran en el mismo orden.
 \end{itemize} \\ \hline
 \end{longtable}}
 \subparagraph{Prototipo de la interfaz de usuario}
-Pantallas: Registrar evento (tipo, valor, personajes destinatarios o todo el grupo); Historial de la sesión (eventos y bitácora en orden cronológico, con filtro por tipo); Ficha del personaje con actualización en vivo (vista del jugador).
+Pantallas: P1 Registrar evento (formulario); P2 Historial de la sesión; P3 Nueva entrada de bitácora (diálogo). Cada elemento del prototipo se vincula con su frontera del diagrama de robustez y con su paso de la especificación.
 
+El prototipo es una especificación de la interfaz y no el producto final: muestra qué datos y controles tiene cada pantalla, no su aspecto definitivo.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.8cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{4.8cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|}
+\hline
+\textbf{N.º} & \textbf{Pantalla} & \textbf{Elemento} & \textbf{Frontera en el diagrama de robustez} & \textbf{Paso de la especificación} \\ \hline\endhead
+1 & P1 Registrar evento & Botón "Registrar evento" (en la sesión en curso) & Formulario Registrar Evento & Paso 1 \\ \hline
+2 & P1 Registrar evento & Selector de tipo de evento & Formulario Registrar Evento & Paso 3 \\ \hline
+3 & P1 Registrar evento & Campo de valor & Formulario Registrar Evento & Paso 3 \\ \hline
+4 & P1 Registrar evento & Selector de personajes o "Todo el grupo" & Formulario Registrar Evento & Paso 3 \\ \hline
+5 & P1 Registrar evento & Selector de ítems (botín) y campo de descripción (personalizado) & Formulario Registrar Evento & Alternativo, paso 3 \\ \hline
+6 & P1 Registrar evento & Botón "Registrar evento" & Formulario Registrar Evento & Paso 3 \\ \hline
+7 & P1 Registrar evento & Botón "Cancelar" & Formulario Registrar Evento & Alternativo, paso 3 \\ \hline
+8 & P1 Registrar evento & Mensaje de rechazo & Mensaje de Rechazo & Alternativo, paso 4 \\ \hline
+1 & P2 Historial de la sesión & Lista de eventos y entradas de bitácora & Pantalla Historial de Eventos & Pasos 7 y 8 \\ \hline
+2 & P2 Historial de la sesión & Filtro por tipo & Pantalla Historial de Eventos & Alternativo, paso 8 \\ \hline
+3 & P2 Historial de la sesión & Botón "Nueva entrada" & Pantalla Bitácora de Sesión & Alternativo, Bitácora manual \\ \hline
+1 & P3 Nueva entrada de bitácora & Selector combate o general, mensaje y personajes & Diálogo Nueva Entrada & Alternativo, Bitácora manual \\ \hline
+2 & P3 Nueva entrada de bitácora & Botones "Guardar" y "Cancelar" & Diálogo Nueva Entrada & Alternativo, Bitácora manual \\ \hline
+\end{longtable}}
 \figdiagh{\subparagraph{Diagrama de casos de uso}}{regiardo_manuel/uc-cu-005-001}{Diagrama de casos de uso de CU-005-001.}{0.9}
 \figdiagh{\subparagraph{Diagrama de robustez}}{regiardo_manuel/robustness-cu-005-001}{Diagrama de robustez de CU-005-001.}{0.9}
 \figdiagh{\subparagraph{Diagrama de secuencia}}{regiardo_manuel/sequence-cu-005-001}{Diagrama de secuencia de CU-005-001.}{0.9}

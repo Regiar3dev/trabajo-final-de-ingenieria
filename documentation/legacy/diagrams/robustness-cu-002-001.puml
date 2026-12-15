@@ -2,58 +2,72 @@
 title Robustez — CU-002-001 Administrar Campañas (DM)
 
 skinparam shadowing false
-skinparam classAttributeIconSize 0
 skinparam linetype polyline
 left to right direction
-hide members
 
-class "DM" as DM << (A,#FFFFFF) actor >>
-class "Jugador" as Jugador << (A,#FFFFFF) actor >>
+actor "DM" as DM
+actor "Jugador" as Jugador
 
-class "Formulario\nCrear Campaña" as BCrear << (B,#AEDFF7) boundary >>
-class "Lista de\nMis Campañas" as BLista << (B,#AEDFF7) boundary >>
-class "Detalle de\nCampaña" as BDet << (B,#AEDFF7) boundary >>
-class "Formulario\nEditar Campaña" as BEdit << (B,#AEDFF7) boundary >>
-class "Panel de\nCódigo de Invitación" as BCod << (B,#AEDFF7) boundary >>
-class "Lista de\nJugadores" as BJug << (B,#AEDFF7) boundary >>
-class "Confirmar\nEliminación" as BDel << (B,#AEDFF7) boundary >>
-class "Formulario\nUnirse" as BUnir << (B,#AEDFF7) boundary >>
+boundary "P1 Menú\nLateral" as BMenu
+boundary "P1 Lista de\nMis Campañas" as BLista
+boundary "P2 Formulario\nCrear Campaña" as BCrear
+boundary "P3 Detalle de\nCampaña" as BDet
+boundary "P3 Panel de Código\nde Invitación" as BCod
+boundary "P3 Panel de\nPersonajes" as BPers
+boundary "P3 Panel de\nSesiones" as BSes
+boundary "P3 Lista de\nJugadores" as BJug
+boundary "P4 Formulario\nEditar Campaña" as BEdit
+boundary "P5 Confirmar\nEliminación" as BDel
+boundary "P6 Confirmar\nRemoción" as BRem
+boundary "Formulario\nUnirse" as BUnir
 
-class "Crear Campaña" as CCrear << (C,#FFE0A3) control >>
-class "Consultar Campañas" as CCons << (C,#FFE0A3) control >>
-class "Editar Campaña" as CEdit << (C,#FFE0A3) control >>
-class "Gestionar Código\nde Invitación" as CCod << (C,#FFE0A3) control >>
-class "Remover Jugador" as CRem << (C,#FFE0A3) control >>
-class "Eliminar Campaña" as CDel << (C,#FFE0A3) control >>
-class "Unirse con Código" as CUnir << (C,#FFE0A3) control >>
+control "Consultar Campañas" as CCons
+control "Crear Campaña" as CCrear
+control "Editar Campaña" as CEdit
+control "Gestionar Código\nde Invitación" as CCod
+control "Remover Jugador" as CRem
+control "Eliminar Campaña" as CDel
+control "Unirse con Código" as CUnir
 
-class "Usuario" as EUser << (E,#C8F0C8) entity >>
-class "Campaña" as ECamp << (E,#C8F0C8) entity >>
-class "Jugador de\nCampaña" as EJug << (E,#C8F0C8) entity >>
-class "RuleSet\nde Campaña" as ERs << (E,#C8F0C8) entity >>
+entity "Usuario" as EUser
+entity "Campaña" as ECamp
+entity "Jugador de\nCampaña" as EJug
+entity "RuleSet\nde Campaña" as ERs
 
-DM -- BCrear
+DM -- BMenu
 DM -- BLista
+DM -- BCrear
 DM -- BDet
 DM -- BEdit
-DM -- BCod
-DM -- BJug
 DM -- BDel
+DM -- BRem
 Jugador -- BUnir
 Jugador -- BLista
 Jugador -- BDet
 
-BCrear --> CCrear
-BLista --> CCons
-BDet --> CCons
-BEdit --> CEdit
-BCod --> CCod
-BJug --> CRem
-BDel --> CDel
-BUnir --> CUnir
+BMenu --> BCrear : [Nueva Campaña]
+BLista --> BCrear : [Nueva Campaña]
+BLista --> BDel : [papelera]
+BLista --> CCons : abrir lista
+BLista --> BDet : seleccionar campaña
+BCrear --> CCrear : [Crear Campaña] / [Cancelar]
+BDet --> CCons : abrir detalle
+BDet --> BEdit : [Editar]
+BDet --> BDel : [Eliminar]
+BDet --> BCod : código de invitación
+BDet --> BJug : jugadores
+BDet --> BPers : personajes
+BDet --> BSes : sesiones
+BDet --> BLista : [Volver]
+BCod --> CCod : [Regenerar]
+BJug --> BRem : [Remover]
+BEdit --> CEdit : [Guardar] / [Cancelar]
+BDel --> CDel : [Eliminar campaña] / [Cancelar]
+BRem --> CRem : [Remover jugador] / [Cancelar]
+BUnir --> CUnir : código de invitación
 
 CCrear --> ECamp
-CCrear --> ERs
+CCrear --> ERs : asigna sistema base
 CCrear --> EUser
 CCrear --> CCod : genera código
 CCons --> ECamp

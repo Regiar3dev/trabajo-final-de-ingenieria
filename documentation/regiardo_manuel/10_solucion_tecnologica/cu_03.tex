@@ -31,26 +31,136 @@ Requisitos relacionados: RF-016, RF-043 a RF-047, RD-013, RD-014, RNF-010, RS-00
 Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
 \item \textbf{DM:} abre el RuleSet de su campaña.
 \item \textbf{Sistema:} muestra las reglas vigentes: el catálogo base con los overrides ya aplicados.
-\item \textbf{DM:} elige un ítem del catálogo y define nuevos valores para sus estadísticas.
+\item \textbf{DM:} busca un ítem en el catálogo y pulsa "Modificar".
+\item \textbf{Sistema:} muestra el formulario con las estadísticas actuales del ítem.
+\item \textbf{DM:} ingresa los nuevos valores y pulsa "Guardar".
 \item \textbf{Sistema:} confirma que el ítem existe y registra la modificación.
-\item \textbf{DM:} marca un arma, un hechizo o una categoría como no disponible.
+\item \textbf{DM:} pulsa "Banear" sobre un arma, un hechizo o una categoría.
+\item \textbf{Sistema:} pide confirmar el baneo.
+\item \textbf{DM:} pulsa "Banear" en la confirmación.
 \item \textbf{Sistema:} registra el baneo.
 \item \textbf{DM:} consulta nuevamente el RuleSet.
 \item \textbf{Sistema:} muestra las reglas con las modificaciones y los baneos vigentes.
 \end{enumerate} \\ \hline
 Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
-\item \textbf{Paso 3 — ítem inexistente:} el sistema informa que el ítem no existe en el catálogo y no registra la modificación.
-\item \textbf{Paso 3 — ya existe un override para ese ítem:} el sistema reemplaza el anterior por el nuevo.
-\item \textbf{Paso 5 — banear una categoría:} el DM elige una categoría (por ejemplo, magia); el sistema la marca como no disponible para toda la campaña.
-\item \textbf{Quitar un override:} el DM elige un override y lo quita; el sistema devuelve la regla base.
-\item \textbf{Catálogo externo no disponible:} el sistema informa el problema y muestra solo los overrides de la campaña; no se pueden validar ítems nuevos hasta que el catálogo responda.
-\item \textbf{Efecto sobre personajes:} un ítem baneado se rechaza al crear o editar personajes y al repartir botín.
+\item \textbf{Paso 3 — catálogo no disponible:} el sistema informa el problema y muestra solo los overrides de la campaña; no se pueden validar ítems nuevos hasta que el catálogo responda.
+\item \textbf{Paso 5 — cancelar:} el DM pulsa "Cancelar" y el sistema descarta los cambios.
+\item \textbf{Paso 6 — ítem inexistente:} el sistema informa que el ítem no existe en el catálogo y no registra la modificación.
+\item \textbf{Paso 6 — ya existe un override para ese ítem:} el sistema reemplaza el anterior por el nuevo.
+\item \textbf{Paso 7 — banear una categoría:} el DM elige una categoría (por ejemplo, magia); el sistema la marca como no disponible para toda la campaña.
+\item \textbf{Paso 9 — cancelar:} el DM pulsa "Cancelar" y el sistema no registra el baneo.
+\item \textbf{Quitar un override:} el DM pulsa "Quitar override" sobre una regla personalizada; el sistema la elimina y vuelve a regir la regla base.
+\item \textbf{Efecto sobre personajes y botín:} un ítem baneado se rechaza al crear o editar personajes y al repartir botín.
 \item \textbf{Usuario sin permiso:} si el usuario no es DM de la campaña, el sistema rechaza la operación.
+\end{itemize} \\ \hline
+Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Dado} un ítem del catálogo, \textbf{cuando} el DM modifica una estadística y guarda, \textbf{entonces} las consultas de esa campaña devuelven el valor modificado y las de otras campañas no.
+\item \textbf{Dado} un ítem que no existe en el catálogo, \textbf{cuando} el DM intenta modificarlo, \textbf{entonces} el sistema rechaza el cambio.
+\item \textbf{Dado} una categoría baneada, \textbf{cuando} se consulta un ítem de esa categoría, \textbf{entonces} figura como no disponible en la campaña.
+\item \textbf{Dado} un ítem baneado, \textbf{cuando} se lo incluye en un personaje o en un botín, \textbf{entonces} el sistema lo rechaza.
+\item \textbf{Dado} un override, \textbf{cuando} el DM pulsa "Quitar override", \textbf{entonces} vuelve a regir la regla base.
+\item \textbf{Dado} un usuario que no es DM, \textbf{cuando} intenta crear un override, \textbf{entonces} el sistema rechaza la operación.
+\end{itemize} \\ \hline
+\end{longtable}}
+\subparagraph{CU-006-002 -- Asignar Sistema de Reglas Base (caso de uso incluido)}
+{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|>{\raggedright\arraybackslash\bfseries}p{3.2cm}|>{\raggedright\arraybackslash}p{11.9cm}|}
+\hline
+Objetivo & Dejar a la campaña vinculada al sistema de reglas que sus personajes y reglas van a respetar. \\ \hline
+Identificación & CU-006-002 \\ \hline
+Nombre & Asignar Sistema de Reglas Base \\ \hline
+Descripción & Al crear una campaña, el DM elige el sistema de reglas base entre los disponibles (hoy, D\&D 5e). El sistema crea el RuleSet de la campaña asociado a ese sistema, sin personalizaciones. \\ \hline
+Precondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item El usuario está autenticado y está creando una campaña.
+\end{itemize} \\ \hline
+Postcondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item La campaña tiene un RuleSet asociado al sistema de reglas elegido y sin overrides.
+\end{itemize} \\ \hline
+Actores primarios & DM \\ \hline
+Actores secundarios & API DnD5e (provee el catálogo del sistema de reglas). \\ \hline
+Eventos disparadores & El DM crea una campaña nueva. \\ \hline
+Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{incluido por}: CU-006-001 Personalizar RuleSet de Campaña. Al crear la campaña
+\item \textbf{incluido por}: CU-002-002 Crear Campaña. Siempre, al crear la campaña
+\end{itemize}
+Requisitos relacionados: RF-016, RD-013. \\ \hline
+Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item \textbf{DM:} abre la creación de campaña.
+\item \textbf{Sistema:} muestra el selector con los sistemas de reglas disponibles.
+\item \textbf{DM:} elige un sistema de reglas.
+\item \textbf{Sistema:} asocia la campaña al sistema elegido, sin personalizaciones.
+\end{enumerate} \\ \hline
+Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Paso 3 — no elige ninguno:} el sistema indica que debe elegir un sistema de reglas y no crea la campaña.
+\item \textbf{Paso 4 — catálogo externo no disponible:} el sistema asocia la campaña al sistema elegido y consulta el catálogo cuando esté disponible.
+\end{itemize} \\ \hline
+Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Dado} una campaña nueva, \textbf{cuando} el DM elige D\&D 5e, \textbf{entonces} su RuleSet queda asociado a ese sistema y sin overrides.
+\item \textbf{Dado} que el DM no elige un sistema de reglas, \textbf{cuando} intenta crear la campaña, \textbf{entonces} el sistema lo rechaza.
+\item \textbf{Dado} dos campañas con el mismo sistema de reglas, \textbf{entonces} cada una tiene su propio RuleSet.
+\end{itemize} \\ \hline
+\end{longtable}}
+\subparagraph{CU-006-003 -- Consultar RuleSet Efectivo (caso de uso incluido)}
+{\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|>{\raggedright\arraybackslash\bfseries}p{3.2cm}|>{\raggedright\arraybackslash}p{11.9cm}|}
+\hline
+Objetivo & Mostrar al DM las reglas que rigen realmente en su campaña: las del sistema base con sus personalizaciones. \\ \hline
+Identificación & CU-006-003 \\ \hline
+Nombre & Consultar RuleSet Efectivo \\ \hline
+Descripción & El DM abre el RuleSet de su campaña. El sistema obtiene el catálogo del sistema de reglas base, le aplica los baneos y las modificaciones de la campaña y muestra el resultado, marcando las reglas personalizadas. El DM puede buscar y filtrar por tipo. \\ \hline
+Precondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item El usuario está autenticado y es DM de la campaña.
+\end{itemize} \\ \hline
+Postcondición & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item El DM ve las reglas vigentes con sus overrides aplicados.
+\end{itemize} \\ \hline
+Actores primarios & DM \\ \hline
+Actores secundarios & API DnD5e (provee el catálogo base). \\ \hline
+Eventos disparadores & El DM quiere revisar las reglas de su campaña. \\ \hline
+Extensiones y condiciones & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{incluido por}: CU-006-001 Personalizar RuleSet de Campaña. Siempre que se revisan las reglas
+\item \textbf{extend}: CU-006-004 Modificar Estadística de Ítem / Hechizo. El DM actúa desde la lista
+\item \textbf{extend}: CU-006-005 Banear Arma / Hechizo / Categoría. El DM actúa desde la lista
+\item \textbf{extend}: CU-006-006 Quitar Override. El DM actúa desde la lista
+\end{itemize}
+Requisitos relacionados: RF-045, RS-001, RS-007. \\ \hline
+Escenario principal & \begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item \textbf{DM:} abre el RuleSet de su campaña.
+\item \textbf{Sistema:} obtiene el catálogo base y le aplica los overrides de la campaña.
+\item \textbf{Sistema:} muestra las reglas, marcando las personalizadas.
+\item \textbf{DM:} escribe en "Buscar en el catálogo" o filtra por tipo.
+\item \textbf{Sistema:} muestra las reglas que coinciden.
+\end{enumerate} \\ \hline
+Escenarios alternativos & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Paso 2 — catálogo no disponible:} el sistema informa el problema y muestra solo los overrides de la campaña.
+\item \textbf{Paso 5 — sin coincidencias:} el sistema informa que no hay reglas que coincidan.
+\item \textbf{Usuario sin permiso:} si el usuario no es DM de la campaña, el sistema rechaza la consulta.
+\end{itemize} \\ \hline
+Criterios de aceptación & \begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Dado} una campaña con un arma baneada y un ítem modificado, \textbf{cuando} el DM abre el RuleSet, \textbf{entonces} el arma figura como no disponible y el ítem muestra su valor modificado.
+\item \textbf{Dado} el RuleSet de otra campaña con el mismo sistema de reglas, \textbf{entonces} no muestra esos overrides.
+\item \textbf{Dado} que el catálogo externo no responde, \textbf{cuando} el DM abre el RuleSet, \textbf{entonces} ve los overrides de la campaña y un aviso.
 \end{itemize} \\ \hline
 \end{longtable}}
 \subparagraph{Prototipo de la interfaz de usuario}
-Pantallas: RuleSet de la campaña (lista de reglas con marca de override, filtro por tipo); buscador del catálogo; formulario de modificación de estadísticas; acciones Banear y Quitar override.
+Pantallas: P1 RuleSet de la campaña; P2 Modificar estadísticas (diálogo); P3 Confirmar baneo (diálogo). Cada elemento del prototipo se vincula con su frontera del diagrama de robustez y con su paso de la especificación.
 
+El prototipo es una especificación de la interfaz y no el producto final: muestra qué datos y controles tiene cada pantalla, no su aspecto definitivo.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.8cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{4.8cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.3cm}|}
+\hline
+\textbf{N.º} & \textbf{Pantalla} & \textbf{Elemento} & \textbf{Frontera en el diagrama de robustez} & \textbf{Paso de la especificación} \\ \hline\endhead
+1 & P1 RuleSet de la campaña & Lista de reglas con la marca de override & Pantalla RuleSet de Campaña & Paso 2 \\ \hline
+2 & P1 RuleSet de la campaña & Campo "Buscar en el catálogo" y filtro por tipo & Pantalla RuleSet de Campaña & Paso 3 \\ \hline
+3 & P1 RuleSet de la campaña & Botón "Modificar" & Pantalla RuleSet de Campaña & Paso 3 \\ \hline
+4 & P1 RuleSet de la campaña & Botón "Banear" & Pantalla RuleSet de Campaña & Paso 7 \\ \hline
+5 & P1 RuleSet de la campaña & Botón "Quitar override" & Pantalla RuleSet de Campaña & Alternativo, Quitar un override \\ \hline
+1 & P2 Modificar estadísticas & Estadísticas actuales y campos de valores nuevos & Diálogo Modificar Estadística & Pasos 4 y 5 \\ \hline
+2 & P2 Modificar estadísticas & Botones "Guardar" y "Cancelar" & Diálogo Modificar Estadística & Paso 5; alternativo, paso 5 \\ \hline
+1 & P3 Confirmar baneo & Texto con el elemento o la categoría a banear & Diálogo Confirmar Baneo & Paso 8 \\ \hline
+2 & P3 Confirmar baneo & Botones "Banear" y "Cancelar" & Diálogo Confirmar Baneo & Paso 9; alternativo, paso 9 \\ \hline
+\end{longtable}}
 \figdiagh{\subparagraph{Diagrama de casos de uso}}{regiardo_manuel/uc-cu-006-001}{Diagrama de casos de uso de CU-006-001.}{0.9}
 \figdiagh{\subparagraph{Diagrama de robustez}}{regiardo_manuel/robustness-cu-006-001}{Diagrama de robustez de CU-006-001.}{0.9}
 \figdiagh{\subparagraph{Diagrama de secuencia}}{regiardo_manuel/sequence-cu-006-001}{Diagrama de secuencia de CU-006-001.}{0.9}

@@ -2,70 +2,83 @@
 title Robustez — CU-004-001 Gestionar Sesiones de Campaña (DM)
 
 skinparam shadowing false
-skinparam classAttributeIconSize 0
 skinparam linetype polyline
 left to right direction
-hide members
 
-class "DM" as DM << (A,#FFFFFF) actor >>
-class "Jugador" as Jugador << (A,#FFFFFF) actor >>
+actor "DM" as DM
+actor "Jugador" as Jugador
 
-class "Pantalla\nCrear Sesión" as BCrear << (B,#AEDFF7) boundary >>
-class "Pantalla\nPlanificar Fechas" as BPlan << (B,#AEDFF7) boundary >>
-class "Pantalla\nVotar Fechas" as BVoto << (B,#AEDFF7) boundary >>
-class "Pantalla\nDetalle de Sesión" as BDet << (B,#AEDFF7) boundary >>
-class "Panel\nCiclo de Vida" as BCiclo << (B,#AEDFF7) boundary >>
+boundary "P1 Panel\nde Sesiones" as BLista
+boundary "P2 Diálogo\nCrear Sesión" as BCrear
+boundary "P3 Diálogo\nTrasladar Notas" as BNotas
+boundary "P4 Diálogo\nPlanificar Fechas" as BPlan
+boundary "P5 Pantalla\nDetalle de Sesión" as BDet
+boundary "P6 Diálogo\nReprogramar Sesión" as BRepr
+boundary "Pantalla\nVotar Fechas" as BVoto
 
-class "Gestionar\nCreación de Sesión" as CCrear << (C,#FFE0A3) control >>
-class "Gestionar\nPropuestas de Fecha" as CProp << (C,#FFE0A3) control >>
-class "Registrar Voto" as CVoto << (C,#FFE0A3) control >>
-class "Calcular Fecha\nSugerida" as CSug << (C,#FFE0A3) control >>
-class "Confirmar /\nReprogramar Fecha" as CConf << (C,#FFE0A3) control >>
-class "Gestionar\nCiclo de Vida" as CCiclo << (C,#FFE0A3) control >>
-class "Consultar Sesiones" as CCons << (C,#FFE0A3) control >>
+control "Consultar\nSesiones" as CCons
+control "Gestionar Creación\nde Sesión" as CCrear
+control "Trasladar Notas" as CNotas
+control "Gestionar Propuestas\nde Fecha" as CProp
+control "Calcular Fecha\nSugerida" as CSug
+control "Confirmar Fecha" as CConf
+control "Reprogramar\nSesión" as CRepr
+control "Gestionar\nCiclo de Vida" as CCiclo
+control "Registrar Voto" as CVoto
 
-class "Campaña" as ECamp << (E,#C8F0C8) entity >>
-class "Sesión" as ESes << (E,#C8F0C8) entity >>
-class "Propuesta\nde Fecha" as EProp << (E,#C8F0C8) entity >>
-class "Voto\nde Fecha" as EVoto << (E,#C8F0C8) entity >>
+entity "Campaña" as ECamp
+entity "Sesión" as ESes
+entity "Propuesta\nde Fecha" as EProp
+entity "Voto\nde Fecha" as EVoto
 
+DM -- BLista
 DM -- BCrear
+DM -- BNotas
 DM -- BPlan
-DM -- BCiclo
 DM -- BDet
+DM -- BRepr
 Jugador -- BVoto
+Jugador -- BPlan
 Jugador -- BDet
 
-BCrear --> CCrear
-BPlan --> CProp
-BPlan --> CConf
-BVoto --> CVoto
-BCiclo --> CCiclo
-BDet --> CCons
+BLista --> CCons : abrir lista
+BLista --> BCrear : [Nueva Sesión]
+BLista --> BDet : seleccionar sesión
+BCrear --> CCrear : [Crear sesión]
+CCrear --> BNotas : ofrece trasladar notas
+BNotas --> CNotas : [Trasladar] / [Omitir]
+BNotas --> BDet : muestra detalle
+BPlan --> CProp : [Agregar fecha] / [Quitar]
+BPlan --> CConf : seleccionar + [Confirmar fecha]
+BVoto --> CVoto : sí / no / tal vez
+BDet --> CCiclo : [Iniciar] / [Pausar] / [Reanudar] / [Finalizar]
+BDet --> BRepr : [Reprogramar]
+BDet --> BPlan : [Planificar fechas]
+BRepr --> CRepr : [Guardar] / [Cancelar]
+BDet --> CCons : abrir detalle
 
+CCons --> ESes
 CCrear --> ESes
 CCrear --> ECamp
+CNotas --> ESes
 CProp --> EProp
-CVoto --> EVoto
-CVoto --> ESes
+CProp --> CSug
 CSug --> EVoto
 CSug --> EProp
-CProp --> CSug
+CVoto --> EVoto
 CConf --> ESes
 CConf --> EProp
+CRepr --> ESes
 CCiclo --> ESes
-CCons --> ESes
-CCons --> EProp
 
+ECamp "1" *-- "0..*" ESes
 ESes "1" *-- "0..*" EProp
 EProp "1" *-- "0..*" EVoto
-ECamp "1" *-- "0..*" ESes
 
 note bottom of CCiclo
-  Al iniciar o reanudar compara el día
-  con la fecha de inicio (zona horaria
-  del servidor); si difiere, prevalece
-  el momento real de inicio.
+  Al iniciar o reanudar compara el día con la fecha
+  de inicio (zona horaria del servidor); si difiere,
+  prevalece el momento real de inicio.
 end note
 
 note bottom of CCons

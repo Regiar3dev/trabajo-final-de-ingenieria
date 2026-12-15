@@ -53,13 +53,19 @@ El índice general de la carpeta técnica se encuentra al inicio del documento.
 \subsubsection{Propuesta de valor del proyecto para la empresa}
 \nombreproyecto{} centraliza en un único entorno digital la información de una campaña de juego de rol de mesa, sin reemplazar la experiencia presencial: mantiene el registro detallado de lo que ocurre alrededor de la partida para que el grupo dedique más tiempo a la narrativa y menos a la organización. Esta propuesta desarrolla, desde el punto de vista del sistema, la propuesta de valor para el cliente del Capítulo 1.
 
-Para el \textbf{Dungeon Master (DM)}, el beneficio se concreta en cinco capacidades:
+Para el \textbf{Dungeon Master (DM)}, el beneficio se concreta en \iftfi cinco\else dos\fi{} capacidades:
 \begin{itemize}
+\iftfi
   \item \textbf{Administrar campañas:} crear la campaña, convocar a los jugadores con un código de invitación y mantener el grupo sin planillas ni mensajes sueltos.
+\fi
   \item \textbf{Gestionar sesiones:} acordar la fecha con el grupo mediante propuestas y votos, y llevar el estado de cada sesión (planificada, en curso, pausada o finalizada).
+\iftfi
   \item \textbf{Personalizar las reglas:} adaptar el sistema de reglas de la campaña (por ejemplo, prohibir la magia o modificar un arma) sin afectar a otras campañas.
+\fi
   \item \textbf{Generar diálogo de NPC:} obtener rápidamente el diálogo de un personaje improvisado, a partir de su raza, su clase y una idea aproximada, sin frenar la sesión.
+\iftfi
   \item \textbf{Gestionar eventos:} registrar durante la partida el daño, la curación, la experiencia y el botín, y que los jugadores vean los cambios al instante y puedan consultar lo ocurrido.
+\fi
 \end{itemize}
 Para el \textbf{jugador}, el valor está en unirse a la campaña, votar las fechas, conocer el estado de la sesión y ver reflejados al instante los cambios sobre su personaje.
 
@@ -67,17 +73,28 @@ Para el \textbf{jugador}, el valor está en unirse a la campaña, votar las fech
 Los requisitos del sistema se organizan en cinco categorías: funcionales (RF), no funcionales (RNF), de dominio (RD), de sistema e interfaces (RS) y de entorno (RE). Se incluyen todos, aunque algunos no estén cubiertos por los casos de uso documentados en detalle en este documento. Al final se presentan las historias de usuario que los motivan.
 \input{10_solucion_tecnologica/requisitos}
 \subsubsection{Alcance del desarrollo}
+\paragraph{Dentro del alcance}
 Esta carpeta técnica especifica en detalle los siguientes casos de uso núcleo, junto con los casos de uso que incluyen o extienden:
 \begin{itemize}
   \item \textbf{CU-004-001} Gestionar Sesiones de Campaña, que comprende la planificación de la fecha con el grupo.
   \item \textbf{CU-007-001} Generar Diálogo de NPC.
+\iftfi
   \item \textbf{CU-006-001} Personalizar RuleSet de Campaña.
   \item \textbf{CU-002-001} Administrar Campañas.
   \item \textbf{CU-005-001} Gestionar Eventos de Sesión, que comprende la bitácora de la sesión.
+\fi
 \end{itemize}
 Los demás casos de uso del sistema se listan en el índice de casos de uso, pero no se especifican en detalle.
 
-El alcance no incluye la gestión de enemigos, la recuperación de contraseña ni el soporte de sistemas de reglas distintos de D\&D 5e.
+\paragraph{Fuera del alcance}
+\begin{itemize}
+\iftfi\else
+  \item Los casos de uso núcleo \textbf{CU-006-001} Personalizar RuleSet de Campaña, \textbf{CU-002-001} Administrar Campañas y \textbf{CU-005-001} Gestionar Eventos de Sesión.
+\fi
+  \item La gestión de enemigos.
+  \item La recuperación de contraseña.
+  \item El soporte de sistemas de reglas distintos de D\&D 5e.
+\end{itemize}
 
 \subsubsection{Definiciones, acrónimos y abreviaciones}
 \paragraph{Definiciones}
@@ -134,10 +151,8 @@ UTC & Tiempo universal coordinado, en el que se almacenan las fechas. \\ \hline
 \end{itemize}
 Estas condiciones se registran como requisitos de entorno RE-001 a RE-005.
 
-\subsection{Descripción global del producto}
-Los diagramas de esta sección se ajustarán para respetar la notación estándar propia de cada tipo de diagrama (por ejemplo, el diagrama de robustez).
-
-\figdiagh{\subsubsection{Diagrama de dominio}
+\figdiagh{\subsection{Descripción global del producto}
+\subsubsection{Diagrama de dominio}
 El diagrama de dominio muestra los conceptos del problema, sus atributos clave y sus relaciones, sin detalles técnicos de implementación.}{regiardo_manuel/domain-diagram}{Diagrama de dominio de DnDManager.}{0.8}
 
 \subsubsection{Índice de casos de uso}
@@ -172,5 +187,7 @@ Se presenta la vista general del backend y, luego, el diagrama de clases de cada
 \figdiag{regiardo_manuel/class-cu-005-001}{Diagrama de clases de CU-005-001.}{0.9}
 \fi
 
+\iftfi
 \subsubsection{Especificación de casos de prueba}
 \pendtxt
+\fi

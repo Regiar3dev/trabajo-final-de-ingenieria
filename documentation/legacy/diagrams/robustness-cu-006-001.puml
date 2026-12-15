@@ -2,43 +2,38 @@
 title Robustez — CU-006-001 Personalizar RuleSet de Campaña (DM)
 
 skinparam shadowing false
-skinparam classAttributeIconSize 0
 skinparam linetype polyline
 left to right direction
-hide members
 
-class "DM" as DM << (A,#FFFFFF) actor >>
-class "API DnD5e" as Api << (A,#FFFFFF) actor >>
+actor "DM" as DM
+actor "API DnD5e" as Api
 
-class "Pantalla\nRuleSet de Campaña" as BLista << (B,#AEDFF7) boundary >>
-class "Selector de\nCatálogo" as BCat << (B,#AEDFF7) boundary >>
-class "Formulario\nModificar Estadística" as BMod << (B,#AEDFF7) boundary >>
-class "Acción\nBanear" as BBan << (B,#AEDFF7) boundary >>
-class "Acción\nQuitar Override" as BQuitar << (B,#AEDFF7) boundary >>
+boundary "P1 Pantalla\nRuleSet de Campaña" as BLista
+boundary "P2 Diálogo Modificar\nEstadística" as BMod
+boundary "P3 Diálogo\nConfirmar Baneo" as BBan
 
-class "Consultar RuleSet\nEfectivo" as CCons << (C,#FFE0A3) control >>
-class "Resolver\nProveedor de Reglas" as CProv << (C,#FFE0A3) control >>
-class "Aplicar\nOverrides" as CApl << (C,#FFE0A3) control >>
-class "Registrar\nOverride" as CReg << (C,#FFE0A3) control >>
-class "Quitar\nOverride" as CQuit << (C,#FFE0A3) control >>
+control "Consultar RuleSet\nEfectivo" as CCons
+control "Resolver\nProveedor de Reglas" as CProv
+control "Aplicar\nOverrides" as CApl
+control "Registrar\nOverride" as CReg
+control "Quitar\nOverride" as CQuit
 
-class "Campaña" as ECamp << (E,#C8F0C8) entity >>
-class "RuleSet\nde Campaña" as ERs << (E,#C8F0C8) entity >>
-class "Sistema\nde Reglas" as ESys << (E,#C8F0C8) entity >>
-class "Override\n(ban / modify_stat)" as EOv << (E,#C8F0C8) entity >>
-class "Entrada de\nCatálogo" as ECat << (E,#C8F0C8) entity >>
+entity "Campaña" as ECamp
+entity "RuleSet\nde Campaña" as ERs
+entity "Sistema\nde Reglas" as ESys
+entity "Override\n(ban / modify_stat)" as EOv
+entity "Entrada de\nCatálogo" as ECat
 
 DM -- BLista
-DM -- BCat
 DM -- BMod
 DM -- BBan
-DM -- BQuitar
 
-BLista --> CCons
-BCat --> CProv : buscar en catálogo
-BMod --> CReg
-BBan --> CReg
-BQuitar --> CQuit
+BLista --> CCons : abrir RuleSet / [Buscar en el catálogo]
+BLista --> BMod : [Modificar]
+BLista --> BBan : [Banear]
+BLista --> CQuit : [Quitar override]
+BMod --> CReg : [Guardar] / [Cancelar]
+BBan --> CReg : [Banear] / [Cancelar]
 
 CCons --> CProv
 CCons --> CApl

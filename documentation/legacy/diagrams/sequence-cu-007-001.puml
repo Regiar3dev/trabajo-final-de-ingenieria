@@ -6,19 +6,23 @@ participant "Frontend" as FE
 participant "NpcDialogueController" as NDC
 participant "requireCampaignRole" as RoleMW
 participant "NpcDialogueService" as NDS
-participant "AiDialogueClient" as Client
+participant "HttpDialogueClient\n(IDialogueGenerator)" as Client
 participant "Servicio de Diálogo\n(externo)" as Ext
+participant "SessionRepository" as SR
 participant "SessionLogService" as SLS
+participant "SessionLogRepository" as SLR
 database "SQL Server" as DB
 
 == Definir parámetros y generar (CU-007-002, CU-007-004) ==
-DM -> FE : Indica raza, clase, rasgos de estado\ny una idea del diálogo
+DM -> FE : Indica raza, clase, estado\ny una idea del diálogo
 FE -> NDC : POST /sessions/:sessionId/npc-dialogue\n{race, class, statusPrompts[], idea}
 NDC -> RoleMW : valida rol DM en la campaña
 RoleMW --> NDC : autorizado
 NDC -> NDS : generateDialogue(sessionId, params)
-NDS -> DB : SELECT sesión, campaña y RuleSet
-DB --> NDS : contexto
+NDS -> SR : findById(sessionId) con campaña y RuleSet
+SR -> DB : SELECT sesión, campaña y RuleSet
+DB --> SR : contexto
+SR --> NDS : sesión
 alt la sesión no está en curso
   NDS --> NDC : error (sesión no en curso)
   NDC --> FE : 409 Conflict
@@ -58,8 +62,10 @@ note right of NDC : Repite el flujo de generación;\nel diálogo anterior se des
 DM -> FE : Elige "Guardar en bitácora"
 FE -> NDC : POST /sessions/:sessionId/logs\n{type: "general", message: dialogueText}
 NDC -> SLS : addSessionLog(sessionId, "general", dialogueText)
-SLS -> DB : INSERT INTO SessionLog (type = "general")
-DB --> SLS : entrada creada
+SLS -> SLR : save(entrada general)
+SLR -> DB : INSERT INTO SessionLog (type = "general")
+DB --> SLR : entrada creada
+SLR --> SLS : entrada
 SLS --> NDC : sessionLog
 NDC --> FE : 201 Created
 FE --> DM : Diálogo guardado
@@ -68,8 +74,10 @@ FE --> DM : Diálogo guardado
 DM -> FE : Abre el historial de diálogos
 FE -> NDC : GET /sessions/:sessionId/logs?type=general
 NDC -> SLS : getSessionLogs(sessionId, "general")
-SLS -> DB : SELECT ... WHERE type = "general"
-DB --> SLS : entradas
+SLS -> SLR : findBySession(sessionId, "general")
+SLR -> DB : SELECT ... WHERE type = "general"
+DB --> SLR : entradas
+SLR --> SLS : entradas
 SLS --> NDC : logs[]
 NDC --> FE : 200 OK
 FE --> DM : Muestra los diálogos guardados

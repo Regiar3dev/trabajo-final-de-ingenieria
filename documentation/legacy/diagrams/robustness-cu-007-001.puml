@@ -2,51 +2,53 @@
 title Robustez — CU-007-001 Generar Diálogo de NPC (DM)
 
 skinparam shadowing false
-skinparam classAttributeIconSize 0
 skinparam linetype polyline
 left to right direction
-hide members
 
-class "DM" as DM << (A,#FFFFFF) actor >>
-class "Servicio de IA" as Ai << (A,#FFFFFF) actor >>
+actor "DM" as DM
+actor "Servicio de IA" as Ai
 
-class "Formulario\nParámetros del NPC" as BForm << (B,#AEDFF7) boundary >>
-class "Pantalla\nDiálogo Generado" as BRes << (B,#AEDFF7) boundary >>
-class "Pantalla\nHistorial de Diálogos" as BHist << (B,#AEDFF7) boundary >>
-class "Mensaje de Error\ndel Servicio" as BErr << (B,#AEDFF7) boundary >>
+boundary "P1 Diálogo\nParámetros del NPC" as BForm
+boundary "P2 Diálogo\nGenerado" as BRes
+boundary "P2 Aviso de Error\ndel Servicio" as BErr
+boundary "P3 Diálogo\nHistorial de Diálogos" as BHist
 
-class "Validar Parámetros\ny Sesión en Curso" as CVal << (C,#FFE0A3) control >>
-class "Generar Diálogo" as CGen << (C,#FFE0A3) control >>
-class "Manejar Falla\ndel Servicio" as CFail << (C,#FFE0A3) control >>
-class "Guardar en\nBitácora" as CSave << (C,#FFE0A3) control >>
-class "Consultar Historial" as CHist << (C,#FFE0A3) control >>
+control "Validar Parámetros\ny Sesión en Curso" as CVal
+control "Generar Diálogo" as CGen
+control "Manejar Falla\ndel Servicio" as CFail
+control "Guardar en\nBitácora" as CSave
+control "Consultar Historial" as CHist
 
-class "Sesión" as ESes << (E,#C8F0C8) entity >>
-class "Campaña y\nRuleSet" as ECamp << (E,#C8F0C8) entity >>
-class "Parámetros\ndel NPC" as EPar << (E,#C8F0C8) entity >>
-class "Diálogo\nGenerado" as EDia << (E,#C8F0C8) entity >>
-class "Entrada de\nBitácora (general)" as ELog << (E,#C8F0C8) entity >>
+entity "Sesión" as ESes
+entity "Campaña y\nRuleSet" as ECamp
+entity "Parámetros\ndel NPC" as EPar
+entity "Diálogo\nGenerado" as EDia
+entity "Entrada de\nBitácora (general)" as ELog
 
 DM -- BForm
 DM -- BRes
-DM -- BHist
 DM -- BErr
+DM -- BHist
 
-BForm --> CVal
-BRes --> CGen : regenerar
-BRes --> CSave : guardar
-BHist --> CHist
+BForm --> CVal : [Generar diálogo]
+CVal --> CGen : parámetros válidos
+CGen --> BRes : muestra [Generando…] y el diálogo
+BRes --> CGen : [Regenerar]
+BRes --> BForm : [Cambiar parámetros]
+BRes --> CSave : [Guardar en bitácora]
+BRes --> BRes : [Descartar]
+BErr --> CGen : [Reintentar]
+BForm --> BForm : [Cancelar]
+BHist --> CHist : abrir historial / [X]
 
 CVal --> ESes
 CVal --> EPar
-CVal --> CGen
 CGen --> ECamp : contexto
 CGen --> EPar
 CGen --> EDia
 CGen --> Ai : solicita generación
 CGen --> CFail : falla o tiempo agotado
 CFail --> BErr
-CGen --> BRes
 CSave --> EDia
 CSave --> ELog
 CHist --> ELog

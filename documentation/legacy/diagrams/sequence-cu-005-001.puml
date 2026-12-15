@@ -13,7 +13,8 @@ participant "RuleSetService" as RS
 participant "CharacterRepository" as CR
 participant "SessionEventRepository" as ER
 participant "SessionLogService" as SLS
-participant "SessionGateway" as GW
+participant "SessionLogRepository" as SLR
+participant "SocketEventPublisher\n(IEventPublisher)" as GW
 database "SQL Server" as DB
 
 == Registrar evento (CU-005-001, CU-005-004 a CU-005-008) ==
@@ -41,15 +42,16 @@ else sesión en curso
   else evento válido
     SES -> CR : findByIds(characterIds)
     CR -> DB : SELECT Character [...]
-    SES -> SES : applyEffect(event, personajes)\n(PV entre 0 y máximo)
+    SES -> SES : effectFor(type): IEventEffect\napply(personaje, evento) para cada destinatario\n(PV entre 0 y máximo)
     SES -> CR : saveAll(personajes)
     CR -> DB : UPDATE Character [...]
     SES -> ER : create(event, characterIds)
     ER -> DB : INSERT SessionEvent y SessionEventCharacter
     DB --> ER : evento creado
     SES -> SLS : logAction(sessionId, eventId, mensaje)
-    SLS -> DB : INSERT SessionLog (type = "action", source_event_id)
-    SES -> GW : emit(sessionId, event, personajes)
+    SLS -> SLR : save(entrada de acción)
+    SLR -> DB : INSERT SessionLog (type = "action", source_event_id)
+    SES -> GW : publish(sessionId, event)
     GW --> FEP : "session:event" por el canal session:{id}
     FEP --> Jugador : Ficha actualizada al instante
     SES --> EC : { event, sessionLog }
@@ -82,7 +84,8 @@ DM -> FE : Escribe una entrada de combate o general
 FE -> EC : POST /sessions/:sessionId/logs\n{type: "combat" | "general", message, characterIds[]}
 EC -> RoleMW : valida rol DM
 EC -> SLS : addSessionLog(sessionId, type, message, characterIds)
-SLS -> DB : INSERT SessionLog [...]
+SLS -> SLR : save(entrada)
+SLR -> DB : INSERT SessionLog [...]
 SLS --> EC : sessionLog
 EC --> FE : 201 Created
 
