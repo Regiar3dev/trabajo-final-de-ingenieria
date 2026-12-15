@@ -1,6 +1,6 @@
 # Informe de seguimiento del Trabajo Práctico
 
-> Ubicaciones calculadas con `scripts/cap10_locations.py` sobre el PDF del TFI (147 páginas). Las páginas son las impresas (las que muestra el pie de página). Este archivo se genera desde `documentation/informe-seguimiento.tpl.md`: para cambiar un criterio o su estado, editar la plantilla y volver a generarlo.
+> Ubicaciones calculadas con `scripts/cap10_locations.py` sobre el PDF del TFI (149 páginas). Las páginas son las impresas (las que muestra el pie de página). Este archivo se genera desde `documentation/informe-seguimiento.tpl.md`: para cambiar un criterio o su estado, editar la plantilla y volver a generarlo.
 
 - **Alumno/a o equipo:** Manuel Regiardo
 - **Comisión:** SAP-TFI-2026 - Comision A
