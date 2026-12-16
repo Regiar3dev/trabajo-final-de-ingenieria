@@ -20,6 +20,44 @@ Se dirige a personas con afinidad por las actividades recreativas grupales de ca
 \subsubsection{Segmentación conductual}
 Comprende a quienes participan en juegos de rol de mesa, ya sea de forma frecuente (campañas regulares) o esporádica. Ante la necesidad que el producto resuelve, este segmento experimenta una alta frustración por la fragmentación de la información (manuales físicos combinados con aplicaciones de notas aisladas o grupos de mensajería), que enlentece sus partidas. Busca herramientas que reduzcan la carga administrativa y simplifiquen la organización sin restar valor a la experiencia de estar frente a una mesa física con sus amigos.
 
+\subsubsection{Determinación del mercado meta}
+\label{sec:mercado-meta}
+Para cuantificar el mercado meta se parte de la población residente en cada alcance geográfico y se aplican las variables de segmentación de forma sucesiva \parencite{kotler2016}: cada paso reduce el conjunto anterior hasta llegar al grupo de consumidores al que se dirige la oferta. Se distinguen tres niveles. El \textbf{mercado total} es la población de partida. El \textbf{mercado disponible} reúne a los DMs que usan herramientas digitales y, por lo tanto, pueden adoptar el producto. El \textbf{mercado meta} está formado por los DMs dispuestos a pagar la suscripción premium, el segmento que sostiene los ingresos del proyecto.
+
+Los cálculos se realizan para los tres alcances geográficos que recorre el plan (el departamento Rosario, la Región Centro-Litoral formada por Santa Fe, Córdoba y Entre Ríos, y la Argentina completa) con los mismos porcentajes, de modo que los resultados son comparables entre sí.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}X|r|r|r|}
+\hline
+\textbf{Variable} & \textbf{Criterio} & \textbf{Rosario} & \textbf{Región Centro-Litoral} & \textbf{Argentina}\\ \hline
+Geográfica & Población residente (mercado total) & \mmPobRos & \mmPobReg & \mmPobArg\\ \hline
+Demográfica & Edad de 16 a 35 años (\mmShareEdad\,\%) & \mmEdadRos & \mmEdadReg & \mmEdadArg\\ \hline
+Psicográfica & Practican juegos de rol de mesa con regularidad (\mmPractica\,\%) & \mmPracticanRos & \mmPracticanReg & \mmPracticanArg\\ \hline
+Conductual (rol) & Dirigen la mesa como DM (\mmDMsPct\,\%) & \mmDmsRos & \mmDmsReg & \mmDmsArg\\ \hline
+& Participan como jugadores (\mmJugadoresPct\,\%) & \mmJugadoresRos & \mmJugadoresReg & \mmJugadoresArg\\ \hline
+Conductual (uso) & DMs que usan herramientas digitales (\mmDigital\,\%): \textbf{mercado disponible} & \textbf{\mmDigitalesRos} & \textbf{\mmDigitalesReg} & \textbf{\mmDigitalesArg}\\ \hline
+Conductual (compra) & DMs dispuestos a pagar una suscripción premium (\mmPremium\,\% del mercado disponible): \textbf{mercado meta} & \textbf{\mmMetaRos} & \textbf{\mmMetaReg} & \textbf{\mmMetaArg}\\ \hline
+\end{tabularx}
+\end{center}
+{\footnotesize Fuente: elaboración propia a partir de la población y los grupos de edad del Censo 2022 \parencite{indec2022,indec2022cuadros}. Rosario corresponde al departamento Rosario; el grupo de 16 a 35 años de cada alcance se calcula con la proporción nacional. Cada resultado se redondea al entero más cercano antes de aplicar el paso siguiente.}
+
+\medskip
+Los pasos se fundamentan de la siguiente manera.
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Población residente.} Es la población censada en 2022 en el departamento Rosario, en las provincias de Santa Fe, Córdoba y Entre Ríos, y en el total del país.
+  \item \textbf{Edad de 16 a 35 años.} Con los grupos quinquenales del censo, el segmento comprende \mmArgDieciseis{} personas en el país, el \mmShareEdad\,\% de la población: el grupo de 16 a 19 años se calcula a partir del de 15 a 19 años, y el de 35 años a partir del de 35 a 39 años, con una distribución uniforme dentro de cada grupo.
+  \item \textbf{Práctica regular.} Se estima que el \mmPractica\,\% de ese segmento juega al rol de mesa con regularidad, ya sea en campañas continuas o en grupos estables. Es una estimación propia, formulada a partir de la comunidad de juego de Rosario (clubes, agrupaciones universitarias y convenciones).
+  \item \textbf{Rol de DM.} Una mesa se compone de un DM y de cuatro a seis jugadores; se toma un promedio de cinco, de modo que uno de cada seis integrantes dirige la mesa (\mmDMsPct\,\%). Como cada mesa tiene un único DM, la cantidad de DMs coincide con la de mesas activas.
+  \item \textbf{Uso de herramientas digitales.} Se estima que el \mmDigital\,\% de los DMs gestiona sus partidas con alguna herramienta digital (aplicaciones de notas, hojas de cálculo o mensajería). Este grupo es el mercado disponible.
+  \item \textbf{Disposición a pagar.} Se estima que el \mmPremium\,\% de esos DMs, sobre todo los más experimentados, pagaría una suscripción por funciones avanzadas. Este grupo es el mercado meta.
+\end{enumerate}
+
+En consecuencia, el mercado meta del proyecto es de \mmMetaArg{} DMs en la Argentina: \mmMetaReg{} en la Región Centro-Litoral y \mmMetaRos{} en el departamento Rosario. Los \mmJugadoresArg{} jugadores de esas mesas son usuarios del plan gratuito y el público de la aplicación móvil.
+\iftfi
+Los objetivos de captación sobre este mercado se establecen en el Capítulo 6 (sección \ref{sec:participacion}) y se corresponden con la cantidad de suscriptores del plan financiero del Capítulo 8.
+\fi
+
 \subsection{Grupos diferenciados de consumidores}
 Dado que el modelo es B2C con un componente C2C, los grupos se identifican desde la lógica de consumidores individuales y no de empresas. No obstante, los creadores de contenido del \textit{marketplace} pueden analizarse con una lógica híbrida, ya que actúan como pequeños oferentes dentro de la plataforma.
 
