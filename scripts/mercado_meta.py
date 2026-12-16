@@ -75,6 +75,15 @@ for nombre, s in zip(NOMBRES, SUSCRIPTORES):
     m(f'mmPctDisponible{nombre}', pct(s / rows['Arg']['digitales']))
     m(f'mmPctMeta{nombre}', pct(s / rows['Arg']['meta']))
 
+# Sensibilidad al porcentaje de práctica regular (el supuesto con mayor efecto sobre el mercado meta)
+SENSIBILIDAD = [('A', 0.01), ('B', 0.02), ('C', 0.03), ('D', 0.05)]
+for letra, p in SENSIBILIDAD:
+    edad = rows['Arg']['edad']
+    meta_p = r(r(r(r(edad * p) / (JUGADORES_POR_MESA + 1)) * P_DIGITAL) * P_PREMIUM)
+    m(f'mmSensPractica{letra}', pct(p, 0))
+    m(f'mmSensMeta{letra}', fmt(meta_p))
+    m(f'mmSensPct{letra}', pct(SUSCRIPTORES[2] / meta_p))
+
 with open(OUT, 'w') as fh:
     fh.write('% Generado por scripts/mercado_meta.py. No editar a mano.\n' + '\n'.join(macros) + '\n')
 
@@ -82,5 +91,9 @@ if __name__ == '__main__':
     print(f'16 a 35 años (Argentina): {fmt(ARG_16_35)} ({pct(SHARE_16_35, 2)} %)')
     for k, d in rows.items():
         print(k, {f: fmt(v) for f, v in d.items()})
+    for letra, p in SENSIBILIDAD:
+        edad = rows['Arg']['edad']
+        meta_p = r(r(r(r(edad * p) / (JUGADORES_POR_MESA + 1)) * P_DIGITAL) * P_PREMIUM)
+        print(f'Sensibilidad {pct(p, 0)} %: mercado meta {fmt(meta_p)}, participación año 3 {pct(SUSCRIPTORES[2] / meta_p)} %')
     for i, s in enumerate(SUSCRIPTORES, 1):
         print(f'Año {i}: {fmt(s)} suscriptores = {pct(s / rows["Arg"]["digitales"])} % del mercado disponible, {pct(s / rows["Arg"]["meta"])} % del mercado meta')

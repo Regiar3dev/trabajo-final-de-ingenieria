@@ -47,11 +47,41 @@ Los pasos se fundamentan de la siguiente manera.
 \begin{enumerate}[label=\arabic*.]
   \item \textbf{Población residente.} Es la población censada en 2022 en el departamento Rosario, en las provincias de Santa Fe, Córdoba y Entre Ríos, y en el total del país.
   \item \textbf{Edad de 16 a 35 años.} Con los grupos quinquenales del censo, el segmento comprende \mmArgDieciseis{} personas en el país, el \mmShareEdad\,\% de la población: el grupo de 16 a 19 años se calcula a partir del de 15 a 19 años, y el de 35 años a partir del de 35 a 39 años, con una distribución uniforme dentro de cada grupo.
-  \item \textbf{Práctica regular.} Se estima que el \mmPractica\,\% de ese segmento juega al rol de mesa con regularidad, ya sea en campañas continuas o en grupos estables. Es una estimación propia, formulada a partir de la comunidad de juego de Rosario (clubes, agrupaciones universitarias y convenciones).
-  \item \textbf{Rol de DM.} Una mesa se compone de un DM y de cuatro a seis jugadores; se toma un promedio de cinco, de modo que uno de cada seis integrantes dirige la mesa (\mmDMsPct\,\%). Como cada mesa tiene un único DM, la cantidad de DMs coincide con la de mesas activas.
-  \item \textbf{Uso de herramientas digitales.} Se estima que el \mmDigital\,\% de los DMs gestiona sus partidas con alguna herramienta digital (aplicaciones de notas, hojas de cálculo o mensajería). Este grupo es el mercado disponible.
+  \item \textbf{Práctica regular.} Se estima que el \mmPractica\,\% de ese segmento juega al rol de mesa con regularidad, ya sea en campañas continuas o en grupos estables. La comunidad rolera argentina es federal y está en crecimiento: el censo rolero de Tomate20 reunió 2.902 respuestas de todas las provincias \parencite{pukacz2024}; en Rosario, Rosario Juega Rol se realiza todos los años y su edición de 2025 convocó a cientos de personas \parencite{lacapital2025}, y en 2023 se desarrolló junto con Cultura en Juego, con capacidad para 500 jugadores simultáneos y la participación de más de doce clubes de la región \parencite{rosario32023}. Estas fuentes muestran una comunidad activa y organizada, pero no cuantifican a los jugadores regulares; por eso el porcentaje es una estimación propia, formulada a partir de la comunidad de juego de Rosario (clubes, agrupaciones universitarias y convenciones), y su efecto se analiza más adelante.
+  \item \textbf{Rol de DM.} Una mesa se compone de un DM y de cuatro a seis jugadores \parencite{maudet2020}; se toma un promedio de cinco, de modo que uno de cada seis integrantes dirige la mesa (\mmDMsPct\,\%). Como cada mesa tiene un único DM, la cantidad de DMs coincide con la de mesas activas.
+  \item \textbf{Uso de herramientas digitales.} Una encuesta a 135 DMs de España y Latinoamérica indica que el 90\,\% usa al menos una herramienta digital y que el 81\,\% emplea aplicaciones de organización y comunicación, como Discord o Telegram \parencite{gomez2026}. Como esa muestra se reclutó en línea y tiende a sobrestimar el uso digital, se adopta un valor más conservador: el \mmDigital\,\% de los DMs gestiona sus partidas con alguna herramienta digital (aplicaciones de notas, hojas de cálculo o mensajería). Este grupo es el mercado disponible.
   \item \textbf{Disposición a pagar.} Se estima que el \mmPremium\,\% de esos DMs, sobre todo los más experimentados, pagaría una suscripción por funciones avanzadas. Este grupo es el mercado meta.
 \end{enumerate}
+
+\paragraph{Sensibilidad al porcentaje de práctica regular.} El porcentaje de práctica regular es el supuesto de mayor efecto sobre el mercado meta, porque todos los pasos siguientes se aplican sobre él. La tabla siguiente muestra el mercado meta nacional para distintos valores y mantiene los demás porcentajes.
+
+\begin{center}
+\small
+\iftfi
+\begin{tabularx}{\textwidth}{|X|r|r|}
+\hline
+\textbf{Práctica regular (16 a 35 años)} & \textbf{Mercado meta (DMs)} & \textbf{Participación necesaria en el año 3}\\ \hline
+\mmSensPracticaA\,\% & \mmSensMetaA & \mmSensPctA\,\%\\ \hline
+\mmSensPracticaB\,\% & \mmSensMetaB & \mmSensPctB\,\%\\ \hline
+\textbf{\mmSensPracticaC\,\% (valor adoptado)} & \textbf{\mmSensMetaC} & \textbf{\mmSensPctC\,\%}\\ \hline
+\mmSensPracticaD\,\% & \mmSensMetaD & \mmSensPctD\,\%\\ \hline
+\end{tabularx}
+\else
+\begin{tabularx}{\textwidth}{|X|r|}
+\hline
+\textbf{Práctica regular (16 a 35 años)} & \textbf{Mercado meta (DMs)}\\ \hline
+\mmSensPracticaA\,\% & \mmSensMetaA\\ \hline
+\mmSensPracticaB\,\% & \mmSensMetaB\\ \hline
+\textbf{\mmSensPracticaC\,\% (valor adoptado)} & \textbf{\mmSensMetaC}\\ \hline
+\mmSensPracticaD\,\% & \mmSensMetaD\\ \hline
+\end{tabularx}
+\fi
+\end{center}
+\iftfi
+La participación necesaria es la proporción del mercado meta que debe suscribirse en el año 3 para alcanzar los \mmSubsTres{} suscriptores del plan financiero (Capítulo 8). Un valor menor de práctica regular reduce el mercado meta y exige una participación mayor; por eso el valor adoptado se contrastará con los resultados de la encuesta del Capítulo 6.
+\else
+Un valor menor de práctica regular reduce el mercado meta y, con él, la participación que el proyecto puede alcanzar sobre ese mercado.
+\fi
 
 En consecuencia, el mercado meta del proyecto es de \mmMetaArg{} DMs en la Argentina: \mmMetaReg{} en la Región Centro-Litoral y \mmMetaRos{} en el departamento Rosario. Los \mmJugadoresArg{} jugadores de esas mesas son usuarios del plan gratuito y el público de la aplicación móvil.
 \iftfi
