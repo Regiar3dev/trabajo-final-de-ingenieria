@@ -1,0 +1,35 @@
+@startuml cfg-suggest
+title Grafo de flujo de control — DateSuggestionPolicy.suggest
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ArrowFontSize 11
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam rectangle<<decision>> {
+  BackgroundColor #FFE0A3
+}
+skinparam rectangle<<fin>> {
+  BackgroundColor #C8F0C8
+}
+rectangle "N1\nTotalizar votos de cada propuesta\ny descartar las que no tienen votos" as N1
+rectangle "N2  D1\n¿no quedan propuestas con votos?" as N2 <<decision>>
+rectangle "N3\nreturn null" as N3 <<fin>>
+rectangle "N4\nOrdenar por «sí» (desc) y «no» (asc)\nbest = primera, second = segunda" as N4
+rectangle "N5  D2\n¿existe second?" as N5 <<decision>>
+rectangle "N6  D3\n¿second.yes == best.yes?" as N6 <<decision>>
+rectangle "N7  D4\n¿second.no == best.no?" as N7 <<decision>>
+rectangle "N8\nreturn null (empate)" as N8 <<fin>>
+rectangle "N9\nreturn best.id" as N9 <<fin>>
+N1 --> N2
+N2 --> N3 : sí
+N2 --> N4 : no
+N4 --> N5
+N5 --> N6 : sí
+N5 --> N9 : no
+N6 --> N7 : sí
+N6 --> N9 : no
+N7 --> N8 : sí
+N7 --> N9 : no
+@enduml

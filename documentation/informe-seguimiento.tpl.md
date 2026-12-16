@@ -108,11 +108,11 @@
 
 | Estado | Criterio | Tipo de referencia | Ubicación en el documento |
 |---|---|---|---|
-| ⬜ Pendiente | Unidad, especificación y dominio de entrada definidos | — | — |
-| ⬜ Pendiente | Grafo de flujo de control construido | — | — |
-| ⬜ Pendiente | Criterio de cobertura declarado | — | — |
-| ⬜ Pendiente | Conjunto de pruebas satisface el criterio | — | — |
-| ⬜ Pendiente | Cobertura medida y evidencia adjunta | — | — |
-| ⬜ Pendiente | Casos normales, límites y fallas incluidos | — | — |
-| ⬜ Pendiente | Pruebas re-ejecutables y resultado registrado | — | — |
-| ⬜ Pendiente | Trazabilidad hasta TEST comprobada | — | — |
+| ✅ Cumple | Unidad, especificación y dominio de entrada definidos | Sección | Página {{P:10.5.7.1}}, sección 10.5.7.1 |
+| ✅ Cumple | Grafo de flujo de control construido | Figura o diagrama | Páginas {{FP:Grafo de flujo de control}}. Figuras {{FL:Grafo de flujo de control}}. |
+| ✅ Cumple | Criterio de cobertura declarado | Sección | Página {{P:10.5.7.3}}, sección 10.5.7.3 |
+| ✅ Cumple | Conjunto de pruebas satisface el criterio | Sección | Páginas {{PL:10.5.7.4,10.5.7.5}}, secciones 10.5.7.4 y 10.5.7.5 |
+| ✅ Cumple | Cobertura medida y evidencia adjunta | Sección | Página {{P:10.5.7.5}}, sección 10.5.7.5 |
+| ✅ Cumple | Casos normales, límites y fallas incluidos | Sección | Página {{P:10.5.7.4}}, sección 10.5.7.4 |
+| ✅ Cumple | Pruebas re-ejecutables y resultado registrado | Sección | Página {{P:10.5.7.5}}, sección 10.5.7.5 |
+| ✅ Cumple | Trazabilidad hasta TEST comprobada | Sección | Página {{P:10.5.7.4}}, sección 10.5.7.4 |

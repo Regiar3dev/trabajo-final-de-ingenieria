@@ -10,7 +10,7 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 if [ -n "${DOCS_SRC:-}" ]; then
   rsync -rt --delete --exclude .git --exclude .obsidian --exclude drafts "$DOCS_SRC/" "$root/documentation/legacy/"
 fi
-diagramas="domain-diagram component-architecture component-npc-dialogue-service class-ruleset-patterns class-ai-provider-facade class-full"
+diagramas="cfg-suggest cfg-isbanned domain-diagram component-architecture component-npc-dialogue-service class-ruleset-patterns class-ai-provider-facade class-full"
 for c in 002-001 004-001 005-001 006-001 007-001; do
   diagramas="$diagramas uc-cu-$c robustness-cu-$c sequence-cu-$c class-cu-$c"
 done

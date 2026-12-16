@@ -1,12 +1,12 @@
 # Informe de seguimiento del Trabajo Práctico
 
-> Ubicaciones calculadas con `scripts/cap10_locations.py` sobre el PDF del TFI (150 páginas). Las páginas son las impresas (las que muestra el pie de página). Este archivo se genera desde `documentation/informe-seguimiento.tpl.md`: para cambiar un criterio o su estado, editar la plantilla y volver a generarlo.
+> Ubicaciones calculadas con `scripts/cap10_locations.py` sobre el PDF del TFI (154 páginas). Las páginas son las impresas (las que muestra el pie de página). Este archivo se genera desde `documentation/informe-seguimiento.tpl.md`: para cambiar un criterio o su estado, editar la plantilla y volver a generarlo.
 
 - **Alumno/a o equipo:** Manuel Regiardo
 - **Comisión:** SAP-TFI-2026 - Comision A
 - **Documento borrador:** [Abrir borrador](https://github.com/Regiar3dev/trabajo-final-de-ingenieria/releases/download/entrega-2026-11-17-pr4/TFI_Regiardo_Manuel.pdf) (actualizar el enlace con el release nuevo)
 - **Fecha de generación:** 16/12/2026
-- **Avance referenciado:** 49/59 criterios
+- **Avance referenciado:** 57/59 criterios
 
 ## Requerimientos
 
@@ -108,11 +108,11 @@
 
 | Estado | Criterio | Tipo de referencia | Ubicación en el documento |
 |---|---|---|---|
-| ⬜ Pendiente | Unidad, especificación y dominio de entrada definidos | — | — |
-| ⬜ Pendiente | Grafo de flujo de control construido | — | — |
-| ⬜ Pendiente | Criterio de cobertura declarado | — | — |
-| ⬜ Pendiente | Conjunto de pruebas satisface el criterio | — | — |
-| ⬜ Pendiente | Cobertura medida y evidencia adjunta | — | — |
-| ⬜ Pendiente | Casos normales, límites y fallas incluidos | — | — |
-| ⬜ Pendiente | Pruebas re-ejecutables y resultado registrado | — | — |
-| ⬜ Pendiente | Trazabilidad hasta TEST comprobada | — | — |
+| ✅ Cumple | Unidad, especificación y dominio de entrada definidos | Sección | Página 147, sección 10.5.7.1 |
+| ✅ Cumple | Grafo de flujo de control construido | Figura o diagrama | Páginas 148 y 149. Figuras 48 y 49. |
+| ✅ Cumple | Criterio de cobertura declarado | Sección | Página 149, sección 10.5.7.3 |
+| ✅ Cumple | Conjunto de pruebas satisface el criterio | Sección | Páginas 149 y 150, secciones 10.5.7.4 y 10.5.7.5 |
+| ✅ Cumple | Cobertura medida y evidencia adjunta | Sección | Página 150, sección 10.5.7.5 |
+| ✅ Cumple | Casos normales, límites y fallas incluidos | Sección | Página 149, sección 10.5.7.4 |
+| ✅ Cumple | Pruebas re-ejecutables y resultado registrado | Sección | Página 150, sección 10.5.7.5 |
+| ✅ Cumple | Trazabilidad hasta TEST comprobada | Sección | Página 149, sección 10.5.7.4 |

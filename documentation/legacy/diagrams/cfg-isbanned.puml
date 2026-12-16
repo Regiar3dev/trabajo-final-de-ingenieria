@@ -1,0 +1,35 @@
+@startuml cfg-isbanned
+title Grafo de flujo de control — CampaignRuleSetDecorator.isBanned
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ArrowFontSize 11
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam rectangle<<decision>> {
+  BackgroundColor #FFE0A3
+}
+skinparam rectangle<<fin>> {
+  BackgroundColor #C8F0C8
+}
+rectangle "N1  D1\n¿hay un override «ban» directo\nsobre el objetivo?" as N1 <<decision>>
+rectangle "N2\nreturn true" as N2 <<fin>>
+rectangle "N3  D2\n¿targetType es «category»?" as N3 <<decision>>
+rectangle "N4\nreturn false" as N4 <<fin>>
+rectangle "N5  D3\n¿targetType es «spell»?" as N5 <<decision>>
+rectangle "N6\nreturn ¿hay ban sobre la categoría «spells»?" as N6 <<fin>>
+rectangle "N7\ncategoryBans = overrides de categoría con ban" as N7
+rectangle "N8  D4\n¿categoryBans está vacío?" as N8 <<decision>>
+rectangle "N9\nreturn false" as N9 <<fin>>
+rectangle "N10\nitem = proveedor.getItem(key)\nreturn ¿alguna categoría baneada es item.category?" as N10 <<fin>>
+N1 --> N2 : sí
+N1 --> N3 : no
+N3 --> N4 : sí
+N3 --> N5 : no
+N5 --> N6 : sí
+N5 --> N7 : no
+N7 --> N8
+N8 --> N9 : sí
+N8 --> N10 : no
+@enduml
