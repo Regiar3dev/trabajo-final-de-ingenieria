@@ -109,10 +109,10 @@
 | Estado | Criterio | Tipo de referencia | Ubicación en el documento |
 |---|---|---|---|
 | ✅ Cumple | Unidad, especificación y dominio de entrada definidos | Sección | Página 147, sección 10.5.7.1 |
-| ✅ Cumple | Grafo de flujo de control construido | Figura o diagrama | Páginas 148 y 149. Figuras 48 y 49. |
+| ✅ Cumple | Grafo de flujo de control construido | Figura o diagrama | Páginas 147 y 148. Figuras 48 y 49. |
 | ✅ Cumple | Criterio de cobertura declarado | Sección | Página 149, sección 10.5.7.3 |
-| ✅ Cumple | Conjunto de pruebas satisface el criterio | Sección | Páginas 149 y 150, secciones 10.5.7.4 y 10.5.7.5 |
-| ✅ Cumple | Cobertura medida y evidencia adjunta | Sección | Página 150, sección 10.5.7.5 |
+| ✅ Cumple | Conjunto de pruebas satisface el criterio | Sección | Páginas 149, secciones 10.5.7.4 y 10.5.7.5 |
+| ✅ Cumple | Cobertura medida y evidencia adjunta | Sección | Página 149, sección 10.5.7.5 |
 | ✅ Cumple | Casos normales, límites y fallas incluidos | Sección | Página 149, sección 10.5.7.4 |
-| ✅ Cumple | Pruebas re-ejecutables y resultado registrado | Sección | Página 150, sección 10.5.7.5 |
+| ✅ Cumple | Pruebas re-ejecutables y resultado registrado | Sección | Página 149, sección 10.5.7.5 |
 | ✅ Cumple | Trazabilidad hasta TEST comprobada | Sección | Página 149, sección 10.5.7.4 |

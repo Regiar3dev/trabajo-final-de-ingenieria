@@ -1,35 +1,32 @@
 @startuml cfg-suggest
 title Grafo de flujo de control — DateSuggestionPolicy.suggest
 skinparam shadowing false
-skinparam defaultFontSize 12
-skinparam ArrowFontSize 11
-skinparam rectangle {
-  BackgroundColor #FFFFFF
+skinparam defaultFontSize 14
+skinparam ArrowFontSize 12
+skinparam usecase {
   BorderColor #333333
+  FontSize 16
 }
-skinparam rectangle<<decision>> {
-  BackgroundColor #FFE0A3
-}
-skinparam rectangle<<fin>> {
-  BackgroundColor #C8F0C8
-}
-rectangle "N1\nTotalizar votos de cada propuesta\ny descartar las que no tienen votos" as N1
-rectangle "N2  D1\n¿no quedan propuestas con votos?" as N2 <<decision>>
-rectangle "N3\nreturn null" as N3 <<fin>>
-rectangle "N4\nOrdenar por «sí» (desc) y «no» (asc)\nbest = primera, second = segunda" as N4
-rectangle "N5  D2\n¿existe second?" as N5 <<decision>>
-rectangle "N6  D3\n¿second.yes == best.yes?" as N6 <<decision>>
-rectangle "N7  D4\n¿second.no == best.no?" as N7 <<decision>>
-rectangle "N8\nreturn null (empate)" as N8 <<fin>>
-rectangle "N9\nreturn best.id" as N9 <<fin>>
+skinparam nodesep 40
+skinparam ranksep 40
+top to bottom direction
+usecase "  1  " as N1 #FFFFFF
+usecase "  2  " as N2 #FFE0A3
+usecase "  3  " as N3 #C8F0C8
+usecase "  4  " as N4 #FFFFFF
+usecase "  5  " as N5 #FFE0A3
+usecase "  6  " as N6 #FFE0A3
+usecase "  7  " as N7 #FFE0A3
+usecase "  8  " as N8 #C8F0C8
+usecase "  9  " as N9 #C8F0C8
 N1 --> N2
-N2 --> N3 : sí
-N2 --> N4 : no
+N2 --> N3 : V
+N2 --> N4 : F
 N4 --> N5
-N5 --> N6 : sí
-N5 --> N9 : no
-N6 --> N7 : sí
-N6 --> N9 : no
-N7 --> N8 : sí
-N7 --> N9 : no
+N5 --> N6 : V
+N5 --> N9 : F
+N6 --> N7 : V
+N6 --> N9 : F
+N7 --> N8 : V
+N7 --> N9 : F
 @enduml

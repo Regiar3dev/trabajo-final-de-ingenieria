@@ -202,9 +202,40 @@ Dominio de entrada & Lista de propuestas (vacía o no); cada una con una lista d
 \end{longtable}}
 
 \paragraph{Grafos de flujo de control.}
-Cada nodo agrupa las sentencias que se ejecutan en secuencia y cada nodo de decisión tiene dos arcos de salida. Los grafos tienen complejidad ciclomática $V(G)=5$ (cuatro decisiones más uno) en ambas unidades.
-\figdiag{regiardo_manuel/cfg-suggest}{Grafo de flujo de control de DateSuggestionPolicy.suggest.}{0.55}
-\figdiag{regiardo_manuel/cfg-isbanned}{Grafo de flujo de control de CampaignRuleSetDecorator.isBanned.}{0.55}
+Cada nodo, representado por un círculo numerado, agrupa las sentencias que se ejecutan en secuencia; los nodos de decisión (naranja) tienen dos arcos, rotulados V (verdadero) y F (falso), y los nodos de salida (verde) terminan la ejecución. Las tablas siguientes asocian cada número con las sentencias que agrupa. Los grafos tienen complejidad ciclomática $V(G)=5$ (cuatro decisiones más uno) en ambas unidades.
+\figdiag{regiardo_manuel/cfg-suggest}{Grafo de flujo de control de DateSuggestionPolicy.suggest.}{0.4}
+Nodos de \texttt{suggest}:
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|p{1.4cm}|p{2.6cm}|>{\raggedright\arraybackslash}p{10.8cm}|}
+\hline
+\textbf{Nodo} & \textbf{Tipo} & \textbf{Sentencias que agrupa} \\ \hline
+1 & Secuencial & Totaliza los votos de cada propuesta y descarta las que no tienen votos. \\ \hline
+2 & Decisión (D1) & ¿No quedan propuestas con votos? \\ \hline
+3 & Salida & Devuelve nulo. \\ \hline
+4 & Secuencial & Ordena por votos «sí» (descendente) y «no» (ascendente); toma la primera (\texttt{best}) y la segunda (\texttt{second}). \\ \hline
+5 & Decisión (D2) & ¿Existe la segunda propuesta? \\ \hline
+6 & Decisión (D3) & ¿La segunda tiene los mismos votos «sí» que la primera? \\ \hline
+7 & Decisión (D4) & ¿La segunda tiene los mismos votos «no» que la primera? \\ \hline
+8 & Salida & Devuelve nulo (empate). \\ \hline
+9 & Salida & Devuelve el identificador de la primera propuesta. \\ \hline
+\end{longtable}}
+\figdiag{regiardo_manuel/cfg-isbanned}{Grafo de flujo de control de CampaignRuleSetDecorator.isBanned.}{0.4}
+Nodos de \texttt{isBanned}:
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|p{1.4cm}|p{2.6cm}|>{\raggedright\arraybackslash}p{10.8cm}|}
+\hline
+\textbf{Nodo} & \textbf{Tipo} & \textbf{Sentencias que agrupa} \\ \hline
+1 & Decisión (D1) & ¿Hay un override de baneo directo sobre el objetivo? \\ \hline
+2 & Salida & Devuelve verdadero. \\ \hline
+3 & Decisión (D2) & ¿El tipo del objetivo es categoría? \\ \hline
+4 & Salida & Devuelve falso. \\ \hline
+5 & Decisión (D3) & ¿El tipo del objetivo es hechizo? \\ \hline
+6 & Salida & Devuelve si la campaña banea la categoría de magia. \\ \hline
+7 & Secuencial & Obtiene los baneos de categoría de la campaña. \\ \hline
+8 & Decisión (D4) & ¿No hay baneos de categoría? \\ \hline
+9 & Salida & Devuelve falso. \\ \hline
+10 & Salida & Consulta el ítem al proveedor base y devuelve si su categoría está baneada. \\ \hline
+\end{longtable}}
 
 \paragraph{Criterio de cobertura.}
 Se adopta la cobertura de ramas: el conjunto de pruebas debe recorrer, al menos una vez, cada una de las salidas verdadera y falsa de todas las decisiones (D1 a D4 en cada unidad). Es más exigente que la cobertura de sentencias y suficiente para unidades con decisiones simples. La meta es el 100~\% de las ramas de ambas unidades.
