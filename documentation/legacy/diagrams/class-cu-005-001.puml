@@ -52,7 +52,9 @@ class GeneralEntry <<Entity>> {
 }
 
 interface IEventEffect <<Strategy>> {
-  + apply(character: Character, event: SessionEvent): void
+  + validate(campaignId: number, event: EventInput): void
+  + apply(character: Character, event: EventInput): Character
+  + describe(before: Character, after: Character, event: EventInput): string
 }
 class DamageEffect <<Strategy>> {
 }
@@ -66,28 +68,31 @@ class CustomEffect <<Strategy>> {
 }
 
 class SessionEventService <<Service>> {
-  + registerEvent(sessionId: number, type: string, value: number, characterIds: number[], payload: object): SessionEvent
+  + registerEvent(sessionId: number, request: RegisterEventRequest): EventResult
   + getEventsBySession(sessionId: number): SessionEvent[]
   - effectFor(type: string): IEventEffect
 }
 class SessionLogService <<Service>> {
   + addSessionLog(sessionId: number, type: string, message: string): SessionLogEntry
   + getSessionLogs(sessionId: number, type?: string): SessionLogEntry[]
-  + logAction(sessionId: number, eventId: number, message: string): ActionEntry
+  + logAction(sessionId: number, eventId: number, message: string, characterIds: number[]): ActionEntry
+}
+interface IBannedItemsLookup {
+  + findBanned(campaignId: number, itemKeys: string[]): string[]
 }
 class RuleSetService <<Service>> {
-  + isBanned(campaignId: number, targetKey: string): boolean
+  + findBanned(campaignId: number, itemKeys: string[]): string[]
 }
 interface IEventPublisher {
-  + publish(sessionId: number, event: SessionEvent): void
+  + publish(sessionId: number, notification: EventResult): void
 }
 class SocketEventPublisher {
   - authenticateHandshake(token: string): TokenPayload
   - joinRoom(socket, sessionId: number): void
 }
 interface ISessionEventRepository {
-  + save(event: SessionEvent, characterIds: number[]): SessionEvent
-  + findBySession(sessionId: number): SessionEvent[]
+  + save(event: NewSessionEvent): SessionEvent
+  + findBySession(sessionId: number, type?: string): SessionEvent[]
 }
 interface ISessionLogRepository {
   + save(entry: SessionLogEntry): SessionLogEntry
@@ -111,13 +116,16 @@ SessionEventService --> ISessionEventRepository
 SessionEventService --> SessionLogService : entrada de acción
 SessionEventService --> IEventPublisher : difunde
 SessionLogService --> ISessionLogRepository
-LootEffect ..> RuleSetService : rechaza ítems baneados
+LootEffect --> IBannedItemsLookup : rechaza ítems baneados
+IBannedItemsLookup <|.. RuleSetService
 IEventPublisher <|.. SocketEventPublisher
 
 note bottom of IEventEffect
   Interfaz: oculta cómo cada tipo de evento modifica al personaje
   (su secreto). Daño y curación mantienen los puntos de vida entre
   0 y el máximo; agregar un tipo no modifica a los existentes.
+  validate rechaza el evento antes de modificar nada; apply devuelve
+  el personaje nuevo sin alterar el original.
 end note
 
 note bottom of IEventPublisher

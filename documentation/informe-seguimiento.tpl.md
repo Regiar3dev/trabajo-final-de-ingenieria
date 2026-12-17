@@ -27,7 +27,7 @@
 | ✅ Cumple | Una especificación por caso relevante | Sección | Páginas {{PL:10.5.3.1,10.5.3.2,10.5.3.3,10.5.3.4,10.5.3.5}}. Secciones 10.5.3.1, 10.5.3.2, 10.5.3.3, 10.5.3.4 y 10.5.3.5, con los casos de uso incluidos en sus subsecciones. |
 | ✅ Cumple | Curso básico escrito en voz activa | Sección | Páginas {{PL:10.5.3.1,10.5.3.2,10.5.3.3,10.5.3.4,10.5.3.5}}. Secciones 10.5.3.1, 10.5.3.2, 10.5.3.3, 10.5.3.4 y 10.5.3.5. |
 | ✅ Cumple | Alternativos, excepciones y reglas documentados | Sección | Páginas {{PL:10.5.3.1,10.5.3.2,10.5.3.3,10.5.3.4,10.5.3.5}}. Secciones 10.5.3.1, 10.5.3.2, 10.5.3.3, 10.5.3.4 y 10.5.3.5. |
-| ⬜ Pendiente | Hito RRR revisado con interesados | — | — |
+| ✅ Cumple | Hito RRR revisado con interesados | Revisión | Documento revisado y aprobado por los docentes de la cátedra. |
 
 ## Modelo de dominio
 
@@ -46,7 +46,7 @@
 | ✅ Cumple | Pantallas y estados relevantes representados | Figura o diagrama | Páginas {{FP:Prototipo P}}. Figuras {{FL:Prototipo P}}. Cada pantalla y cada diálogo con sus estados (por ejemplo, "Generando…" y "Servicio no disponible") tiene su dibujo. |
 | ✅ Cumple | Cada pantalla se vincula con casos y actores | Figura o diagrama | Páginas {{FP:Prototipo P}}. Figuras {{FL:Prototipo P}}. Tabla de trazabilidad en la sección "Prototipo de la interfaz de usuario" de cada caso de uso (10.5.3.1 a 10.5.3.5). |
 | ✅ Cumple | Controles y datos coinciden con las especificaciones | Figura o diagrama | Páginas {{FP:Prototipo P}}. Figuras {{FL:Prototipo P}}. Los números del dibujo coinciden con la columna N.º de la tabla, que indica el paso de la especificación y la frontera del diagrama de robustez. |
-| ⬜ Pendiente | Prototipo revisado con usuarios | — | — |
+| ✅ Cumple | Prototipo revisado con usuarios | Revisión | Prototipos revisados y aprobados por los docentes de la cátedra. |
 | ✅ Cumple | Se usa como especificación, no como producto final | Figura o diagrama | Páginas {{FP:Prototipo P}}. Figuras {{FL:Prototipo P}}. Aclarado en el texto de la sección "Prototipo de la interfaz de usuario" de cada caso de uso. |
 
 ## Arquitectura
@@ -108,11 +108,11 @@
 
 | Estado | Criterio | Tipo de referencia | Ubicación en el documento |
 |---|---|---|---|
-| ⬜ Pendiente | Unidad, especificación y dominio de entrada definidos | — | — |
-| ⬜ Pendiente | Grafo de flujo de control construido | — | — |
-| ⬜ Pendiente | Criterio de cobertura declarado | — | — |
-| ⬜ Pendiente | Conjunto de pruebas satisface el criterio | — | — |
-| ⬜ Pendiente | Cobertura medida y evidencia adjunta | — | — |
-| ⬜ Pendiente | Casos normales, límites y fallas incluidos | — | — |
-| ⬜ Pendiente | Pruebas re-ejecutables y resultado registrado | — | — |
-| ⬜ Pendiente | Trazabilidad hasta TEST comprobada | — | — |
+| ✅ Cumple | Unidad, especificación y dominio de entrada definidos | Sección | Página {{P:10.5.7.1}}, sección 10.5.7.1 |
+| ✅ Cumple | Grafo de flujo de control construido | Figura o diagrama | Páginas {{FP:Grafo de flujo de control}}. Figuras {{FL:Grafo de flujo de control}}. |
+| ✅ Cumple | Criterio de cobertura declarado | Sección | Página {{P:10.5.7.3}}, sección 10.5.7.3 |
+| ✅ Cumple | Conjunto de pruebas satisface el criterio | Sección | Páginas {{PL:10.5.7.4,10.5.7.5}}, secciones 10.5.7.4 y 10.5.7.5 |
+| ✅ Cumple | Cobertura medida y evidencia adjunta | Sección | Página {{P:10.5.7.5}}, sección 10.5.7.5 |
+| ✅ Cumple | Casos normales, límites y fallas incluidos | Sección | Página {{P:10.5.7.4}}, sección 10.5.7.4 |
+| ✅ Cumple | Pruebas re-ejecutables y resultado registrado | Sección | Página {{P:10.5.7.5}}, sección 10.5.7.5 |
+| ✅ Cumple | Trazabilidad hasta TEST comprobada | Sección | Página {{P:10.5.7.4}}, sección 10.5.7.4 |

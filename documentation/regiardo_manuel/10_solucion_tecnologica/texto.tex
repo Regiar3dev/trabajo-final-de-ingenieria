@@ -189,5 +189,92 @@ Se presenta la vista general del backend y, luego, el diagrama de clases de cada
 
 \iftfi
 \subsubsection{Especificación de casos de prueba}
-\pendtxt
+Las pruebas estructurales (de caja blanca) se diseñan a partir del código de dos unidades del backend elegidas por su lógica de decisión: la política que sugiere una fecha de sesión y el decorador que determina si un elemento está prohibido en una campaña. Ambas son funciones sin efectos secundarios, lo que permite ejercitar cada decisión de forma aislada.
+
+\paragraph{Unidades, especificación y dominio de entrada.}
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash\bfseries}p{3.2cm}|>{\raggedright\arraybackslash}p{5.9cm}|>{\raggedright\arraybackslash}p{5.9cm}|}
+\hline
+ & \textbf{DateSuggestionPolicy.suggest} & \textbf{CampaignRuleSetDecorator.isBanned} \\ \hline
+Ubicación & {\small\path{modules/session/dateSuggestionPolicy.ts}} & {\small\path{modules/ruleset/providers/CampaignRuleSetDecorator.ts}} \\ \hline
+Especificación & Dadas las propuestas de fecha con sus votos, devuelve el identificador de la que tiene más votos «sí»; ante empate, la de menos votos «no»; si el empate persiste o no hay votos, devuelve nulo. & Dado el tipo y la clave de un elemento, devuelve verdadero si la campaña lo prohíbe: por un baneo directo, por baneo de su categoría o, en los hechizos, por baneo de la categoría de magia. \\ \hline
+Dominio de entrada & Lista de propuestas (vacía o no); cada una con una lista de votos de valor «sí», «no» o «quizás» (posiblemente vacía). & Tipo («item», «weapon», «spell» o «category»), clave del elemento y lista de overrides de la campaña («ban» o «modify\_stat», sobre un elemento o una categoría). \\ \hline
+\end{longtable}}
+
+\paragraph{Grafos de flujo de control.}
+Cada nodo, representado por un círculo numerado, agrupa las sentencias que se ejecutan en secuencia; los nodos de decisión (naranja) tienen dos arcos, rotulados V (verdadero) y F (falso), y los nodos de salida (verde) terminan la ejecución. Las tablas siguientes asocian cada número con las sentencias que agrupa. Los grafos tienen complejidad ciclomática $V(G)=5$ (cuatro decisiones más uno) en ambas unidades.
+\figdiag{regiardo_manuel/cfg-suggest}{Grafo de flujo de control de DateSuggestionPolicy.suggest.}{0.4}
+Nodos de \texttt{suggest}:
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|p{1.4cm}|p{2.6cm}|>{\raggedright\arraybackslash}p{10.8cm}|}
+\hline
+\textbf{Nodo} & \textbf{Tipo} & \textbf{Sentencias que agrupa} \\ \hline
+1 & Secuencial & Totaliza los votos de cada propuesta y descarta las que no tienen votos. \\ \hline
+2 & Decisión (D1) & ¿No quedan propuestas con votos? \\ \hline
+3 & Salida & Devuelve nulo. \\ \hline
+4 & Secuencial & Ordena por votos «sí» (descendente) y «no» (ascendente); toma la primera (\texttt{best}) y la segunda (\texttt{second}). \\ \hline
+5 & Decisión (D2) & ¿Existe la segunda propuesta? \\ \hline
+6 & Decisión (D3) & ¿La segunda tiene los mismos votos «sí» que la primera? \\ \hline
+7 & Decisión (D4) & ¿La segunda tiene los mismos votos «no» que la primera? \\ \hline
+8 & Salida & Devuelve nulo (empate). \\ \hline
+9 & Salida & Devuelve el identificador de la primera propuesta. \\ \hline
+\end{longtable}}
+\figdiag{regiardo_manuel/cfg-isbanned}{Grafo de flujo de control de CampaignRuleSetDecorator.isBanned.}{0.4}
+Nodos de \texttt{isBanned}:
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|p{1.4cm}|p{2.6cm}|>{\raggedright\arraybackslash}p{10.8cm}|}
+\hline
+\textbf{Nodo} & \textbf{Tipo} & \textbf{Sentencias que agrupa} \\ \hline
+1 & Decisión (D1) & ¿Hay un override de baneo directo sobre el objetivo? \\ \hline
+2 & Salida & Devuelve verdadero. \\ \hline
+3 & Decisión (D2) & ¿El tipo del objetivo es categoría? \\ \hline
+4 & Salida & Devuelve falso. \\ \hline
+5 & Decisión (D3) & ¿El tipo del objetivo es hechizo? \\ \hline
+6 & Salida & Devuelve si la campaña banea la categoría de magia. \\ \hline
+7 & Secuencial & Obtiene los baneos de categoría de la campaña. \\ \hline
+8 & Decisión (D4) & ¿No hay baneos de categoría? \\ \hline
+9 & Salida & Devuelve falso. \\ \hline
+10 & Salida & Consulta el ítem al proveedor base y devuelve si su categoría está baneada. \\ \hline
+\end{longtable}}
+
+\paragraph{Criterio de cobertura.}
+Se adopta la cobertura de ramas: el conjunto de pruebas debe recorrer, al menos una vez, cada una de las salidas verdadera y falsa de todas las decisiones (D1 a D4 en cada unidad). Es más exigente que la cobertura de sentencias y suficiente para unidades con decisiones simples. La meta es el 100~\% de las ramas de ambas unidades.
+
+\paragraph{Casos de prueba y trazabilidad.}
+Cada prueba lleva un identificador (TEST-DSP para \texttt{suggest} y TEST-RSD para \texttt{isBanned}) que figura en el nombre del caso en el código, de modo que cada fila de las tablas se encuentra directamente en el repositorio.
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|p{2.3cm}|p{1.8cm}|>{\raggedright\arraybackslash}p{6.6cm}|>{\raggedright\arraybackslash}p{4.3cm}|}
+\hline
+\textbf{ID} & \textbf{Tipo} & \textbf{Entrada y resultado esperado} & \textbf{Cubre} \\ \hline
+TEST-DSP-01 & Normal & A con 1 «sí», B con 2 «sí»: sugiere B. & D1 falso, D2 verdadero, D3 falso \\ \hline
+TEST-DSP-02 & Normal & A con «sí» y «no», B con «sí»: sugiere B. & D3 verdadero, D4 falso \\ \hline
+TEST-DSP-03 & Límite & Una única propuesta con un voto «quizás»: la sugiere. & D2 falso \\ \hline
+TEST-DSP-04 & Límite & Dos propuestas con igual cantidad de «sí» y de «no»: nulo. & D2, D3 y D4 verdaderos \\ \hline
+TEST-DSP-05 & Límite & Igual cantidad de «sí» y distinta de «no»: sugiere la de menos «no». & D3 verdadero, D4 falso \\ \hline
+TEST-DSP-06 & Límite & Distinta cantidad de «sí»: sugiere la de más «sí». & D3 falso \\ \hline
+TEST-DSP-07 & Falla & Lista vacía: nulo. & D1 verdadero \\ \hline
+TEST-DSP-08 & Falla & Propuestas sin ningún voto: nulo. & D1 verdadero \\ \hline
+TEST-DSP-09 & Límite & Una propuesta sin votos y otra con un voto «no»: sugiere la segunda. & Filtro de propuestas sin votos \\ \hline
+TEST-RSD-01 & Normal & Baneo directo sobre el ítem: verdadero. & D1 verdadero \\ \hline
+TEST-RSD-02 & Normal & Sin overrides: falso. & D1, D2 y D3 falsos; D4 verdadero \\ \hline
+TEST-RSD-03 & Normal & Ítem de una categoría baneada: verdadero. & D4 falso \\ \hline
+TEST-RSD-04 & Límite & Ítem de otra categoría: falso. & D4 falso \\ \hline
+TEST-RSD-05 & Límite & Baneo de arma consultado como ítem: verdadero. & D1 verdadero \\ \hline
+TEST-RSD-06 & Límite & Baneo de la categoría de magia y un hechizo: verdadero. & D3 verdadero \\ \hline
+TEST-RSD-07 & Límite & Hechizo sin baneo de la categoría de magia: falso. & D3 verdadero \\ \hline
+TEST-RSD-08 & Límite & Consulta sobre una categoría sin baneo directo: falso. & D2 verdadero \\ \hline
+TEST-RSD-09 & Falla & Override de modificación de estadísticas sobre el ítem: falso. & D1 falso \\ \hline
+\end{longtable}}
+Los casos TEST-DSP-07, TEST-DSP-08 y TEST-RSD-09 verifican que las entradas que no deben producir un resultado afirmativo (sin votos, sin propuestas, un override que no es un baneo) no lo produzcan.
+
+\paragraph{Cobertura medida y resultado.}
+La cobertura se mide con el proveedor V8 de Vitest, restringida a cada función. El comando \texttt{npm run test:structural} del backend ejecuta las dieciocho pruebas y emite el informe, de modo que el resultado es reproducible. El conjunto completo de pruebas del proyecto (46 pruebas, incluidas las de los servicios con repositorios en memoria) también se ejecuta con \texttt{npm test}.
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|p{5.2cm}|p{2.2cm}|p{2.2cm}|p{2.2cm}|p{2.2cm}|}
+\hline
+\textbf{Unidad} & \textbf{Pruebas} & \textbf{Resultado} & \textbf{Ramas cubiertas} & \textbf{Cobertura} \\ \hline
+DateSuggestionPolicy.suggest & 9 & 9 aprobadas & 12 de 12 & 100~\% \\ \hline
+CampaignRuleSetDecorator.isBanned & 9 & 9 aprobadas & 10 de 10 & 100~\% \\ \hline
+\end{longtable}}
+Ambas unidades alcanzan el criterio declarado. Las dos suites se ejecutaron sin fallas y cada una puede volver a ejecutarse con el mismo comando sobre la rama \texttt{SAP\_tfi} del backend.
 \fi

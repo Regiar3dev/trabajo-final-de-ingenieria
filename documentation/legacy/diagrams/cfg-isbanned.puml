@@ -1,0 +1,32 @@
+@startuml cfg-isbanned
+title Grafo de flujo de control — CampaignRuleSetDecorator.isBanned
+skinparam shadowing false
+skinparam defaultFontSize 14
+skinparam ArrowFontSize 12
+skinparam usecase {
+  BorderColor #333333
+  FontSize 16
+}
+skinparam nodesep 40
+skinparam ranksep 40
+top to bottom direction
+usecase "  1  " as N1 #FFE0A3
+usecase "  2  " as N2 #C8F0C8
+usecase "  3  " as N3 #FFE0A3
+usecase "  4  " as N4 #C8F0C8
+usecase "  5  " as N5 #FFE0A3
+usecase "  6  " as N6 #C8F0C8
+usecase "  7  " as N7 #FFFFFF
+usecase "  8  " as N8 #FFE0A3
+usecase "  9  " as N9 #C8F0C8
+usecase "  10  " as N10 #C8F0C8
+N1 --> N2 : V
+N1 --> N3 : F
+N3 --> N4 : V
+N3 --> N5 : F
+N5 --> N6 : V
+N5 --> N7 : F
+N7 --> N8
+N8 --> N9 : V
+N8 --> N10 : F
+@enduml

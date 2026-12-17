@@ -53,19 +53,21 @@ interface IRuleSetProvider <<Strategy>> {
   + getWeapon(key: string): WeaponStats
   + getMonster(key: string): MonsterStats
   + list(targetType: string): CatalogEntry[]
+  + listCategory(categoryKey: string): CatalogEntry[]
   + isBanned(targetType: string, key: string): boolean
 }
 class DnD5eRuleSetProvider <<Strategy>> {
   - apiClient: DnD5eApiClient
 }
-class PathfinderRuleSetProvider <<Strategy>> {
+class "PathfinderRuleSetProvider\n(futuro)" as PathfinderRuleSetProvider <<Strategy>> {
 }
 class CampaignRuleSetDecorator <<Decorator>> {
   - wrapped: IRuleSetProvider
   - overrides: RuleOverride[]
 }
 class RuleSetProviderFactory <<Factory>> {
-  + {static} createFor(ruleSystem: RuleSystem): IRuleSetProvider
+  + register(sourceType: string, builder: ProviderBuilder): RuleSetProviderFactory
+  + createFor(ruleSystem: RuleSystem): IRuleSetProvider
 }
 class DnD5eApiClient {
   - baseUrl: string
@@ -74,16 +76,21 @@ class DnD5eApiClient {
 
 class RuleSetService <<Service>> {
   + assignBaseRuleSystem(campaignId: number, ruleSystemId: number): CampaignRuleSet
-  + getEffectiveRuleSet(campaignId: number): CatalogEntry[]
+  + getEffectiveRuleSet(campaignId: number, targetType: string, query: string): EffectiveRuleSet
+  + getEffectiveEntry(campaignId: number, targetType: string, key: string): ItemStats
+  + getOverrides(campaignId: number): RuleOverride[]
   + createOverride(campaignId: number, data: OverrideDto): RuleOverride
   + removeOverride(campaignId: number, overrideId: number): void
-  + isBanned(campaignId: number, targetKey: string): boolean
+  + isBanned(campaignId: number, targetKey: string, targetType: string): boolean
+  + findBanned(campaignId: number, itemKeys: string[]): string[]
+  + deleteByCampaign(campaignId: number): void
 }
 interface IRuleSetRepository {
   + findWithOverrides(campaignId: number): CampaignRuleSet
   + save(ruleSet: CampaignRuleSet): CampaignRuleSet
   + saveOverride(campaignId: number, override: RuleOverride): RuleOverride
-  + deleteOverride(overrideId: number): void
+  + deleteOverride(campaignId: number, overrideId: number): boolean
+  + deleteByCampaign(campaignId: number): void
 }
 
 Campaign "1" -- "1" CampaignRuleSet
