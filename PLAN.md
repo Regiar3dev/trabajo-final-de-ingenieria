@@ -142,7 +142,7 @@ Flujo de trabajo: la documentación se edita en `documentation/legacy/` (fuente 
 - [x] Requisitos completos (RF/RNF/RD/RS/RE) e historias de usuario en 10.4.2; índice de CU con trazabilidad
 - [x] Arquitectura, patrones de diseño y diagramas de clases
 - [x] 10.4.1 propuesta de valor, 10.4.3 alcance, 10.4.4 definiciones y acrónimos (glosario generado desde `requirements.md` §9), 10.4.5 entorno: primer borrador redactado en `texto.tex` (a revisar por Manuel)
-- [ ] Pendiente del TFI: prototipos de RuleSets y Eventos (a mano, Manuel) y casos de prueba estructurales (10.5.7)
+- [ ] Pendiente del TFI: prototipos de RuleSets y Eventos (a mano, Manuel). Los casos de prueba estructurales (10.5.7) están redactados.
 - [ ] Revisión del diagrama de clases general (ilegible impreso a tamaño A4; la versión PDF es vectorial y se amplía) y de las secuencias (texto pequeño)
 - [ ] Tomás: copia de `texto.tex` en su carpeta lista para que arme su estructura con sus CU de Jugador
 - [x] 15/12: 10.5.4.6 "Nodos y Tecnologías de Despliegue" (tabla con cliente web y móvil, Cloudflare, NGINX, backend en LXC/Proxmox VE, SQL Server y servicio de diálogo), redactada solo con RE-001 a RE-005 y la arquitectura; fuente en `legacy/architecture.md` (sección 8). El criterio "Despliegue, nodos y tecnologías documentados" del informe quedó tildado (49/59).
@@ -167,7 +167,8 @@ Pendiente:
 - [ ] **Prototipos de RuleSets y Eventos (Manuel, TFI):** dibujar sus pantallas, guardarlos con ese nombre y regenerar (`scripts/sync_cap10.sh`).
 - [x] RuleSets (cu_03), Campañas (cu_04) y Eventos (cu_05): especificaciones de sus include (2, 2 y 2), criterios de aceptación, escenarios con los botones del prototipo, tabla de trazabilidad y robustez por pantalla (12/12). No aparecen en el Seminario (`\iftfi`). Prototipos a dibujar de estos tres: Campañas P1-P6, RuleSets P1-P3, Eventos P1-P3 (ver las tablas de cada ficha).
 - Los diagramas de secuencia mantienen controlador, servicio y repositorio (decisión de Manuel: interactúan con las funciones y son responsables de las entidades); solo se quitan del diagrama de clases para que no quede enorme. Se alinearon los nombres de Diálogo de NPC y Eventos con las clases nuevas (`HttpDialogueClient`, `SocketEventPublisher`) y se agregaron los repositorios de la bitácora.
-- [ ] Testing (después de programar): elegir un caso de uso significativo (candidata: `DateSuggestionPolicy.suggest`) para la prueba de caja blanca contra sus criterios de aceptación.
+- [x] 16/12: Testing estructural (10.5.7): unidades `DateSuggestionPolicy.suggest` y `CampaignRuleSetDecorator.isBanned`, grafos de flujo (`cfg-*.puml`), cobertura de ramas 100 % medida con `npm run test:structural` en el backend (rama `SAP_tfi`), 18 pruebas con TEST-ID. Informe en 57/59.
+- [x] 16/12: Diagramas de clases y secuencias de CU-002, 004, 005, 006 y 007 alineados con el código implementado (módulos por dominio, `IEventEffect` con validate/apply/describe, `IBannedItemsLookup`, Factory con `register`). El código está en las ramas `SAP_tfi` (backend y frontend), con 46 pruebas unitarias, 74 comprobaciones de API y 17 de interfaz.
 - [x] Ubicaciones del informe de seguimiento recalculadas el 11/12 en `documentation/informe-seguimiento.md` (44/59; TFI de 130 páginas, Seminario de 81). Recalcular tras cada cambio; al insertar los prototipos las páginas se corren y se podrán referenciar los 5 criterios de Prototipo.
 
 ## Corrección del profesor: mercado meta (16/12/2026)
@@ -204,10 +205,11 @@ Referencias ya cargadas en el informe para Robustez, Secuencia, Clases y Patrone
 
 ## Fase 5 – Cap. 11, Anexos y Resumen Ejecutivo
 - [x] 15/12: Normas de calidad (11.1) redactadas en `master/11_contenido/texto.tex`, compartido por todos los documentos: modelo ISO/IEC 25010 y correspondencia con los RNF-001 a RNF-012; la referencia a las normas legales del Cap. 9 solo aparece en el TFI. Falta tu revisión.
+- [x] 16/12: **Anexos** con variante TFI (`\iftfi`): cinco casos de uso y ramas `SAP_tfi` del backend y del frontend; el Seminario conserva `SAP_demo`.
 - [x] 15/12: **Anexos** (`regiardo_manuel/anexos.tex` y `bassi_tomas/anexos.tex`, mismo texto): repositorio de la documentación, repositorios del código (rama `SAP_demo` del backend y del frontend) y los currículos de ambos socios **adjuntos en el Anexo** (`documentation/assets/CV_Manuel_Regiardo.pdf` y `CV_Tomas_Bassi.pdf`, insertados con `pdfpages`; el Cap. 7 dice que los currículos se incluyen en el anexo). Es la excepción a la regla de "solo enlaces". En los `anexos.tex` no usar `\subsection*`: el modo borrador lo redefine y imprime "11.4. *"; usar un título en negrita en línea (`\noindent\textbf{...}`).
 - [ ] Anexos: manual de despliegue (PDF aparte), manuales adicionales y copias de las normas citadas en el Cap. 9 (solo TFI), si se decide incluirlos. Agregar cada entrada cuando se tenga el archivo o el enlace, sin dejar marcadores en el texto.
 - [x] 15/12: Bibliografía: se agregaron ISO/IEC 25010:2011 (citada en 11.1) y el SRD 5.1 (citado en el Cap. 9, solo TFI); el Seminario lista ISO, Kotler y Porter. Verificar los datos de edición (año y enlace del SRD 5.1).
-- [ ] Bibliografía: cargar las leyes del Cap. 9 (TFI) si se citan con `\parencite`.
+- [x] 16/12: Bibliografía: las seis leyes del Cap. 9 (11.723, 22.362, 24.240, 25.326, 27.349 y 27.506) cargadas como `@legislation` y citadas con `\textcite`. Avisar a Tomás: el Cap. 9 es compartido.
 - [x] Resumen Ejecutivo (carpeta `master/00_resumen_ejecutivo/`, incluido en `preliminares.tex`; falta tu revisión; ver puntos a conciliar abajo)
 
 ## Fase 6 – Compilación final
