@@ -196,7 +196,7 @@ Las pruebas estructurales (de caja blanca) se diseñan a partir del código de d
 \begin{longtable}{|>{\raggedright\arraybackslash\bfseries}p{3.2cm}|>{\raggedright\arraybackslash}p{5.9cm}|>{\raggedright\arraybackslash}p{5.9cm}|}
 \hline
  & \textbf{DateSuggestionPolicy.suggest} & \textbf{CampaignRuleSetDecorator.isBanned} \\ \hline
-Ubicación & \texttt{modules/session/dateSuggestionPolicy.ts} & \texttt{modules/ruleset/providers/CampaignRuleSetDecorator.ts} \\ \hline
+Ubicación & {\small\path{modules/session/dateSuggestionPolicy.ts}} & {\small\path{modules/ruleset/providers/CampaignRuleSetDecorator.ts}} \\ \hline
 Especificación & Dadas las propuestas de fecha con sus votos, devuelve el identificador de la que tiene más votos «sí»; ante empate, la de menos votos «no»; si el empate persiste o no hay votos, devuelve nulo. & Dado el tipo y la clave de un elemento, devuelve verdadero si la campaña lo prohíbe: por un baneo directo, por baneo de su categoría o, en los hechizos, por baneo de la categoría de magia. \\ \hline
 Dominio de entrada & Lista de propuestas (vacía o no); cada una con una lista de votos de valor «sí», «no» o «quizás» (posiblemente vacía). & Tipo («item», «weapon», «spell» o «category»), clave del elemento y lista de overrides de la campaña («ban» o «modify\_stat», sobre un elemento o una categoría). \\ \hline
 \end{longtable}}
