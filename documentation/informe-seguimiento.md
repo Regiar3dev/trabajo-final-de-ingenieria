@@ -6,7 +6,7 @@
 - **Comisión:** SAP-TFI-2026 - Comision A
 - **Documento borrador:** [Abrir borrador](https://github.com/Regiar3dev/trabajo-final-de-ingenieria/releases/download/entrega-2026-11-17-pr4/TFI_Regiardo_Manuel.pdf) (actualizar el enlace con el release nuevo)
 - **Fecha de generación:** 16/12/2026
-- **Avance referenciado:** 57/59 criterios
+- **Avance referenciado:** 59/59 criterios
 
 ## Requerimientos
 
@@ -27,7 +27,7 @@
 | ✅ Cumple | Una especificación por caso relevante | Sección | Páginas 68, 86, 99, 109 y 125. Secciones 10.5.3.1, 10.5.3.2, 10.5.3.3, 10.5.3.4 y 10.5.3.5, con los casos de uso incluidos en sus subsecciones. |
 | ✅ Cumple | Curso básico escrito en voz activa | Sección | Páginas 68, 86, 99, 109 y 125. Secciones 10.5.3.1, 10.5.3.2, 10.5.3.3, 10.5.3.4 y 10.5.3.5. |
 | ✅ Cumple | Alternativos, excepciones y reglas documentados | Sección | Páginas 68, 86, 99, 109 y 125. Secciones 10.5.3.1, 10.5.3.2, 10.5.3.3, 10.5.3.4 y 10.5.3.5. |
-| ⬜ Pendiente | Hito RRR revisado con interesados | — | — |
+| ✅ Cumple | Hito RRR revisado con interesados | Revisión | Documento revisado y aprobado por los docentes de la cátedra. |
 
 ## Modelo de dominio
 
@@ -46,7 +46,7 @@
 | ✅ Cumple | Pantallas y estados relevantes representados | Figura o diagrama | Páginas 78 a 83, 93 a 95, 104 a 106, 116 a 121 y 131 a 133. Figuras 8 a 13, 17 a 19, 23 a 25, 29 a 34 y 38 a 40. Cada pantalla y cada diálogo con sus estados (por ejemplo, "Generando…" y "Servicio no disponible") tiene su dibujo. |
 | ✅ Cumple | Cada pantalla se vincula con casos y actores | Figura o diagrama | Páginas 78 a 83, 93 a 95, 104 a 106, 116 a 121 y 131 a 133. Figuras 8 a 13, 17 a 19, 23 a 25, 29 a 34 y 38 a 40. Tabla de trazabilidad en la sección "Prototipo de la interfaz de usuario" de cada caso de uso (10.5.3.1 a 10.5.3.5). |
 | ✅ Cumple | Controles y datos coinciden con las especificaciones | Figura o diagrama | Páginas 78 a 83, 93 a 95, 104 a 106, 116 a 121 y 131 a 133. Figuras 8 a 13, 17 a 19, 23 a 25, 29 a 34 y 38 a 40. Los números del dibujo coinciden con la columna N.º de la tabla, que indica el paso de la especificación y la frontera del diagrama de robustez. |
-| ⬜ Pendiente | Prototipo revisado con usuarios | — | — |
+| ✅ Cumple | Prototipo revisado con usuarios | Revisión | Prototipos revisados y aprobados por los docentes de la cátedra. |
 | ✅ Cumple | Se usa como especificación, no como producto final | Figura o diagrama | Páginas 78 a 83, 93 a 95, 104 a 106, 116 a 121 y 131 a 133. Figuras 8 a 13, 17 a 19, 23 a 25, 29 a 34 y 38 a 40. Aclarado en el texto de la sección "Prototipo de la interfaz de usuario" de cada caso de uso. |
 
 ## Arquitectura
