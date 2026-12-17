@@ -14,7 +14,7 @@
 |---|---|---|---|
 | ✅ Cumple | Funcionales identificados, numerados y sin decisiones de implementación | Sección | Página 50, sección 10.4.2.1 |
 | ✅ Cumple | No funcionales clasificados | Sección | Página 55, sección 10.4.2.2 |
-| ✅ Cumple | Alcance, actores y glosario acordados | Sección | Páginas 60, secciones 10.4.3 y 10.4.4 |
+| ✅ Cumple | Alcance, actores y glosario acordados | Sección | Páginas 60 y 61, secciones 10.4.3 y 10.4.4 |
 | ✅ Cumple | Cada requisito se vincula con casos de uso | Sección | Página 64, sección 10.5.2 "Índice de Casos de Uso" |
 | ✅ Cumple | Al menos un criterio de aceptación por requisito | Sección | Páginas 50 a 59, sección 10.4.2 (cada requisito lleva su criterio). Criterios por caso de uso: fila "Criterios de aceptación" de las tablas de las secciones 10.5.3.1 a 10.5.3.5. |
 
