@@ -22,7 +22,7 @@ RC -> RS : getEffectiveRuleSet(campaignId)
 RS -> RR : findRuleSet(campaignId) con overrides
 RR -> DB : SELECT CampaignRuleSet y RuleOverride
 DB --> RR : sistema de reglas y overrides[]
-RS -> Factory : createFor(ruleSystem)
+RS -> Factory : createFor(ruleSystem) (instancia inyectada)
 Factory --> RS : proveedor base (Strategy)
 RS -> Deco : new CampaignRuleSetDecorator(base, overrides)
 RS -> Deco : list(targetType)

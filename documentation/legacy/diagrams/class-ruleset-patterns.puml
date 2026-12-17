@@ -11,6 +11,7 @@ interface IRuleSetProvider {
   + getWeapon(key: string): WeaponStats
   + getMonster(key: string): MonsterStats
   + list(targetType: string): CatalogEntry[]
+  + listCategory(categoryKey: string): CatalogEntry[]
   + isBanned(targetType: string, key: string): boolean
 }
 
@@ -20,6 +21,7 @@ class DnD5eRuleSetProvider {
   + getWeapon(key: string): WeaponStats
   + getMonster(key: string): MonsterStats
   + list(targetType: string): CatalogEntry[]
+  + listCategory(categoryKey: string): CatalogEntry[]
   + isBanned(targetType: string, key: string): boolean
   --
   - dnd5eApiClient : HttpClient
@@ -35,6 +37,7 @@ class "PathfinderRuleSetProvider\n(futuro)" as PathfinderRuleSetProvider {
   + getWeapon(key: string): WeaponStats
   + getMonster(key: string): MonsterStats
   + list(targetType: string): CatalogEntry[]
+  + listCategory(categoryKey: string): CatalogEntry[]
   + isBanned(targetType: string, key: string): boolean
 }
 note right of PathfinderRuleSetProvider
@@ -52,6 +55,7 @@ class CampaignRuleSetDecorator {
   + getWeapon(key: string): WeaponStats
   + getMonster(key: string): MonsterStats
   + list(targetType: string): CatalogEntry[]
+  + listCategory(categoryKey: string): CatalogEntry[]
   + isBanned(targetType: string, key: string): boolean
 }
 note bottom of CampaignRuleSetDecorator
@@ -63,7 +67,8 @@ note bottom of CampaignRuleSetDecorator
 end note
 
 class RuleSetProviderFactory {
-  + {static} createFor(ruleSystem: RuleSystem): IRuleSetProvider
+  + register(sourceType: string, builder: ProviderBuilder): RuleSetProviderFactory
+  + createFor(ruleSystem: RuleSystem): IRuleSetProvider
 }
 note bottom of RuleSetProviderFactory
   Selecciona la Strategy concreta

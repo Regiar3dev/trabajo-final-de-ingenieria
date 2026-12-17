@@ -61,15 +61,20 @@ class SessionParticipant <<Entity>> {
 
 class SessionService <<Service>> {
   + createSession(campaignId: number, data: CreateSessionDto): Session
-  + getSessionById(sessionId: number, role: string): SessionView
+  + getCampaignSessions(campaignId: number, userId: number): SessionView[]
+  + getSessionView(sessionId: number, userId: number): SessionView
   + startSession(sessionId: number): Session
   + pauseSession(sessionId: number): Session
   + endSession(sessionId: number): Session
   + rescheduleSession(sessionId: number, startDate: Date): Session
-  + transferNotes(targetId: number, fromId: number, fields: string[]): Session
-  + addDateProposals(sessionId: number, dates: Date[]): DateProposal[]
-  + removeDateProposal(sessionId: number, proposalId: number): void
-  + voteDateProposal(proposalId: number, userId: number, answer: VoteAnswer): DateVote
+  + resumeSession(sessionId: number): Session
+  + joinSession(sessionId: number, userId: number): Session
+  + leaveSession(sessionId: number, userId: number): Session
+  + updateNotes(sessionId: number, note: string, forDM: boolean): Session
+  + transferNotes(sessionId: number, dm: boolean, players: boolean): Session
+  + addDateProposal(sessionId: number, date: Date): ProposalsResult
+  + removeDateProposal(sessionId: number, proposalId: number): ProposalsResult
+  + voteDateProposal(sessionId: number, proposalId: number, userId: number, answer: VoteAnswer): ProposalsResult
   + getDateProposals(sessionId: number): ProposalsResult
   + confirmDate(sessionId: number, proposalId: number): Session
   - isSameDay(a: Date, b: Date): boolean
@@ -80,11 +85,14 @@ class DateSuggestionPolicy <<Service>> {
 interface ISessionRepository {
   + findById(id: number): Session
   + findPrevious(campaignId: number, sessionNumber: number): Session
-  + save(session: Session): Session
-  + saveProposal(proposal: DateProposal): DateProposal
-  + deleteProposal(proposalId: number): void
-  + upsertVote(proposalId: number, vote: DateVote): void
-  + findProposalsWithVotes(sessionId: number): ProposalWithVotes[]
+  + findByCampaign(campaignId: number): Session[]
+  + create(campaignId: number, data: CreateSessionData): Session
+  + update(id: number, patch: SessionPatch): Session
+  + addParticipant(id: number, userId: number): Session
+  + removeParticipant(id: number, userId: number): Session
+  + addProposal(id: number, date: Date): void
+  + deleteProposal(id: number, proposalId: number): void
+  + upsertVote(id: number, proposalId: number, userId: number, vote: VoteAnswer): void
 }
 
 Campaign "1" *-- "0..*" Session

@@ -53,11 +53,11 @@
 
 | Estado | Criterio | Tipo de referencia | Ubicación en el documento |
 |---|---|---|---|
-| ✅ Cumple | Vistas funcional, de datos y del sistema separadas | Sección | Páginas 131 a 135, sección 10.5.4. |
-| ✅ Cumple | Componentes, capas, responsabilidades e interfaces visibles | Sección | Páginas 131 a 135, sección 10.5.4. |
-| ✅ Cumple | Despliegue, nodos y tecnologías documentados | Sección | Página 133, sección 10.5.4.6. |
-| ✅ Cumple | Decisiones justificadas por requerimientos | Sección | Páginas 131 a 133. Secciones 10.5.4.2, 10.5.4.3, 10.5.4.3.1, 10.5.4.4 y 10.5.4.5. |
-| ✅ Cumple | Calidad y testing considerados | Sección | Páginas 131 a 133. Secciones 10.5.4.2, 10.5.4.3, 10.5.4.3.1, 10.5.4.4 y 10.5.4.5. |
+| ✅ Cumple | Vistas funcional, de datos y del sistema separadas | Sección | Páginas 130 a 135, sección 10.5.4. |
+| ✅ Cumple | Componentes, capas, responsabilidades e interfaces visibles | Sección | Páginas 130 a 135, sección 10.5.4. |
+| ✅ Cumple | Despliegue, nodos y tecnologías documentados | Sección | Página 132, sección 10.5.4.6. |
+| ✅ Cumple | Decisiones justificadas por requerimientos | Sección | Páginas 130 a 132. Secciones 10.5.4.2, 10.5.4.3, 10.5.4.3.1, 10.5.4.4 y 10.5.4.5. |
+| ✅ Cumple | Calidad y testing considerados | Sección | Páginas 130 a 132. Secciones 10.5.4.2, 10.5.4.3, 10.5.4.3.1, 10.5.4.4 y 10.5.4.5. |
 
 ## Diagramas de robustez
 
@@ -79,7 +79,7 @@
 | ✅ Cumple | Participantes derivados de robustez | Figura o diagrama | Páginas 86, 98, 106, 121 y 130. Figuras 16, 22, 25, 34 y 37. Robustez: Figuras 15, 21, 24, 33 y 36. |
 | ✅ Cumple | Texto del caso mapeado a mensajes | Figura o diagrama | Páginas 86, 98, 106, 121 y 130. Figuras 16, 22, 25, 34 y 37. Especificaciones: páginas 68, 86, 99, 106 y 122. |
 | ✅ Cumple | Controles asignados a operaciones u objetos | Figura o diagrama | Páginas 86, 98, 106, 121 y 130. Figuras 16, 22, 25, 34 y 37. Clases: páginas 142 a 146, Figuras 43 a 47. |
-| ✅ Cumple | Mensajes respetan arquitectura y patrones | Figura o diagrama | Páginas 86, 98, 106, 121 y 130. Figuras 16, 22, 25, 34 y 37. Secciones 10.5.4 (páginas 131 a 135) y 10.5.5 (páginas 136 a 140). |
+| ✅ Cumple | Mensajes respetan arquitectura y patrones | Figura o diagrama | Páginas 86, 98, 106, 121 y 130. Figuras 16, 22, 25, 34 y 37. Secciones 10.5.4 (páginas 130 a 135) y 10.5.5 (páginas 136 a 140). |
 | ✅ Cumple | Errores y resultados observables representados | Figura o diagrama | Páginas 86, 98, 106, 121 y 130. Figuras 16, 22, 25, 34 y 37. |
 
 ## Diagrama de clases

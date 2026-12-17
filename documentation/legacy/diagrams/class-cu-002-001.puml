@@ -40,6 +40,7 @@ class CampaignRuleSet <<Entity>> {
 class CampaignService <<Service>> {
   + createCampaign(data: CreateCampaignDto, dmUserId: number): Campaign
   + getCampaignsByUserId(userId: number): Campaign[]
+  + getRole(campaignId: number, userId: number): string
   + getCampaignDetails(campaignId: number, userId: number): CampaignView
   + updateCampaign(campaignId: number, data: UpdateCampaignDto): Campaign
   + deleteCampaign(campaignId: number): void
@@ -53,14 +54,26 @@ class CampaignService <<Service>> {
 interface ICampaignRepository {
   + findById(id: number): Campaign
   + findByInviteCode(code: string): Campaign
-  + findByUser(userId: number): Campaign[]
-  + save(campaign: Campaign): Campaign
+  + findByDM(userId: number): Campaign[]
+  + findByPlayer(userId: number): Campaign[]
+  + create(data: NewCampaign): Campaign
+  + update(id: number, patch: CampaignPatch): Campaign
   + addPlayer(campaignId: number, userId: number): void
   + removePlayer(campaignId: number, userId: number): void
   + delete(id: number): void
 }
-class RuleSetService <<Service>> {
+interface ICampaignContent {
+  + sessionIds(campaignId: number): number[]
+  + characterIds(campaignId: number): number[]
+}
+interface ICampaignDependents {
+  + deleteByCampaign(campaignId: number): void
+}
+interface IRuleSystemAssigner {
   + assignBaseRuleSystem(campaignId: number, ruleSystemId: number): CampaignRuleSet
+  + getRuleSystemSummary(campaignId: number): RuleSystemSummary
+}
+class RuleSetService <<Service>> {
 }
 
 User "1" -- "0..*" Campaign : dirige como DM
@@ -68,7 +81,10 @@ Campaign "1" *-- "0..*" CampaignPlayer
 CampaignPlayer "0..*" -- "1" User
 Campaign "1" -- "1" CampaignRuleSet
 CampaignService --> ICampaignRepository
-CampaignService ..> RuleSetService : asigna el sistema base
+CampaignService --> IRuleSystemAssigner : asigna el sistema base
+CampaignService --> ICampaignContent : sesiones y personajes
+CampaignService --> ICampaignDependents : eliminación en cascada
+IRuleSystemAssigner <|.. RuleSetService
 CampaignService ..> Campaign : gestiona
 
 note bottom of ICampaignRepository

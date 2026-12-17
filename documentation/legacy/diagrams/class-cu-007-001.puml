@@ -50,7 +50,7 @@ class DialogueContext {
 
 class NpcDialogueService <<Service>> {
   + generateDialogue(sessionId: number, params: NpcParams): string
-  + saveToLog(sessionId: number, text: string): GeneralEntry
+  + saveToLog(sessionId: number, text: string, params: NpcParams): GeneralEntry
   + getSavedDialogues(sessionId: number): GeneralEntry[]
   - buildContext(session: Session): DialogueContext
 }

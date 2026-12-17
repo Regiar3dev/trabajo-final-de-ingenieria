@@ -31,27 +31,28 @@ alt la sesión no está en curso
   EC --> FE : 409 Conflict
   FE --> DM : Informa que la sesión debe estar en curso
 else sesión en curso
+  SES -> SES : effectFor(type): IEventEffect\nvalidate(campaignId, evento) antes de modificar nada
   opt type = "loot"
-    SES -> RS : isBanned(campaignId, ítems del payload)
-    RS --> SES : resultado
+    SES -> RS : findBanned(campaignId, ítems del payload)
+    RS --> SES : ítems baneados
   end
-  alt algún ítem está baneado
-    SES --> EC : error (ítem baneado)
+  alt el evento no es válido o algún ítem está baneado
+    SES --> EC : error (valor inválido o ítem baneado)
     EC --> FE : 422 Unprocessable Entity
     FE --> DM : Informa qué ítem está baneado
   else evento válido
     SES -> CR : findByIds(characterIds)
     CR -> DB : SELECT Character [...]
-    SES -> SES : effectFor(type): IEventEffect\napply(personaje, evento) para cada destinatario\n(PV entre 0 y máximo)
-    SES -> CR : saveAll(personajes)
+    SES -> SES : apply(personaje, evento) para cada destinatario\n(devuelve el personaje nuevo; PV entre 0 y máximo)
+    SES -> CR : update(personaje) de los que cambian
     CR -> DB : UPDATE Character [...]
     SES -> ER : create(event, characterIds)
     ER -> DB : INSERT SessionEvent y SessionEventCharacter
     DB --> ER : evento creado
-    SES -> SLS : logAction(sessionId, eventId, mensaje)
+    SES -> SLS : logAction(sessionId, eventId, mensaje, characterIds)
     SLS -> SLR : save(entrada de acción)
     SLR -> DB : INSERT SessionLog (type = "action", source_event_id)
-    SES -> GW : publish(sessionId, event)
+    SES -> GW : publish(sessionId, evento, personajes y entrada)
     GW --> FEP : "session:event" por el canal session:{id}
     FEP --> Jugador : Ficha actualizada al instante
     SES --> EC : { event, sessionLog }
