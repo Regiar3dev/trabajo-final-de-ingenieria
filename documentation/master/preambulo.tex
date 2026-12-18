@@ -25,6 +25,17 @@
 \usepackage[style=apa,backend=biber]{biblatex}
 \DeclareLanguageMapping{spanish}{spanish-apa}
 \addbibresource{../master/referencias.bib}
+% Adaptación a APA 6.ª edición: "Recuperado de" para fuentes web (sin fecha de consulta) y lugar de edición antes de la editorial.
+\DeclareFieldFormat{url}{Recuperado de\space\url{#1}\nopunct}
+\DeclareFieldFormat{doi}{doi:\nolinkurl{#1}\nopunct}
+\renewbibmacro*{url+urldate}{%
+  \ifthenelse{\iffieldundef{url}\OR\NOT\iffieldundef{doi}}
+    {}
+    {\printfield{url}}}
+\renewbibmacro*{location+publisher}{%
+  \printlist{location}%
+  \setunit*{\addcolon\space}%
+  \printlist{publisher}}
 % Datos del mercado meta (generados por scripts/mercado_meta.py), usados en los capítulos 4, 6 y 8.
 \input{../master/04_segmentacion/mercado_meta_datos}
 
@@ -33,7 +44,7 @@
 \newcommand{\logoportada}{\includegraphics[height=3.5cm]{uai-logo-completo.jpg}}
 \newcommand{\logofacultad}{\includegraphics[height=2.5cm]{uai-tecnologia-informatica-logo.png}}
 
-% ---------- Niveles de numeración profundos (hasta 10.5.3.10.1) ----------
+% ---------- Niveles de numeración profundos (hasta 10.4.3.10.1) ----------
 \setcounter{secnumdepth}{5}
 \setcounter{tocdepth}{3}
 \titleformat{\paragraph}[hang]{\normalfont\normalsize\bfseries}{\theparagraph}{1em}{}

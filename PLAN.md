@@ -68,7 +68,7 @@ Objetivo: mostrar la funcionalidad prevista **sin que sea literal**: lo que no a
 3. `scripts/sync_cap10.sh regiardo_manuel main_tfi` renderiza los diagramas, regenera los `.tex` (`cu_01..05`, `requisitos`, `indice_cu`, `glosario`, `arquitectura`, `patrones`: no editar a mano) y compila. El texto escrito a mano del Cap. 10 está en `documentation/regiardo_manuel/10_solucion_tecnologica/texto.tex` (y `anexos.tex` en la carpeta del alumno).
 4. Antes de publicar: `scripts/build_release.sh /tmp/opencode/dist` compila los seis documentos; si alguno falla, el release no se genera.
 
-**Ficha de seguimiento y revisión:** las filas de "Cambios del autor" y la fecha de creación de cada alumno están en `documentation/<alumno>/ficha_revision.tex` (`master/preliminares.tex` lo incluye si existe; si no, las tablas quedan vacías). Para Manuel: iteraciones 0.1 (19/05/2026), 0.2 (09/06/2026), 0.5 (04/08/2026), 0.7 (13/10/2026), 0.8 (27/10/2026) y 1.0 (17/11/2026, carpeta técnica). Revisiones: Sartorio, Alejandro aprobó la 0.5 el 04/08/2026; Banega, Matias aprobó la 0.8 el 10/11/2026. Agregar una fila por cada nueva iteración o revisión.
+**Ficha de seguimiento y revisión:** quitada de los PDF por pedido del profesor (18/12/2026), junto con la "Descripción del documento". Los archivos `ficha_revision.tex` quedan sin uso.
 
 **Release:** el workflow `.github/workflows/release.yml` solo se ejecuta cuando se fusiona (merge) un Pull Request en `main`; empujar la rama no genera PDFs. `main` solo tiene el commit inicial, así que ese PR incluye también los capítulos 1 a 9. La etiqueta resultante es `entrega-AAAA-MM-DD-prN`.
 
@@ -78,7 +78,7 @@ Objetivo: mostrar la funcionalidad prevista **sin que sea literal**: lo que no a
 3. Prototipos de interfaz (a mano) y especificación de casos de prueba estructurales (10.5.7, hoy con marcador visible de pendiente). El detalle de criterios está en "Informe de seguimiento (profesor Sartorio): criterios pendientes".
 4. Tabla de especificación: la fila "Extensiones y condiciones" es muy alta y salta de página dejando espacio en blanco; evaluar acortarla.
 5. Bassi: estructura de su Cap. 10 (su carpeta tiene la plantilla).
-6. Resto del documento: CV, normas de calidad, bibliografía APA 7, `\borradorfalse` (ver Fases 5 y 6).
+6. Resto del documento: CV, normas de calidad, bibliografía APA 6, `\borradorfalse` (ver Fases 5 y 6).
 
 ## Decisiones tomadas
 - Nombre del proyecto: **DNDManager**.
